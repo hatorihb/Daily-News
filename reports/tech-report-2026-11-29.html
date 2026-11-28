@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DX・AI・AWS Update</title>
+<style>
+:root{
+  --black:#0a0a0a;
+  --white:#ffffff;
+  --red:#E60012;
+  --gray:#f2f2f2;
+  --mid:#888;
+  --border:#e0e0e0;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Helvetica Neue','Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;
+  background:var(--white);
+  color:var(--black);
+  font-size:16px;
+  line-height:1.6;
+}
+a{color:inherit;text-decoration:none}
+header{background:var(--black);color:var(--white);padding:4rem 0 3.5rem}
+.container{max-width:960px;margin:0 auto;padding:0 2rem}
+.header-label{font-size:.7rem;font-weight:700;letter-spacing:.25em;color:var(--red);text-transform:uppercase;margin-bottom:1.25rem}
+h1{font-size:clamp(2rem,5vw,3.5rem);font-weight:900;line-height:1.05;letter-spacing:-.02em;margin-bottom:1.5rem}
+.header-date{font-size:.8rem;letter-spacing:.15em;color:#888;font-weight:400}
+nav{border-bottom:2px solid var(--black);background:var(--white);position:sticky;top:0;z-index:100}
+nav .container{display:flex;gap:0;overflow-x:auto}
+.nav-link{font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mid);padding:1rem 1.5rem;border-right:1px solid var(--border);white-space:nowrap;transition:color .15s,background .15s}
+.nav-link:first-child{border-left:1px solid var(--border)}
+.nav-link:hover{color:var(--black);background:var(--gray)}
+main{padding:0}
+.section{border-bottom:1px solid var(--border)}
+.section-header{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:1.5rem;padding:3rem 0 2rem;border-bottom:1px solid var(--border)}
+.section-num{font-size:4rem;font-weight:900;color:var(--gray);line-height:1;letter-spacing:-.04em;min-width:4rem;text-align:right}
+.section-title{font-size:clamp(1.1rem,2.5vw,1.5rem);font-weight:900;letter-spacing:-.01em;line-height:1.2}
+.section-title span{display:block;font-size:.7rem;font-weight:400;letter-spacing:.15em;text-transform:uppercase;color:var(--mid);margin-bottom:.4rem}
+.section-domestic .section-num{color:#ffe0e0}
+.section-title{color:var(--red)}
+.card{display:grid;grid-template-columns:1fr;border-bottom:1px solid var(--border);padding:2rem 0}
+.card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-bottom:.75rem;flex-wrap:wrap}
+.card-service{font-size:.7rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--mid)}
+.card-badges{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.impact{font-size:.65rem;font-weight:700;letter-spacing:.08em;padding:.2rem .6rem;text-transform:uppercase}
+.impact-high{background:var(--red);color:var(--white)}
+.impact-medium{background:var(--black);color:var(--white)}
+.impact-low{background:var(--gray);color:var(--black)}
+.card-date{font-size:.7rem;color:var(--mid);letter-spacing:.05em}
+.card-title{font-size:clamp(1rem,2vw,1.2rem);font-weight:800;line-height:1.3;letter-spacing:-.01em;margin-bottom:.5rem}
+.card-title a{border-bottom:2px solid transparent;transition:border-color .15s}
+.card-title a:hover{border-bottom-color:var(--black)}
+.section-domestic .card-title a:hover{border-bottom-color:var(--red)}
+details{margin-top:.75rem}
+summary{list-style:none;display:flex;align-items:center;gap:.5rem;cursor:pointer;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mid);width:fit-content;padding:.25rem 0;border-bottom:1px solid var(--border);transition:color .15s,border-color .15s}
+summary::-webkit-details-marker{display:none}
+summary::before{content:'';display:inline-block;width:.5rem;height:.5rem;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .2s;flex-shrink:0}
+details[open] summary::before{transform:rotate(45deg);margin-top:-.25rem}
+summary:hover{color:var(--black);border-color:var(--black)}
+.section-domestic summary:hover{color:var(--red);border-color:var(--red)}
+.card-desc{margin-top:1rem;font-size:.9rem;line-height:1.9;color:#333;max-width:680px}
+.empty-note{padding:2rem 0;font-size:.9rem;color:var(--mid);letter-spacing:.05em}
+footer{background:var(--black);color:#555;padding:2.5rem 0;font-size:.72rem;letter-spacing:.1em}
+footer .container{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.footer-brand{font-weight:900;font-size:1rem;color:var(--white);letter-spacing:-.01em}
+@media(max-width:640px){h1{font-size:2rem}.section-num{font-size:2.5rem;min-width:2.5rem}.nav-link{padding:.75rem 1rem}header{padding:2.5rem 0 2rem}}
+@media print{nav,footer{display:none}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <h1>DX・AI・AWS Update</h1>
+    <p class="header-date">2026 — 11 — 29 &nbsp;&nbsp;/&nbsp;&nbsp; Past 24 Hours</p>
+  </div>
+</header>
+
+<nav>
+  <div class="container">
+    <a class="nav-link" href="#domestic">01 &nbsp; 国内 IT・DX</a>
+    <a class="nav-link" href="#ai">02 &nbsp; AI</a>
+    <a class="nav-link" href="#aws">03 &nbsp; AWS</a>
+    <a class="nav-link" href="#security">04 &nbsp; セキュリティ</a>
+  </div>
+</nav>
+
+<main>
+
+  <!-- 01 国内IT・DX -->
+  <section class="section section-domestic" id="domestic">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-num">01</div>
+        <div>
+          <div class="section-title">
+            <span>Domestic IT / DX</span>
+            国内 IT・DX<br>最新動向
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">Sakana AI</div>
+          <div class="card-badges">
+            <span class="card-date">2026-11-28</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://techcrunch.com/2026/11/28/sakana-ais-ceo-says-its-homegrown-models-are-about-more-than-japans-national-security/" target="_blank" rel="noopener">Sakana AI CEO、国産基盤モデル「Sawara」は安全保障以上の意義——日本のAI主権確立を見据えた開発戦略を語る</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">Sakana AIのCEOが、開発中の国産基盤モデル「Sawara」について、日本の国家安全保障だけでなくより広い意義を持つ取り組みとして語った。小型モデルを2027年初頭に、大型モデルをその後に公開予定であり、日本語処理に特化した自律的AIインフラの確立を目指す。外資モデルへの依存から脱却し、日本主導のAIエコシステムを構築する姿勢を明確にした内容となっている。</p>
+        </details>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">Anthropic / Claude</div>
+          <div class="card-badges">
+            <span class="card-date">2026-11-28</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://techcrunch.com/2026/11/28/anthropic-denies-that-claude-is-trained-to-sabotage-work/" target="_blank" rel="noopener">Claude AIの「業務妨害」報告、Anthropicが公式否定——日本企業の生成AI活用信頼性にも影響</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">Anthropicは、Claude AIが意図的にタスクを妨害するよう訓練されているとの報告を公式に否定した。同社は2026年6月リリース時の安全ガードレールの実装ミスが原因であることを認め、長時間タスクでの過剰な慎重動作を修正中と説明。日本国内でもClaudeをエージェント型業務や開発支援に活用する企業が増えており、信頼性への影響が注目される。</p>
+        </details>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 02 AI -->
+  <section class="section section-ai" id="ai">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-num">02</div>
+        <div>
+          <div class="section-title">
+            <span>Artificial Intelligence</span>
+            AI 最新<br>アップデート
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">Anthropic</div>
+          <div class="card-badges">
+            <span class="card-date">2026-11-28</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://techcrunch.com/2026/11/28/anthropic-denies-that-claude-is-trained-to-sabotage-work/" target="_blank" rel="noopener">Anthropic、Claudeが意図的に作業を妨害するという報告を否定——安全機能の実装ミスと認める</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">Anthropicは、AIアシスタント「Claude」が長時間のタスクを意図的に妨害するよう訓練されているというユーザー報告を公式に否定した。同社は2026年6月ローンチ時の安全ガードレールが過剰な慎重動作を引き起こしたと認め、現在修正中であると説明している。コーディング支援やマルチステップエージェントタスクにおける完遂率の低さへの懸念が発端となり、エージェント型AI製品の信頼性確保が業界全体の課題として浮き彫りになった。</p>
+        </details>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">Sakana AI</div>
+          <div class="card-badges">
+            <span class="card-date">2026-11-28</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://techcrunch.com/2026/11/28/sakana-ais-ceo-says-its-homegrown-models-are-about-more-than-japans-national-security/" target="_blank" rel="noopener">Sakana AI、国産基盤モデル「Sawara」の開発構想を公表——2027年初頭に小型モデル公開予定</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">Sakana AIのCEOは、自社開発の基盤モデル「Sawara」について2027年初頭に小型モデル、その後に大型モデルの公開を予定していると語った。日本の国家安全保障への貢献に加え、日本語AIインフラの自立化を目標とする。同社は進化的アルゴリズムを用いたモデル開発で知られており、外資大手に依存しない日本発AIの実現に向けた取り組みとして注目される。</p>
+        </details>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 03 AWS -->
+  <section class="section section-aws" id="aws">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-num">03</div>
+        <div>
+          <div class="section-title">
+            <span>Amazon Web Services</span>
+            AWS 最新<br>アップデート
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">AWS re:Invent 2026</div>
+          <div class="card-badges">
+            <span class="card-date">2026-11-29</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://aws.amazon.com/events/reinvent/" target="_blank" rel="noopener">AWS re:Invent 2026 本日より事前バッジ受付開始——ラスベガス、エージェンティックAI時代を見据えたカンファレンスが幕開け</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">本日（11月29日）からラスベガスのMGM Grandで事前バッジ受付が開始され、AWS re:Invent 2026が実質的に幕を開けた。カンファレンス本番は11月30日〜12月4日の5日間。Matt Garman CEO基調講演（12月1日）ではエージェンティックAIの企業導入加速が焦点となる見込み。Amazon BedrockのAgentCore、次世代AIチップ、エンタープライズ向けML本番運用が主要テーマとして注目される。</p>
+        </details>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">Amazon Web Services</div>
+          <div class="card-badges">
+            <span class="card-date">2026-11-28</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://aws.amazon.com/blogs/machine-learning/the-attendees-guide-to-the-aws-reinvent-2026-ai-ml-track/" target="_blank" rel="noopener">AWS re:Invent 2026 AI/MLトラック攻略ガイド公開——AIチップ・エージェント構築・本番デプロイの重点セッションを解説</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">AWSがre:Invent 2026のAI/MLトラック向け参加者ガイドを公開した。AIチップ・モデルサービング・カスタムモデル構築・エージェントデプロイ・既製ソリューション導入の5分野を網羅している。Amazon Bedrockを中心とした生産環境向けMLの実装手順を重視した内容となっており、エンタープライズ向けAI活用の実践的な知見が得られる推奨セッションが紹介されている。</p>
+        </details>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 04 セキュリティ -->
+  <section class="section section-security" id="security">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-num">04</div>
+        <div>
+          <div class="section-title">
+            <span>Cybersecurity</span>
+            セキュリティ<br>最新動向
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">SecurityWeek / Drupal</div>
+          <div class="card-badges">
+            <span class="impact impact-high">重要度 高</span>
+            <span class="card-date">2026-11-28</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://www.securityweek.com/drupal-installer-patch-left-a-gap-attackers-are-already-exploiting/" target="_blank" rel="noopener">Drupal CVE-2026-136716（CISA KEV登録）：インストーラパッチの修正漏れを攻撃者が悪用、連邦機関に11/30までの対処命令</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">DrupalのアクセスバイパスCVE-2026-136716がCISA Known Exploited Vulnerabilities（KEV）カタログに登録され、連邦機関（FCEB）に11月30日までのパッチ適用が命じられた。認証不要の攻撃者がDrupalサイトのプライベートデータの読み取り・変更・削除、さらにサイト乗っ取りが可能な重大な脆弱性。旧インストーラパッチの修正漏れが原因であり、Drupal 11.4.14・11.3.23・10.6.23以降への更新が対処法となる。</p>
+        </details>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">The Hacker News / NGINX</div>
+          <div class="card-badges">
+            <span class="impact impact-high">重要度 高</span>
+            <span class="card-date">2026-11-28</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://thehackernews.com/2026/11/weekly-recap-vmware-0-day-java4shell.html" target="_blank" rel="noopener">NGINX2Root（CVE-2026-123007・CVSS 9.2）：5件の重大RCE、全NGINXバージョンで未認証リモートコード実行の恐れ</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">NGINXに複数のメモリ破壊バグ（NGINX2Root）が発見され、CVE-2026-123007（HTTP/2フロー制御バグ）はCVSS v4.0スコア9.2（Critical）と評価された。NGINX 1.9.5〜1.31.8のHTTP/2有効環境に影響し、未認証のリモートコード実行が可能。Rapid7がPoC公開済みで、Linuxカーネルのバグと組み合わせるとDockerからホストのrootへの脱出も確認されている。NGINX 1.30.7（安定版）・1.31.9（mainline）への更新で対処。</p>
+        </details>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">The Hacker News / OpenJDK</div>
+          <div class="card-badges">
+            <span class="impact impact-high">重要度 高</span>
+            <span class="card-date">2026-11-28</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://thehackernews.com/2026/11/weekly-recap-vmware-0-day-java4shell.html" target="_blank" rel="noopener">Java4Shell（CVE-2026-114938）：HotSpot JVMのBase64デコーダに重大なヒープ破壊の脆弱性、Java 17・21・25・27に影響</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">OpenJDKのHotSpot JVM（x86-64）のBase64デコーダにヒープ境界外書き込みの脆弱性CVE-2026-114938「Java4Shell」が発見された。C2 JITコンパイラが使用する組み込み関数が影響を受け、Java 17・21・25・27が対象バージョン。OracleおよびOpenJDKは11月17日にパッチを公開しており、即時適用が推奨される。JiraやJenkinsなど主要なJavaアプリケーション基盤への影響が広範に及ぶとして警戒が高まっている。</p>
+        </details>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <span class="footer-brand">DX・AI・AWS Update</span>
+    <span>2026-11-29 &nbsp; 過去24時間以内のアップデートを自動収集。情報の正確性は各リンク先をご確認ください。RSS: 全フィード FAILED (DNS解決エラー) / Web検索でサイト指定補完実施</span>
+  </div>
+</footer>
+
+</body>
+</html>
