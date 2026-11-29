@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DX・AI・AWS Update</title>
+<style>
+:root{
+  --black:#0a0a0a;
+  --white:#ffffff;
+  --red:#E60012;
+  --gray:#f2f2f2;
+  --mid:#888;
+  --border:#e0e0e0;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Helvetica Neue','Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;
+  background:var(--white);
+  color:var(--black);
+  font-size:16px;
+  line-height:1.6;
+}
+a{color:inherit;text-decoration:none}
+header{background:var(--black);color:var(--white);padding:4rem 0 3.5rem}
+.container{max-width:960px;margin:0 auto;padding:0 2rem}
+.header-label{font-size:.7rem;font-weight:700;letter-spacing:.25em;color:var(--red);text-transform:uppercase;margin-bottom:1.25rem}
+h1{font-size:clamp(2rem,5vw,3.5rem);font-weight:900;line-height:1.05;letter-spacing:-.02em;margin-bottom:1.5rem}
+.header-date{font-size:.8rem;letter-spacing:.15em;color:#888;font-weight:400}
+nav{border-bottom:2px solid var(--black);background:var(--white);position:sticky;top:0;z-index:100}
+nav .container{display:flex;gap:0;overflow-x:auto}
+.nav-link{font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mid);padding:1rem 1.5rem;border-right:1px solid var(--border);white-space:nowrap;transition:color .15s,background .15s}
+.nav-link:first-child{border-left:1px solid var(--border)}
+.nav-link:hover{color:var(--black);background:var(--gray)}
+main{padding:0}
+.section{border-bottom:1px solid var(--border)}
+.section-header{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:1.5rem;padding:3rem 0 2rem;border-bottom:1px solid var(--border)}
+.section-num{font-size:4rem;font-weight:900;color:var(--gray);line-height:1;letter-spacing:-.04em;min-width:4rem;text-align:right}
+.section-title{font-size:clamp(1.1rem,2.5vw,1.5rem);font-weight:900;letter-spacing:-.01em;line-height:1.2}
+.section-title span{display:block;font-size:.7rem;font-weight:400;letter-spacing:.15em;text-transform:uppercase;color:var(--mid);margin-bottom:.4rem}
+.section-domestic .section-num{color:#ffe0e0}
+.section-title{color:var(--red)}
+.card{display:grid;grid-template-columns:1fr;border-bottom:1px solid var(--border);padding:2rem 0}
+.card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-bottom:.75rem;flex-wrap:wrap}
+.card-service{font-size:.7rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--mid)}
+.card-badges{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.impact{font-size:.65rem;font-weight:700;letter-spacing:.08em;padding:.2rem .6rem;text-transform:uppercase}
+.impact-high{background:var(--red);color:var(--white)}
+.impact-medium{background:var(--black);color:var(--white)}
+.impact-low{background:var(--gray);color:var(--black)}
+.card-date{font-size:.7rem;color:var(--mid);letter-spacing:.05em}
+.card-title{font-size:clamp(1rem,2vw,1.2rem);font-weight:800;line-height:1.3;letter-spacing:-.01em;margin-bottom:.5rem}
+.card-title a{border-bottom:2px solid transparent;transition:border-color .15s}
+.card-title a:hover{border-bottom-color:var(--black)}
+.section-domestic .card-title a:hover{border-bottom-color:var(--red)}
+details{margin-top:.75rem}
+summary{list-style:none;display:flex;align-items:center;gap:.5rem;cursor:pointer;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mid);width:fit-content;padding:.25rem 0;border-bottom:1px solid var(--border);transition:color .15s,border-color .15s}
+summary::-webkit-details-marker{display:none}
+summary::before{content:'';display:inline-block;width:.5rem;height:.5rem;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .2s;flex-shrink:0}
+details[open] summary::before{transform:rotate(45deg);margin-top:-.25rem}
+summary:hover{color:var(--black);border-color:var(--black)}
+.section-domestic summary:hover{color:var(--red);border-color:var(--red)}
+.card-desc{margin-top:1rem;font-size:.9rem;line-height:1.9;color:#333;max-width:680px}
+.empty-note{padding:2rem 0;font-size:.9rem;color:var(--mid);letter-spacing:.05em}
+footer{background:var(--black);color:#555;padding:2.5rem 0;font-size:.72rem;letter-spacing:.1em}
+footer .container{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.footer-brand{font-weight:900;font-size:1rem;color:var(--white);letter-spacing:-.01em}
+@media(max-width:640px){h1{font-size:2rem}.section-num{font-size:2.5rem;min-width:2.5rem}.nav-link{padding:.75rem 1rem}header{padding:2.5rem 0 2rem}}
+@media print{nav,footer{display:none}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <h1>DX・AI・AWS Update</h1>
+    <p class="header-date">2026 — 11 — 30 &nbsp;&nbsp;/&nbsp;&nbsp; Past 24 Hours</p>
+  </div>
+</header>
+
+<nav>
+  <div class="container">
+    <a class="nav-link" href="#domestic">01 &nbsp; 国内 IT・DX</a>
+    <a class="nav-link" href="#ai">02 &nbsp; AI</a>
+    <a class="nav-link" href="#aws">03 &nbsp; AWS</a>
+    <a class="nav-link" href="#security">04 &nbsp; セキュリティ</a>
+  </div>
+</nav>
+
+<main>
+
+  <!-- 01 国内IT・DX -->
+  <section class="section section-domestic" id="domestic">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-num">01</div>
+        <div>
+          <div class="section-title">
+            <span>Domestic IT / DX</span>
+            国内 IT・DX<br>最新動向
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">Gartner / TechTarget Japan</div>
+          <div class="card-badges">
+            <span class="card-date">2026-11-30</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://techtarget.itmedia.co.jp/tt/article/2611/30/2000003519/" target="_blank" rel="noopener">AI投資が2年で18倍に急増——Gartner調査でコスト持続可能性が主要課題に浮上</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">Gartnerが発表した最新調査によると、企業のAI投資額は2024年比で18倍に膨張し、2026年末までにIT予算全体の38%をAI関連が占めると予測されている。急拡大の一方でROI（投資対効果）の可視化が難しく、AI基盤コストの持続可能性を懸念するCIOが急増している。日本企業では特に「予算は増えたが効果測定ができない」という声が多く、AIガバナンスとコスト管理体制の整備が喫緊の課題となっている。</p>
+        </details>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">NEC / TechTarget Japan</div>
+          <div class="card-badges">
+            <span class="card-date">2026-11-30</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://techtarget.itmedia.co.jp/tt/article/2611/30/2000003535/" target="_blank" rel="noopener">NEC、AI推論基盤を「国内完結型・マルチモデル使い分け」戦略で刷新——外資クラウド依存を脱却</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">NECが国内データセンターのみでAI推論を完結させる新戦略を発表した。外資クラウドへのデータ送出リスクを排除しつつ、用途に応じてモデルを使い分ける「マルチモデルアーキテクチャ」を採用する。製造・金融・公共分野の顧客に対し、プライバシーリスクを極小化しながら高精度な生成AI活用を提供することが狙いで、国産AIインフラ整備の動きが国内IT大手にも本格的に広がってきた。</p>
+        </details>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 02 AI -->
+  <section class="section section-ai" id="ai">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-num">02</div>
+        <div>
+          <div class="section-title">
+            <span>Artificial Intelligence</span>
+            AI 最新<br>アップデート
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">tech-noisy.com / 生成AI週刊</div>
+          <div class="card-badges">
+            <span class="card-date">2026-11-30</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://tech-noisy.com/2026/11/30/ai-weekly-news-2026-11-23-2026-11-29/" target="_blank" rel="noopener">生成AIウィークリー（11/23〜11/29）——GLM-5.4・Liquid AI d1.3-ultra・DeepSeek最新モデルを総括</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">先週の生成AI動向を総括した週刊まとめが公開された。中国Zhipu AI（THUDM）の最新フラグシップモデル「GLM-5.4」、Liquid AIが10月に公開したマルチモーダル意思決定モデル「d1.3-ultra」の採用事例拡大、DeepSeekの最新API更新が主要トピックとして取り上げられた。いずれも日本語処理性能の向上が進んでおり、国内エンタープライズでの活用可能性が高まっている。</p>
+        </details>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">digestai.news / 週刊AIニュース</div>
+          <div class="card-badges">
+            <span class="card-date">2026-11-29</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://digestai.news/week/2026-W48" target="_blank" rel="noopener">AI週刊まとめ W48（11/23〜11/29）——Anthropic上場後の株価推移・GoogleのGmail/カレンダーへのAIエージェント本格展開</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">週刊AIニュースダイジェストが先週（W48）の主要動向をまとめた。Anthropicは11月19日のNasdaq上場（ANT、$83/株、時価総額約1.5兆ドル）後、週内に株価が$83を一時割り込んだが11月27日に$91.88で持ち直している。GoogleはGmail・ドライブ・カレンダーへのAIエージェント正式展開を発表してMicrosoft 365 Copilotとの競争が激化。OpenAIはGPT-6.2を通常チャットユーザーへの段階的ロールアウトを開始した。</p>
+        </details>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 03 AWS -->
+  <section class="section section-aws" id="aws">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-num">03</div>
+        <div>
+          <div class="section-title">
+            <span>Amazon Web Services</span>
+            AWS 最新<br>アップデート
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">AWS re:Invent 2026</div>
+          <div class="card-badges">
+            <span class="card-date">2026-11-30</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://aws.amazon.com/events/reinvent/" target="_blank" rel="noopener">AWS re:Invent 2026 本日ラスベガスで正式開幕——5日間カンファレンス、Matt Garman CEO基調講演は12月1日</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">AWS最大の年次カンファレンス「re:Invent 2026」がラスベガスのMGM Grandで本日（11月30日）正式開幕した。12月4日までの5日間で3,000以上のセッションが予定されており、エージェンティックAIの企業導入・Amazon Bedrock AgentCore・新型AIチップが主要テーマとなる見込み。Matt Garman CEOによる基調講演は12月1日（月）夜（日本時間12月2日午前）に予定されており、主要プロダクト発表はそこで行われる見通し。</p>
+        </details>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">Amazon Web Services</div>
+          <div class="card-badges">
+            <span class="card-date">2026-11-29</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://aws.amazon.com/blogs/devops/whats-new-in-aws-transform-continuous-modernization-for-reinvent-2026/" target="_blank" rel="noopener">AWS Transform、継続的モダナイゼーション強化機能を発表——自動リファクタリングとコスト最適化レコメンドを re:Invent に合わせ拡充</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">AWSがマイグレーション・モダナイゼーション支援サービス「AWS Transform」の大型アップデートをre:Invent 2026開催に合わせ発表した。AIを活用した自動コードリファクタリング機能と、マイグレーション後のコスト最適化レコメンド機能が新たに追加される。Java EE・.NET Frameworkの古いワークロードをコンテナ化・サーバーレス化する速度が従来比2倍以上になるとされており、国内大規模レガシーシステムを抱える企業への活用が期待される。</p>
+        </details>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 04 セキュリティ -->
+  <section class="section section-security" id="security">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-num">04</div>
+        <div>
+          <div class="section-title">
+            <span>Cybersecurity</span>
+            セキュリティ<br>最新動向
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">SecurityWeek / VMware vCenter</div>
+          <div class="card-badges">
+            <span class="impact impact-high">重要度 高</span>
+            <span class="card-date">2026-11-29</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://www.securityweek.com/newly-patched-vmware-vcenter-flaw-exploited-as-zero-day-by-chinese-apt" target="_blank" rel="noopener">VMware vCenter CVE-2026-123890（CVSS 9.8）——中国系APT「ARMORY CASTLE」がゼロデイ悪用、Mandiant/Google確認・即時パッチ必須</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">VMware vCenterのVMware Directory Service認証バイパス脆弱性CVE-2026-123890（CVSS v4.0スコア9.8）が、中国系APTグループ「ARMORY CASTLE」によってゼロデイとして悪用されていたことをMandiant（Google傘下）が確認した。認証不要で悪用可能であり、「BONESAW」ツールを用いてActive Directoryへの完全アクセスが確認されている。影響バージョンはvCenter 8.0〜9.0で、修正済みバージョン（vCenter 9.1.1.0200・9.0.2.0200・8.0 U3m）への即時アップデートが必須。</p>
+        </details>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">HelpNetSecurity / Microsoft Entra</div>
+          <div class="card-badges">
+            <span class="impact impact-medium">重要度 中</span>
+            <span class="card-date">2026-11-29</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://www.helpnetsecurity.com/2026/11/29/week-in-review-exploited-microsoft-entra-connect-health-flaw-gl-inet-cloud-compromised/" target="_blank" rel="noopener">Microsoft Entra Connect Health API が悪用——テナントメタデータ・管理者メールアドレスが読み取り可能に（11月19日サーバー側修正済み）</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">Microsoft Entra Connect Healthのモニタリング用APIに設計上の欠陥が発見され、Azure ADテナントのメタデータや管理者メールアドレスが認証なしで読み取り可能な状態にあった。7月23日のマイクロソフトによるAPI仕様変更が原因で、11月9日に外部研究者が発見、11月19日にサーバー側で修正が完了した。顧客側での対処は不要だが、テナントメタデータが漏洩した可能性を念頭に置いたアクセスログの確認が推奨される。</p>
+        </details>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">HelpNetSecurity / GL.iNet</div>
+          <div class="card-badges">
+            <span class="impact impact-medium">重要度 中</span>
+            <span class="card-date">2026-11-29</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://www.helpnetsecurity.com/2026/11/29/week-in-review-exploited-microsoft-entra-connect-health-flaw-gl-inet-cloud-compromised/" target="_blank" rel="noopener">GL.iNet クラウド（GoodCloud）に不正アクセス——家庭・中小企業向けルーター管理基盤で侵害が判明</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">旅行者・テレワーカー向けルーターで知られるGL.iNetのクラウド管理サービス「GoodCloud」が不正アクセスを受けたことが明らかになった。影響を受けたアカウント数や侵害範囲の詳細は現時点で非開示だが、GoodCloud経由でリモート管理している家庭・企業用デバイスへの影響が懸念される。GL.iNetは調査中であり、ユーザーに対してファームウェアのアップデート確認とGoodCloud利用の見直しを推奨している。</p>
+        </details>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <span class="footer-brand">DX・AI・AWS Update</span>
+    <span>2026-11-30 &nbsp; 過去24時間以内のアップデートを自動収集。情報の正確性は各リンク先をご確認ください。RSS: 全フィード FAILED (DNS解決エラー) / Web検索でサイト指定補完実施</span>
+  </div>
+</footer>
+
+</body>
+</html>
