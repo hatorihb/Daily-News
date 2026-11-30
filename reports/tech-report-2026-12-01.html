@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DX・AI・AWS Update</title>
+<style>
+:root{
+  --black:#0a0a0a;
+  --white:#ffffff;
+  --red:#E60012;
+  --gray:#f2f2f2;
+  --mid:#888;
+  --border:#e0e0e0;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Helvetica Neue','Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;
+  background:var(--white);
+  color:var(--black);
+  font-size:16px;
+  line-height:1.6;
+}
+a{color:inherit;text-decoration:none}
+header{background:var(--black);color:var(--white);padding:4rem 0 3.5rem}
+.container{max-width:960px;margin:0 auto;padding:0 2rem}
+.header-label{font-size:.7rem;font-weight:700;letter-spacing:.25em;color:var(--red);text-transform:uppercase;margin-bottom:1.25rem}
+h1{font-size:clamp(2rem,5vw,3.5rem);font-weight:900;line-height:1.05;letter-spacing:-.02em;margin-bottom:1.5rem}
+.header-date{font-size:.8rem;letter-spacing:.15em;color:#888;font-weight:400}
+nav{border-bottom:2px solid var(--black);background:var(--white);position:sticky;top:0;z-index:100}
+nav .container{display:flex;gap:0;overflow-x:auto}
+.nav-link{font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mid);padding:1rem 1.5rem;border-right:1px solid var(--border);white-space:nowrap;transition:color .15s,background .15s}
+.nav-link:first-child{border-left:1px solid var(--border)}
+.nav-link:hover{color:var(--black);background:var(--gray)}
+main{padding:0}
+.section{border-bottom:1px solid var(--border)}
+.section-header{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:1.5rem;padding:3rem 0 2rem;border-bottom:1px solid var(--border)}
+.section-num{font-size:4rem;font-weight:900;color:var(--gray);line-height:1;letter-spacing:-.04em;min-width:4rem;text-align:right}
+.section-title{font-size:clamp(1.1rem,2.5vw,1.5rem);font-weight:900;letter-spacing:-.01em;line-height:1.2}
+.section-title span{display:block;font-size:.7rem;font-weight:400;letter-spacing:.15em;text-transform:uppercase;color:var(--mid);margin-bottom:.4rem}
+.section-domestic .section-num{color:#ffe0e0}
+.section-title{color:var(--red)}
+.card{display:grid;grid-template-columns:1fr;border-bottom:1px solid var(--border);padding:2rem 0}
+.card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-bottom:.75rem;flex-wrap:wrap}
+.card-service{font-size:.7rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--mid)}
+.card-badges{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.impact{font-size:.65rem;font-weight:700;letter-spacing:.08em;padding:.2rem .6rem;text-transform:uppercase}
+.impact-high{background:var(--red);color:var(--white)}
+.impact-medium{background:var(--black);color:var(--white)}
+.impact-low{background:var(--gray);color:var(--black)}
+.card-date{font-size:.7rem;color:var(--mid);letter-spacing:.05em}
+.card-title{font-size:clamp(1rem,2vw,1.2rem);font-weight:800;line-height:1.3;letter-spacing:-.01em;margin-bottom:.5rem}
+.card-title a{border-bottom:2px solid transparent;transition:border-color .15s}
+.card-title a:hover{border-bottom-color:var(--black)}
+.section-domestic .card-title a:hover{border-bottom-color:var(--red)}
+details{margin-top:.75rem}
+summary{list-style:none;display:flex;align-items:center;gap:.5rem;cursor:pointer;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mid);width:fit-content;padding:.25rem 0;border-bottom:1px solid var(--border);transition:color .15s,border-color .15s}
+summary::-webkit-details-marker{display:none}
+summary::before{content:'';display:inline-block;width:.5rem;height:.5rem;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .2s;flex-shrink:0}
+details[open] summary::before{transform:rotate(45deg);margin-top:-.25rem}
+summary:hover{color:var(--black);border-color:var(--black)}
+.section-domestic summary:hover{color:var(--red);border-color:var(--red)}
+.card-desc{margin-top:1rem;font-size:.9rem;line-height:1.9;color:#333;max-width:680px}
+.empty-note{padding:2rem 0;font-size:.9rem;color:var(--mid);letter-spacing:.05em}
+footer{background:var(--black);color:#555;padding:2.5rem 0;font-size:.72rem;letter-spacing:.1em}
+footer .container{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.footer-brand{font-weight:900;font-size:1rem;color:var(--white);letter-spacing:-.01em}
+@media(max-width:640px){h1{font-size:2rem}.section-num{font-size:2.5rem;min-width:2.5rem}.nav-link{padding:.75rem 1rem}header{padding:2.5rem 0 2rem}}
+@media print{nav,footer{display:none}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <h1>DX・AI・AWS Update</h1>
+    <p class="header-date">2026 — 12 — 01 &nbsp;&nbsp;/&nbsp;&nbsp; Past 24 Hours</p>
+  </div>
+</header>
+
+<nav>
+  <div class="container">
+    <a class="nav-link" href="#domestic">01 &nbsp; 国内 IT・DX</a>
+    <a class="nav-link" href="#ai">02 &nbsp; AI</a>
+    <a class="nav-link" href="#aws">03 &nbsp; AWS</a>
+    <a class="nav-link" href="#security">04 &nbsp; セキュリティ</a>
+  </div>
+</nav>
+
+<main>
+
+  <!-- 01 国内IT・DX -->
+  <section class="section section-domestic" id="domestic">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-num">01</div>
+        <div>
+          <div class="section-title">
+            <span>Domestic IT / DX</span>
+            国内 IT・DX<br>最新動向
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">さくらインターネット / ITmedia NEWS</div>
+          <div class="card-badges">
+            <span class="impact impact-medium">注目</span>
+            <span class="card-date">2026-11-30</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://www.itmedia.co.jp/news/article/2611/30/2000003548/" target="_blank" rel="noopener">さくらインターネット、月額固定でAI機能を提供する「シンプルAI」発表——システム組み込み用途を想定、12月10日より</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">さくらインターネットが、月額固定料金でAI機能をAPI経由で提供する新サービス「シンプルAI」を発表した。従量課金制の「さくらのAI Engine」とは異なり、利用量を気にせずAI機能をシステムへ組み込める設計を想定している。提供開始は2026年12月10日を予定しており、中小企業や開発チームが予算管理しやすいAI活用基盤として注目される。国内AIインフラ事業者による価格モデルの多様化が加速している。</p>
+        </details>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">ソフトバンク / 日本経済新聞</div>
+          <div class="card-badges">
+            <span class="impact impact-medium">注目</span>
+            <span class="card-date">2026-11-30</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://www.nikkei.com/article/DGXZQOUC1688U0W6A111C2000000/" target="_blank" rel="noopener">ソフトバンク、ITmedia運営のアイティメディア売却を検討——AI関連事業への選択と集中を加速</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">ソフトバンクグループが、ITmediaなどを運営するアイティメディアの売却を検討していることが明らかになった。グループとしてAI関連事業への経営資源集中を進める方針の一環で、メディア事業から撤退してAIインフラ・基盤サービスに注力する戦略と見られる。ソフトバンクは2026年にSB Intuitions（生成AI）やAI半導体投資など複数のAI施策を推進しており、今回の動きはその選択と集中戦略の延長線にある。</p>
+        </details>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 02 AI -->
+  <section class="section section-ai" id="ai">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-num">02</div>
+        <div>
+          <div class="section-title">
+            <span>Artificial Intelligence</span>
+            AI 最新<br>アップデート
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">Liquid AI / GIGAZINE</div>
+          <div class="card-badges">
+            <span class="impact impact-medium">注目</span>
+            <span class="card-date">2026-11-30</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://gigazine.net/news/20261130-liquid-ai-d1-3-ultra/" target="_blank" rel="noopener">Liquid AI「d1.3-ultra」正式リリース——再帰的な意思決定モデルがベンチマーク首位を獲得</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">Liquid AIが意思決定特化型モデル「d1.3-ultra」を正式リリースした。再帰的な改善プロセスを用いた推論アーキテクチャを採用しており、公開直後の各種ベンチマークで首位を獲得している。d1.3シリーズの最上位モデルとして、エンタープライズ向けの複雑な意思決定タスクへの適用が想定されており、特に製造・金融・サプライチェーン領域での採用事例拡大が期待される。国内での日本語対応状況は今後の発表に注目。</p>
+        </details>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">OpenAI / TechTimes</div>
+          <div class="card-badges">
+            <span class="impact impact-high">重要</span>
+            <span class="card-date">2026-11-30</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://www.techtimes.com/articles/331811/20261130/aws-reinvent-2026-starts-monday-sam-altman-joins-ceo-keynote-openai-holds-2-gw-aws-chip-deal.htm" target="_blank" rel="noopener">OpenAI CEO Sam Altman、AWS re:Invent 2026 CEO基調講演に特別登壇——OpenAIが2GW分のAWSチップ調達契約を締結</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">OpenAI CEOのSam Altmanが、AWS re:Invent 2026のMatt Garman CEO基調講演（現地時間12月1日）に特別ゲストとして登壇することが明らかになった。背景にはOpenAIとAWSの大型パートナーシップがあり、OpenAIが2GW相当のAWSコンピューティング能力（主にTrainium3チップ）を調達する契約を締結したと報じられている。MicrosoftやGoogle Cloudとも提携するOpenAIがAWSとの関係を深化させることで、クラウドAIインフラをめぐる競争がさらに激化する。</p>
+        </details>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">Anthropic / OpenAI / Meta / cbagames</div>
+          <div class="card-badges">
+            <span class="card-date">2026-11-30</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://ai.cbagames.jp/2026/11/30/ai-weekly-news-2026-11-30/" target="_blank" rel="noopener">【AIニュース週報11/30】Claude Duet 日本展開・GPT-6.2 段階ロールアウト・llama.cpp v1.1.0 大型更新</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">週刊AIニュースまとめによれば、AnthropicのコラボレーティブAI「Claude Duet」が日本向けに展開を開始し、複数ユーザーによるリアルタイム共同作業が可能になった。OpenAIはGPT-6.2を通常チャットユーザーへの段階的ロールアウトを本格化させている。オープンソース側ではllama.cpp v1.1.0がリリースされ、TTS・音楽生成・音声認識を含む多数のモデルに対応した大型更新となっている。Google Workspace用MCPサーバーとCLI（gwscli）の公開も注目を集めている。</p>
+        </details>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 03 AWS -->
+  <section class="section section-aws" id="aws">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-num">03</div>
+        <div>
+          <div class="section-title">
+            <span>Amazon Web Services</span>
+            AWS 最新<br>アップデート
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">Amazon Web Services / The Stack</div>
+          <div class="card-badges">
+            <span class="impact impact-high">重要</span>
+            <span class="card-date">2026-12-01</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://www.thestack.technology/re-invent-day-1-aws-wants-a-bite-of-microsoft-office-neptune-gives-agents-baby-graphs-and-more/" target="_blank" rel="noopener">AWS re:Invent Day 1：Amazon Quick Docs・Sheets・Slides 正式発表——Microsoft 365 CopilotとGoogle Workspaceへの対抗軸に</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">AWS re:Invent 2026 Day 1で、AWSはAIネイティブな文書作成スイート「Amazon Quick Docs」「Amazon Quick Sheets」「Amazon Quick Slides」を正式に発表した。人とAIエージェントが共同編集できる設計で、既存のMicrosoft 365 CopilotやGoogle Workspace Duetと真っ向から競合する。Quick Docsはプレビューで12月中に提供開始予定、SheetsとSlidesは2027年1月以降の予定。企業のAI統合文書業務基盤としての採用が期待され、判断が必要な場合のみ人を巻き込む「Resolutions機能」も搭載される。</p>
+        </details>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">Amazon Web Services / SiliconANGLE</div>
+          <div class="card-badges">
+            <span class="impact impact-medium">注目</span>
+            <span class="card-date">2026-11-30</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://siliconangle.com/2026/11/30/aws-reinvent-2026-the-cloud-desktop-becomes-the-control-point-for-ai-agents/" target="_blank" rel="noopener">Amazon WorkSpaces エージェンティックAI機能プレビュー——クラウドデスクトップがAIエージェントの制御拠点に</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">AWSがre:Invent 2026に合わせ、Amazon WorkSpacesへのエージェンティックAI機能プレビューを発表した。管理者がペルソナごとに利用可能なAmazon Bedrockモデルを設定でき、AIエージェントがクラウドデスクトップ上で業務タスクを自律的に処理できるようになる。現時点ではUS East（Ohio）リージョン限定のプレビューだが、AIエージェントとクラウドデスクトップ環境の統合という方向性は、今後の企業IT戦略に大きな影響を与えると見られる。</p>
+        </details>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">Amazon Web Services / The Stack</div>
+          <div class="card-badges">
+            <span class="card-date">2026-12-01</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://www.thestack.technology/re-invent-day-1-aws-wants-a-bite-of-microsoft-office-neptune-gives-agents-baby-graphs-and-more/" target="_blank" rel="noopener">Amazon Neptune エージェント向け「Baby Graphs」機能——必要部分のみ動的生成し複雑グラフへの即応を実現</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">AWS re:Invent 2026 Day 1で、Amazon Neptuneにエージェント向けの「Baby Graphs」機能が追加された。AIエージェントがクエリ時に必要なグラフのサブセットだけを動的に構築・参照できるようにする仕組みで、フルグラフの走査を不要にすることでレイテンシを大幅に削減する。推薦システム・ナレッジグラフ活用・エンタープライズデータ統合など、エージェントが複雑なリレーション情報を高速参照するユースケースに対応する設計となっている。</p>
+        </details>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 04 セキュリティ -->
+  <section class="section section-security" id="security">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-num">04</div>
+        <div>
+          <div class="section-title">
+            <span>Cybersecurity</span>
+            セキュリティ<br>最新動向
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">SecurityWeek / Cisco Expressway</div>
+          <div class="card-badges">
+            <span class="impact impact-high">重要度 高</span>
+            <span class="card-date">2026-11-30</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://www.securityweek.com/hackers-exploit-cisco-expressway-vulnerability-soon-after-poc-release/" target="_blank" rel="noopener">Cisco Expressway CVE-2026-76466（CVSS 9.8）——PoC公開直後に悪用確認、CISAがKEVカタログへ追加・即時パッチ必須</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">Cisco Expresswayのデータベースサービス機能に存在する認証不要のOSコマンドインジェクション脆弱性CVE-2026-76466（CVSS v3.1スコア9.8）について、PoC（概念実証コード）公開直後にロシアの組織を標的とした実際の悪用が確認された（F6社報告）。攻撃者はrootとしてコマンド実行が可能で、内部ネットワークへの侵入に利用された。CISAはこのCVEを既知悪用脆弱性（KEV）カタログに追加した。影響バージョンはX15.5.3以前のクラスター構成のExpressway-C/E。修正版X15.5.20への即時アップデートが必須。</p>
+        </details>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">SecurityWeek / Juniper Networks</div>
+          <div class="card-badges">
+            <span class="impact impact-high">重要度 高</span>
+            <span class="card-date">2026-11-30</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://www.securityweek.com/critical-juniper-session-smart-conductor-flaw-exploited-in-attacks/" target="_blank" rel="noopener">Juniper Session Smart Conductor CVE-2026-103406（CVSS 9.8）——認証不要OSコマンドインジェクション、実際の悪用を確認</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">Juniper NetworksのSession Smart ConductorのAutomatedProvisionerコンポーネントに存在するOSコマンドインジェクション脆弱性CVE-2026-103406（CVSS v3.1スコア9.8）について、Juniper自社のSIRTが実際の悪用事例を確認・報告した。認証不要でリモートから攻撃者がrootとして任意のコマンドを実行可能。影響バージョンはSession Smart RouterおよびSession Smart Conductor 7.0.5、7.1.7、7.2.3より前のバージョン。勧告JSA112183が10月28日に公開済みで、各修正バージョンへの速やかな更新が推奨される。</p>
+        </details>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">The Elec / Radware・Check Point</div>
+          <div class="card-badges">
+            <span class="impact impact-medium">重要度 中</span>
+            <span class="card-date">2026-11-30</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://www.thelec.net/news/articleView.html?idxno=15905" target="_blank" rel="noopener">Radwareのファイアウォール侵害を起点にCheck Pointのセキュリティサーバー24台に影響——CVE-2026-16232が悪用</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">セキュリティ機器大手Radwareの内部クラウドWAF管理APIへの不正アクセスを起点として、Check PointのSmartConsoleの認証バイパス脆弱性CVE-2026-16232が悪用され、Check Pointセキュリティサーバー24台が侵害されたことが明らかになった。攻撃者は11月19日にRadwareへの不正アクセスを開始し、侵害されたセキュリティ管理インフラを踏み台にしてChek Point製品に影響を拡大した。セキュリティ製品自体が侵害の起点となるサプライチェーン型リスクとして業界全体での注意が喚起されている。</p>
+        </details>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <span class="footer-brand">DX・AI・AWS Update</span>
+    <span>2026-12-01 &nbsp; 過去24時間以内のアップデートを自動収集。情報の正確性は各リンク先をご確認ください。RSS: 全フィード FAILED (DNS解決エラー) / Web検索のみで補完</span>
+  </div>
+</footer>
+
+</body>
+</html>
