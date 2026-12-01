@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DX・AI・AWS Update</title>
+<style>
+:root{
+  --black:#0a0a0a;
+  --white:#ffffff;
+  --red:#E60012;
+  --gray:#f2f2f2;
+  --mid:#888;
+  --border:#e0e0e0;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Helvetica Neue','Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;
+  background:var(--white);
+  color:var(--black);
+  font-size:16px;
+  line-height:1.6;
+}
+a{color:inherit;text-decoration:none}
+header{background:var(--black);color:var(--white);padding:4rem 0 3.5rem}
+.container{max-width:960px;margin:0 auto;padding:0 2rem}
+.header-label{font-size:.7rem;font-weight:700;letter-spacing:.25em;color:var(--red);text-transform:uppercase;margin-bottom:1.25rem}
+h1{font-size:clamp(2rem,5vw,3.5rem);font-weight:900;line-height:1.05;letter-spacing:-.02em;margin-bottom:1.5rem}
+.header-date{font-size:.8rem;letter-spacing:.15em;color:#888;font-weight:400}
+nav{border-bottom:2px solid var(--black);background:var(--white);position:sticky;top:0;z-index:100}
+nav .container{display:flex;gap:0;overflow-x:auto}
+.nav-link{font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mid);padding:1rem 1.5rem;border-right:1px solid var(--border);white-space:nowrap;transition:color .15s,background .15s}
+.nav-link:first-child{border-left:1px solid var(--border)}
+.nav-link:hover{color:var(--black);background:var(--gray)}
+main{padding:0}
+.section{border-bottom:1px solid var(--border)}
+.section-header{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:1.5rem;padding:3rem 0 2rem;border-bottom:1px solid var(--border)}
+.section-num{font-size:4rem;font-weight:900;color:var(--gray);line-height:1;letter-spacing:-.04em;min-width:4rem;text-align:right}
+.section-title{font-size:clamp(1.1rem,2.5vw,1.5rem);font-weight:900;letter-spacing:-.01em;line-height:1.2}
+.section-title span{display:block;font-size:.7rem;font-weight:400;letter-spacing:.15em;text-transform:uppercase;color:var(--mid);margin-bottom:.4rem}
+.section-domestic .section-num{color:#ffe0e0}
+.section-title{color:var(--red)}
+.card{display:grid;grid-template-columns:1fr;border-bottom:1px solid var(--border);padding:2rem 0}
+.card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-bottom:.75rem;flex-wrap:wrap}
+.card-service{font-size:.7rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--mid)}
+.card-badges{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.impact{font-size:.65rem;font-weight:700;letter-spacing:.08em;padding:.2rem .6rem;text-transform:uppercase}
+.impact-high{background:var(--red);color:var(--white)}
+.impact-medium{background:var(--black);color:var(--white)}
+.impact-low{background:var(--gray);color:var(--black)}
+.card-date{font-size:.7rem;color:var(--mid);letter-spacing:.05em}
+.card-title{font-size:clamp(1rem,2vw,1.2rem);font-weight:800;line-height:1.3;letter-spacing:-.01em;margin-bottom:.5rem}
+.card-title a{border-bottom:2px solid transparent;transition:border-color .15s}
+.card-title a:hover{border-bottom-color:var(--black)}
+.section-domestic .card-title a:hover{border-bottom-color:var(--red)}
+details{margin-top:.75rem}
+summary{list-style:none;display:flex;align-items:center;gap:.5rem;cursor:pointer;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mid);width:fit-content;padding:.25rem 0;border-bottom:1px solid var(--border);transition:color .15s,border-color .15s}
+summary::-webkit-details-marker{display:none}
+summary::before{content:'';display:inline-block;width:.5rem;height:.5rem;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .2s;flex-shrink:0}
+details[open] summary::before{transform:rotate(45deg);margin-top:-.25rem}
+summary:hover{color:var(--black);border-color:var(--black)}
+.section-domestic summary:hover{color:var(--red);border-color:var(--red)}
+.card-desc{margin-top:1rem;font-size:.9rem;line-height:1.9;color:#333;max-width:680px}
+.empty-note{padding:2rem 0;font-size:.9rem;color:var(--mid);letter-spacing:.05em}
+footer{background:var(--black);color:#555;padding:2.5rem 0;font-size:.72rem;letter-spacing:.1em}
+footer .container{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.footer-brand{font-weight:900;font-size:1rem;color:var(--white);letter-spacing:-.01em}
+@media(max-width:640px){h1{font-size:2rem}.section-num{font-size:2.5rem;min-width:2.5rem}.nav-link{padding:.75rem 1rem}header{padding:2.5rem 0 2rem}}
+@media print{nav,footer{display:none}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <h1>DX・AI・AWS Update</h1>
+    <p class="header-date">2026 &mdash; 12 &mdash; 02 &nbsp;&nbsp;/&nbsp;&nbsp; Past 24 Hours</p>
+  </div>
+</header>
+
+<nav>
+  <div class="container">
+    <a class="nav-link" href="#domestic">01 &nbsp; 国内 IT・DX</a>
+    <a class="nav-link" href="#ai">02 &nbsp; AI</a>
+    <a class="nav-link" href="#aws">03 &nbsp; AWS</a>
+    <a class="nav-link" href="#security">04 &nbsp; セキュリティ</a>
+  </div>
+</nav>
+
+<main>
+
+  <!-- 01 国内IT・DX -->
+  <section class="section section-domestic" id="domestic">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-num">01</div>
+        <div>
+          <div class="section-title">
+            <span>Domestic IT / DX</span>
+            国内 IT・DX<br>最新動向
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">NEC</div>
+          <div class="card-badges">
+            <span class="impact impact-medium">注目</span>
+            <span class="card-date">2026-12-01</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://jpn.nec.com/press/202612/20261201_02.html" target="_blank" rel="noopener">NEC、顔色・声から心身の状態を見立てる対話AIを開発——避難所支援を想定、2027年度の事業化へ</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">NECが顔色認識AIと音声認識AIを組み合わせてLLMに入力し、ユーザーの疲労・健康状態を推定する対話型AIシステムを発表。タブレット端末越しに顔色・声の特徴を分析し、心身の状態を見立てる。災害時の避難所運営支援などへの活用を想定しており、2027年度の事業化を目指す。医療・介護・防災分野での早期実装が期待されるとしている。</p>
+        </details>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 02 AI -->
+  <section class="section section-ai" id="ai">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-num">02</div>
+        <div>
+          <div class="section-title">
+            <span>Artificial Intelligence</span>
+            AI 最新<br>アップデート
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">Amazon / AWS re:Invent 2026</div>
+          <div class="card-badges">
+            <span class="impact impact-high">重要度 高</span>
+            <span class="card-date">2026-12-01</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://www.eweek.com/news/aws-reinvent-2026-keynote-ai/" target="_blank" rel="noopener">Amazon「Ergo」——Amazon初の自社開発オープンウェイトモデルがre:Invent 2026 CEO基調講演でGA公開</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">AWS re:Invent 2026のCEO基調講演（12月1日）でMatt GarmanがAmazon初の自社開発オープンウェイトモデル「Ergo」を発表・一般公開。ダウンロードして自社環境で実行できる。OpenAI CEOのSam Altmanも基調講演に登壇し、両社の戦略的連携強化を公表した。re:Invent 2026の目玉発表として業界の注目を集めている。</p>
+        </details>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">Anthropic / AWS re:Invent 2026</div>
+          <div class="card-badges">
+            <span class="impact impact-medium">注目</span>
+            <span class="card-date">2026-12-01</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://tbreak.com/aws-reinvent-2026-keynote-announcements-matt-garman/" target="_blank" rel="noopener">Claude Managed Agents——顧客データセンター内での初のClaudeオンプレミス稼働をAWS AI Factoriesで実現</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">AWS re:Invent 2026の基調講演で、AnthropicのClaudeがAWS AI FactoriesとAmazon Bedrockを通じて顧客データセンター内で初めて稼働できるようになると発表された。機密データを外部クラウドに送出できない金融・医療・政府機関向けの対応で、「Claude Managed Agents」として提供される。AWS AI Factoriesはデータセンター内にAWSが展開・管理する専用AIインフラ環境。</p>
+        </details>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 03 AWS -->
+  <section class="section section-aws" id="aws">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-num">03</div>
+        <div>
+          <div class="section-title">
+            <span>Amazon Web Services</span>
+            AWS 最新<br>アップデート
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">AWS re:Invent 2026</div>
+          <div class="card-badges">
+            <span class="impact impact-high">重要度 高</span>
+            <span class="card-date">2026-12-01</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://www.eweek.com/news/aws-reinvent-2026-keynote-ai/" target="_blank" rel="noopener">AWS「Greenlight」（プレビュー）——エージェントが書き換えられないガバナンスルールを外部から数学的に強制する新サービス</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">re:Invent 2026でAWSが発表した「Greenlight」（プレビュー）は、AIエージェントが自身のルールを書き換えたり迂回したりできないよう、エージェントの外部からポリシーを強制するガバナンスサービス。数学的な自動推論を用いてポリシーを検証するため、エージェントの推論によってルールが上書きされることがない。エージェント時代のセキュリティ基盤として期待される。価格・提供リージョン・GA日程は未発表。</p>
+        </details>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">AWS re:Invent 2026</div>
+          <div class="card-badges">
+            <span class="impact impact-medium">注目</span>
+            <span class="card-date">2026-12-01</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://dev.to/pmamidala/aws-reinvent-2026-ceo-keynote-ergo-greenlight-and-the-duckdb-bet-plus-what-readers-actually-2kam" target="_blank" rel="noopener">Amazon Athena + DuckDB（プレビュー）——100GB超ジョブで最大2倍高速・50%コスト削減を実現</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">re:Invent 2026でAWSがAmazon AthenaへのDuckDBエンジン統合（プレビュー）を発表。100GB以上の大規模クエリジョブで従来比最大2倍の高速化と最大50%のコスト削減が見込める。DuckDBはインプロセスで動作するOLAPエンジンであり、大規模分析クエリのスループット向上に強みを持つ。同日、AWS Contextも一般公開（GA）となり、コンテキストグラフ作成が無料で利用可能になった。</p>
+        </details>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">AWS re:Invent 2026</div>
+          <div class="card-badges">
+            <span class="impact impact-medium">注目</span>
+            <span class="card-date">2026-12-01</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://tbreak.com/aws-reinvent-2026-keynote-announcements-matt-garman/" target="_blank" rel="noopener">AWS Continuum（プレビュー）——Threats・AI Agents・Supply Chainの3領域に対応した継続的リスク管理基盤</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">re:Invent 2026でAWSが「AWS Continuum」（プレビュー）を発表。サイバー脅威（Continuum for Threats）、AIエージェント（Continuum for AI Agents）、サプライチェーン（Continuum for Supply Chain）の3領域で継続的なリスクモニタリングと証跡収集を提供する。セキュリティ・コンプライアンス・監査向けにAWS Assuranceとの連携も発表され、継続的な監視による自動的な証跡収集が可能になる。</p>
+        </details>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 04 セキュリティ -->
+  <section class="section section-security" id="security">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-num">04</div>
+        <div>
+          <div class="section-title">
+            <span>Cybersecurity</span>
+            セキュリティ<br>最新動向
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">CISA / Dark Reading</div>
+          <div class="card-badges">
+            <span class="impact impact-high">重要度 高</span>
+            <span class="card-date">2026-12-01</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://www.darkreading.com/application-security/react2keys-campaign-credentials-react2shell" target="_blank" rel="noopener">「React2Keys」キャンペーン——Next.js CVE-2025-55182（CVSS 9.1以上）を悪用した大規模な組織資格情報窃取攻撃が進行中</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">攻撃キャンペーン「React2Keys」がNext.jsのReact2Shell脆弱性（CVE-2025-55182、CVSS最大10.0）を悪用し、組織の認証情報を大規模に窃取していると報告された。認証不要でリモートから悪用可能な重大な脆弱性であり、Next.jsアプリケーションを利用している組織は修正済みバージョンへの速やかなアップデートが必要。影響を受けているか確認するためのIOCリストがDark Readingに掲載されている。</p>
+        </details>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">CISA / SecurityWeek</div>
+          <div class="card-badges">
+            <span class="impact impact-high">重要度 高</span>
+            <span class="card-date">2026-12-01</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://www.securityweek.com/typo3-cms-vulnerability-exploited-in-attacks/" target="_blank" rel="noopener">Typo3 CMS CVE-2026-125160——CISAがKEVカタログへ追加、実際の攻撃での悪用を確認</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">CISAがTypo3 CMS（CVE-2026-125160）をKnown Exploited Vulnerabilities（KEV）カタログに追加した。すでに実際の攻撃（in-the-wild exploitation）での悪用が確認されており、連邦機関は定められた期限内のパッチ適用が義務付けられた。Typo3を利用している組織は速やかに最新バージョンへのアップデートを推奨。KEVカタログへの追加は深刻な悪用が進行していることを示す。</p>
+        </details>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">Rejetto / SecurityWeek</div>
+          <div class="card-badges">
+            <span class="impact impact-high">重要度 高</span>
+            <span class="card-date">2026-12-01</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://www.securityweek.com/exploitation-hits-rejetto-hfs-vulnerability-discovered-by-ai/" target="_blank" rel="noopener">CVE-2026-61500（Rejetto HFS、CVSS 9.3）——AI発見の認証バイパス脆弱性、実際の悪用が激化——HFS 3.2.1への更新必須</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">HTTP File Server（HFS）3.0.0〜3.2.0のセッション-cookie署名鍵を暗号学的に弱いPRNGで生成している脆弱性（CVE-2026-61500、CVSS 9.3）に対する実際の悪用が激化している。AIツールによって発見されたこの脆弱性は7月にリリースされたHFS 3.2.1で修正済みだが、未パッチ環境への攻撃が継続。攻撃者はセッションキーを回収して管理者権限を奪取・リモートコード実行が可能。HFS 3.2.1以降への速やかな更新が必須。</p>
+        </details>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <span class="footer-brand">DX・AI・AWS Update</span>
+    <span>2026-12-02 &nbsp; 過去24時間以内のアップデートを自動収集。情報の正確性は各リンク先をご確認ください。</span>
+  </div>
+</footer>
+
+</body>
+</html>
