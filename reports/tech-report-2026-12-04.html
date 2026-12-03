@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DX・AI・AWS Update</title>
+<style>
+:root{
+  --black:#0a0a0a;
+  --white:#ffffff;
+  --red:#E60012;
+  --gray:#f2f2f2;
+  --mid:#888;
+  --border:#e0e0e0;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Helvetica Neue','Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;
+  background:var(--white);
+  color:var(--black);
+  font-size:16px;
+  line-height:1.6;
+}
+a{color:inherit;text-decoration:none}
+header{background:var(--black);color:var(--white);padding:4rem 0 3.5rem}
+.container{max-width:960px;margin:0 auto;padding:0 2rem}
+.header-label{font-size:.7rem;font-weight:700;letter-spacing:.25em;color:var(--red);text-transform:uppercase;margin-bottom:1.25rem}
+h1{font-size:clamp(2rem,5vw,3.5rem);font-weight:900;line-height:1.05;letter-spacing:-.02em;margin-bottom:1.5rem}
+.header-date{font-size:.8rem;letter-spacing:.15em;color:#888;font-weight:400}
+nav{border-bottom:2px solid var(--black);background:var(--white);position:sticky;top:0;z-index:100}
+nav .container{display:flex;gap:0;overflow-x:auto}
+.nav-link{font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mid);padding:1rem 1.5rem;border-right:1px solid var(--border);white-space:nowrap;transition:color .15s,background .15s}
+.nav-link:first-child{border-left:1px solid var(--border)}
+.nav-link:hover{color:var(--black);background:var(--gray)}
+main{padding:0}
+.section{border-bottom:1px solid var(--border)}
+.section-header{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:1.5rem;padding:3rem 0 2rem;border-bottom:1px solid var(--border)}
+.section-num{font-size:4rem;font-weight:900;color:var(--gray);line-height:1;letter-spacing:-.04em;min-width:4rem;text-align:right}
+.section-title{font-size:clamp(1.1rem,2.5vw,1.5rem);font-weight:900;letter-spacing:-.01em;line-height:1.2}
+.section-title span{display:block;font-size:.7rem;font-weight:400;letter-spacing:.15em;text-transform:uppercase;color:var(--mid);margin-bottom:.4rem}
+.section-domestic .section-num{color:#ffe0e0}
+.section-title{color:var(--red)}
+.card{display:grid;grid-template-columns:1fr;border-bottom:1px solid var(--border);padding:2rem 0}
+.card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-bottom:.75rem;flex-wrap:wrap}
+.card-service{font-size:.7rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--mid)}
+.card-badges{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.impact{font-size:.65rem;font-weight:700;letter-spacing:.08em;padding:.2rem .6rem;text-transform:uppercase}
+.impact-high{background:var(--red);color:var(--white)}
+.impact-medium{background:var(--black);color:var(--white)}
+.impact-low{background:var(--gray);color:var(--black)}
+.card-date{font-size:.7rem;color:var(--mid);letter-spacing:.05em}
+.card-title{font-size:clamp(1rem,2vw,1.2rem);font-weight:800;line-height:1.3;letter-spacing:-.01em;margin-bottom:.5rem}
+.card-title a{border-bottom:2px solid transparent;transition:border-color .15s}
+.card-title a:hover{border-bottom-color:var(--black)}
+.section-domestic .card-title a:hover{border-bottom-color:var(--red)}
+details{margin-top:.75rem}
+summary{list-style:none;display:flex;align-items:center;gap:.5rem;cursor:pointer;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mid);width:fit-content;padding:.25rem 0;border-bottom:1px solid var(--border);transition:color .15s,border-color .15s}
+summary::-webkit-details-marker{display:none}
+summary::before{content:'';display:inline-block;width:.5rem;height:.5rem;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .2s;flex-shrink:0}
+details[open] summary::before{transform:rotate(45deg);margin-top:-.25rem}
+summary:hover{color:var(--black);border-color:var(--black)}
+.section-domestic summary:hover{color:var(--red);border-color:var(--red)}
+.card-desc{margin-top:1rem;font-size:.9rem;line-height:1.9;color:#333;max-width:680px}
+.empty-note{padding:2rem 0;font-size:.9rem;color:var(--mid);letter-spacing:.05em}
+footer{background:var(--black);color:#555;padding:2.5rem 0;font-size:.72rem;letter-spacing:.1em}
+footer .container{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.footer-brand{font-weight:900;font-size:1rem;color:var(--white);letter-spacing:-.01em}
+@media(max-width:640px){h1{font-size:2rem}.section-num{font-size:2.5rem;min-width:2.5rem}.nav-link{padding:.75rem 1rem}header{padding:2.5rem 0 2rem}}
+@media print{nav,footer{display:none}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <h1>DX・AI・AWS Update</h1>
+    <p class="header-date">2026 &mdash; 12 &mdash; 04 &nbsp;&nbsp;/&nbsp;&nbsp; Past 24 Hours</p>
+  </div>
+</header>
+
+<nav>
+  <div class="container">
+    <a class="nav-link" href="#domestic">01 &nbsp; 国内 IT・DX</a>
+    <a class="nav-link" href="#ai">02 &nbsp; AI</a>
+    <a class="nav-link" href="#aws">03 &nbsp; AWS</a>
+    <a class="nav-link" href="#security">04 &nbsp; セキュリティ</a>
+  </div>
+</nav>
+
+<main>
+
+  <!-- 01 国内IT・DX -->
+  <section class="section section-domestic" id="domestic">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-num">01</div>
+        <div>
+          <div class="section-title">
+            <span>Domestic IT / DX</span>
+            国内 IT・DX<br>最新動向
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">IIJ（インターネットイニシアティブ）</div>
+          <div class="card-badges">
+            <span class="impact impact-medium">注目</span>
+            <span class="card-date">2026-12-03</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://prtimes.jp/main/html/rd/p/000000075.000165540.html" target="_blank" rel="noopener">IIJ「DX・AI活用アセスメント with IIJ」に組織のAI活用成熟度を診断する新機能を追加——全社展開の壁を可視化し、AIファースト経営へのロードマップ策定を支援</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">IIJが12月3日、企業のDX推進状況とAI活用の実態を多角的に評価する「DX・AI活用アセスメント with IIJ」に、組織のAI活用成熟度を段階的に測定する新機能を追加した。同サービスはIIJ独自のフレームワークに基づくアセスメントで、AI導入が個人・部門止まりになっているか、全社展開に移行できているかを可視化する。JIPDECの「企業IT利活用動向調査2026」でも組織としてAIを活用している企業は依然として36%にとどまると報告されており、成熟度評価ツールへの需要は高まっている。診断結果に基づいてAI活用のボトルネックを特定し、次のステップへの具体的な提言を受けられる点が特徴とされている。</p>
+        </details>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">イプロス / 製造DX協会</div>
+          <div class="card-badges">
+            <span class="impact impact-low">イベント</span>
+            <span class="card-date">2026-12-03</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://prtimes.jp/main/html/rd/p/000000254.000001332.html" target="_blank" rel="noopener">製造・建設向けAI/DX展「イプロスAI-産業World 2026」12月9日開幕——村田製作所・清水建設・ヤマハ発動機など100社超出展・50講演超が集結</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">イプロスと製造DX協会が12月3日、12月9日（火）から東京国際フォーラムで開催する製造・建設業界向けAI/DX展「イプロスAI-産業World 2026」の詳細を発表した。村田製作所・清水建設・ヤマハ発動機など大手100社超が出展し、50講演超を提供する予定だ。製造DX協会の代表理事も「AIの個人止まりからの脱却」「図面データを活用したAI見積の実践」などの実践的講演を行う。生成AIを製造現場全体に浸透させるためのユースケース共有と技術展示の場として、業種を超えた参加者の交流が期待される。</p>
+        </details>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 02 AI -->
+  <section class="section section-ai" id="ai">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-num">02</div>
+        <div>
+          <div class="section-title">
+            <span>Artificial Intelligence</span>
+            AI 最新<br>アップデート
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">Amazon Web Services</div>
+          <div class="card-badges">
+            <span class="impact impact-high">重要度 高</span>
+            <span class="card-date">2026-12-03</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://venturebeat.com/technology/amazon-debuts-open-weights-ai-model-ergo-running-at-up-to-2-200-tokens-per-second-on-its-trainium-chips/" target="_blank" rel="noopener">Amazon Ergo——1.1兆パラメータのMoEオープンウェイトモデルをAWS re:Invent 2026で発表・Bedrock提供開始、米オープンウェイトモデル7コーディングベンチマークで首位</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">AWSがAWS re:Invent 2026で、1.1兆パラメータのMixture-of-Experts（MoE）アーキテクチャを採用したオープンウェイトモデル「Amazon Ergo」を発表した。推論時にアクティブなパラメータは55億（全体の約5%）で、文脈ウィンドウは100万トークン。コーディングとエージェント作業に特化して設計されており、Amazonが発表した米国オープンウェイトモデルの7つのコーディングベンチマークで1位を主張している。Amazon Ergo Open Weight Licenseのもとで商用利用・再配布が無償で許可されており、Amazon Bedrockでは入力1Mトークンあたり1ドル・出力3ドルで提供。Trainium3SRチップとの組み合わせで最大毎秒2,200トークンの推論速度を実現するとされる。</p>
+        </details>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">OpenAI</div>
+          <div class="card-badges">
+            <span class="impact impact-medium">注目</span>
+            <span class="card-date">2026-12-03</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://www.engadget.com/2322656/openai-is-testing-dots-personal-agents-on-its-20-month-plus-tier/" target="_blank" rel="noopener">OpenAI「Dots」常時起動エージェント、ChatGPT Plusプランへのテスト展開を開始——月額20ドルプランで利用可能な範囲が拡大</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">OpenAIが12月3日、9月のDevDayで発表した常時起動型AIエージェント「Dots」を、一部のChatGPT Plus（月額20ドル）ユーザーへのテスト展開を開始した。これまでDots はProプラン（月額200ドル）以上が必須だったが、今回のテストで大幅に裾野が広がる可能性がある。Dotsはバックグラウンドで継続的に動作し、指定されたタスクを自律的に実行するパーソナルエージェントで、利用量はPlus計画のクォータ対象外になる予定とされている。現時点でテストは米国選択ユーザー限定で、欧州・英国・スイスは対象外。OpenAIは計画の詳細や恒久的な提供条件は未発表としている。</p>
+        </details>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 03 AWS -->
+  <section class="section section-aws" id="aws">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-num">03</div>
+        <div>
+          <div class="section-title">
+            <span>Amazon Web Services</span>
+            AWS 最新<br>アップデート
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">AWS re:Invent 2026 Technical Innovations Keynote</div>
+          <div class="card-badges">
+            <span class="impact impact-high">重要度 高</span>
+            <span class="card-date">2026-12-03</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://www.binance.com/en/square/post/12-03-2026-aws-sets-trainium4-commercialization-timeline-at-re-invent-2026-advances-dual-chip-strategy-394931299737600" target="_blank" rel="noopener">AWS Trainium4——Technical Innovations Keynoteでスペック詳細公開、Trainium3比10倍の演算性能・5倍のメモリ帯域幅を実現、2027年下半期に量産予定</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">12月3日開催のAWS re:Invent 2026 Technical Innovations Keynoteで、AWSがTrainium4の詳細スペックを公開した。Trainium3比で演算性能10倍・メモリ帯域幅5倍・メモリ容量2倍を達成し、4ビット精度（CPTC量子化技術）で98%の有効精度を実現するとしている。JPMorganは「質的には期待以上、商用化スケジュールは若干後ろ倒し」と評した。同Keynoteでは独自量子化技術CPTCも紹介され、低精度でも高品質な推論を実現するAWS独自チップ戦略の全体像が示された。量産は2027年下半期を予定しており、Trainium3SRと組み合わせた現行の高速推論ソリューションを経由しながらTrainium4への移行が段階的に進む見通し。</p>
+        </details>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">Amazon Web Services</div>
+          <div class="card-badges">
+            <span class="impact impact-medium">注目</span>
+            <span class="card-date">2026-12-03</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://www.datacenterdynamics.com/en/news/aws-launches-seventh-generation-nitro-card/" target="_blank" rel="noopener">AWS Nitro第7世代カード発表——ネットワーク帯域幅1.6Tbps（前世代比4倍）、Graviton5搭載C9gnインスタンスで初採用</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">AWSがre:Invent 2026でAWS Nitro第7世代カードを発表した。ネットワーク帯域幅は前世代Nitro v6比4倍となる1.6Tbpsを実現し、パケット処理スループットも50%向上している。初採用となるAmazon EC2 C9gnインスタンスでは最大600Gbpsのネットワーキングが提供される。さらに、Graviton5の高周波数バリアントを搭載したX9gdz instancesのプレビューも同時に発表された。AWS CEOのMatt Garmanがキーノートで「Gravitonのデータセンター投入需要は極めて高い」と述べるなど、AIワークロード増大に応じたネットワーク・インフラ強化が継続的に進められている。</p>
+        </details>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 04 セキュリティ -->
+  <section class="section section-security" id="security">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-num">04</div>
+        <div>
+          <div class="section-title">
+            <span>Cybersecurity</span>
+            セキュリティ<br>最新動向
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">CODESYS / CERT@VDE / The Hacker News</div>
+          <div class="card-badges">
+            <span class="impact impact-high">重要度 高</span>
+            <span class="card-date">2026-12-03</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://thehackernews.com/2026/12/critical-codesys-flaw-lets-hackers-take.html" target="_blank" rel="noopener">CODESYS Control に CVSS 9.8 の脆弱性（CVE-2026-127148）——認証不要のリモートコード実行、26製品が影響・産業用PLCの完全乗っ取りが可能</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">CODESYS GmbHが12月3日、産業用制御システム（ICS）向けソフトウェアランタイム「CODESYS Control」においてCVSS 3.1スコア9.8の脆弱性（CVE-2026-127148）を含む計9件の脆弱性を修正した。CVE-2026-127148はCmpChannelMgrコンポーネントのパケット長チェック不足によるアウトオブバウンズ書き込み（CWE-787）で、認証不要のリモート攻撃者が細工したネットワークパケットを送信するだけで任意コード実行が可能となる。影響範囲は26製品にわたり、うち13製品の修正版がリリース済みで残りは今月中のリリースを予定。現時点でCERT@VDEは実際の悪用・公開エクスプロイトの確認はないとしているが、産業用PLCを使用する組織は修正版（3.5.22.50 / 4.24.0.0以降）への速やかなアップデートが必要。</p>
+        </details>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">JetBrains / The Hacker News</div>
+          <div class="card-badges">
+            <span class="impact impact-high">重要度 高</span>
+            <span class="card-date">2026-12-03</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://thehackernews.com/2026/12/critical-jetbrains-teamcity-flaw-lets.html" target="_blank" rel="noopener">JetBrains TeamCity On-Premises に CVSS 9.1 の認証バイパス脆弱性（CVE-2026-136858）——ビルドエージェントの認証不要な乗っ取りが可能、2026.1.7・2026.2.3・2026.3で修正</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">JetBrainsが12月3日、CI/CDプラットフォーム「TeamCity On-Premises」の認証バイパス脆弱性（CVE-2026-136858、CVSS 9.1）を修正したと発表した。エージェントポーリングプロトコルに存在するこの欠陥を悪用すると、認証なしで認可済みビルドエージェントを乗っ取り、ビルドパイプラインへの不正なコード注入やシークレットの窃取が可能となる。ソフトウェアサプライチェーン攻撃の起点となりうる重大な脆弱性で、修正バージョンはTeamCity On-Premises 2026.1.7・2026.2.3・2026.3。TeamCity Cloudは既に修正済み。現時点で実際の悪用の確認はないが、開発環境を運用する組織は即時アップデートを強く推奨する。</p>
+        </details>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">Linux Kernel / Red Hat / The Hacker News</div>
+          <div class="card-badges">
+            <span class="impact impact-high">重要度 高</span>
+            <span class="card-date">2026-12-03</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://thehackernews.com/2026/12/critical-21-year-old-linux-kernel-flaw.html" target="_blank" rel="noopener">Linuxカーネルに21年間存在したCVSS 9.1の脆弱性（CVE-2026-139281）——NetfilterのIPv6フラグメント処理バグ、細工したパケットでステートフルFWルールのバイパスが可能</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">12月3日、Linuxカーネルのip6_tablesコンポーネント（Netfilter）に21年以上にわたって存在していた脆弱性（CVE-2026-139281、Red Hat評価CVSS 9.1）が公開された。IPv6フラグメントパケットの処理ロジックに欠陥があり、攻撃者は細工した細分化パケットを送信することでステートフルなファイアウォールルールを回避し、本来到達できないはずのサービスへのアクセスが可能となる。影響を受けるのはip6tablesを有効にしたLinuxカーネルを搭載するシステム全般で、特にRHELやCentOS、各Linuxディストリビューションを利用する組織は修正カーネルパッケージへの更新が必要。現時点で公開エクスプロイトや実際の悪用は確認されていない。</p>
+        </details>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">Google / The Hacker News</div>
+          <div class="card-badges">
+            <span class="impact impact-medium">注目</span>
+            <span class="card-date">2026-12-03</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://thehackernews.com/2026/12/google-fixes-android-video-decoder-and.html" target="_blank" rel="noopener">Google Android 2026年12月セキュリティアップデート公開——ユーザー操作不要のRCEを含む脆弱性を修正（CVE-2026-59024・CVE-2026-59039）</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">Googleが12月3日、Androidの2026年12月度セキュリティアップデートを公開した。今回のアップデートでは、ユーザー操作なしにリモートコード実行が可能となる重大な脆弱性2件を含む複数の欠陥が修正されている。CVE-2026-59024はMPEG-2ビデオデコーダーのメモリ安全性問題で、特定動画ファイルを受信するだけで悪用される可能性がある。CVE-2026-59039はIMS（IP Multimedia Subsystem）サービスのレースコンディションを悪用したRCEで、どちらも認証不要で悪用できる点が深刻。セキュリティパッチレベル2026-12-01以降への更新でこれらの問題が解決される。Androidデバイスを業務利用している組織は速やかに最新セキュリティパッチの適用を確認すること。</p>
+        </details>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <span class="footer-brand">DX・AI・AWS Update</span>
+    <span>2026-12-04 &nbsp; 過去24時間以内のアップデートを自動収集。情報の正確性は各リンク先をご確認ください。</span>
+  </div>
+</footer>
+
+</body>
+</html>
