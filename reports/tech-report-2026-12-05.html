@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DX・AI・AWS Update</title>
+<style>
+:root{
+  --black:#0a0a0a;
+  --white:#ffffff;
+  --red:#E60012;
+  --gray:#f2f2f2;
+  --mid:#888;
+  --border:#e0e0e0;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Helvetica Neue','Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;
+  background:var(--white);
+  color:var(--black);
+  font-size:16px;
+  line-height:1.6;
+}
+a{color:inherit;text-decoration:none}
+header{background:var(--black);color:var(--white);padding:4rem 0 3.5rem}
+.container{max-width:960px;margin:0 auto;padding:0 2rem}
+.header-label{font-size:.7rem;font-weight:700;letter-spacing:.25em;color:var(--red);text-transform:uppercase;margin-bottom:1.25rem}
+h1{font-size:clamp(2rem,5vw,3.5rem);font-weight:900;line-height:1.05;letter-spacing:-.02em;margin-bottom:1.5rem}
+.header-date{font-size:.8rem;letter-spacing:.15em;color:#888;font-weight:400}
+nav{border-bottom:2px solid var(--black);background:var(--white);position:sticky;top:0;z-index:100}
+nav .container{display:flex;gap:0;overflow-x:auto}
+.nav-link{font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mid);padding:1rem 1.5rem;border-right:1px solid var(--border);white-space:nowrap;transition:color .15s,background .15s}
+.nav-link:first-child{border-left:1px solid var(--border)}
+.nav-link:hover{color:var(--black);background:var(--gray)}
+main{padding:0}
+.section{border-bottom:1px solid var(--border)}
+.section-header{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:1.5rem;padding:3rem 0 2rem;border-bottom:1px solid var(--border)}
+.section-num{font-size:4rem;font-weight:900;color:var(--gray);line-height:1;letter-spacing:-.04em;min-width:4rem;text-align:right}
+.section-title{font-size:clamp(1.1rem,2.5vw,1.5rem);font-weight:900;letter-spacing:-.01em;line-height:1.2}
+.section-title span{display:block;font-size:.7rem;font-weight:400;letter-spacing:.15em;text-transform:uppercase;color:var(--mid);margin-bottom:.4rem}
+.section-domestic .section-num{color:#ffe0e0}
+.section-title{color:var(--red)}
+.card{display:grid;grid-template-columns:1fr;border-bottom:1px solid var(--border);padding:2rem 0}
+.card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-bottom:.75rem;flex-wrap:wrap}
+.card-service{font-size:.7rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--mid)}
+.card-badges{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.impact{font-size:.65rem;font-weight:700;letter-spacing:.08em;padding:.2rem .6rem;text-transform:uppercase}
+.impact-high{background:var(--red);color:var(--white)}
+.impact-medium{background:var(--black);color:var(--white)}
+.impact-low{background:var(--gray);color:var(--black)}
+.card-date{font-size:.7rem;color:var(--mid);letter-spacing:.05em}
+.card-title{font-size:clamp(1rem,2vw,1.2rem);font-weight:800;line-height:1.3;letter-spacing:-.01em;margin-bottom:.5rem}
+.card-title a{border-bottom:2px solid transparent;transition:border-color .15s}
+.card-title a:hover{border-bottom-color:var(--black)}
+.section-domestic .card-title a:hover{border-bottom-color:var(--red)}
+details{margin-top:.75rem}
+summary{list-style:none;display:flex;align-items:center;gap:.5rem;cursor:pointer;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mid);width:fit-content;padding:.25rem 0;border-bottom:1px solid var(--border);transition:color .15s,border-color .15s}
+summary::-webkit-details-marker{display:none}
+summary::before{content:'';display:inline-block;width:.5rem;height:.5rem;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .2s;flex-shrink:0}
+details[open] summary::before{transform:rotate(45deg);margin-top:-.25rem}
+summary:hover{color:var(--black);border-color:var(--black)}
+.section-domestic summary:hover{color:var(--red);border-color:var(--red)}
+.card-desc{margin-top:1rem;font-size:.9rem;line-height:1.9;color:#333;max-width:680px}
+.empty-note{padding:2rem 0;font-size:.9rem;color:var(--mid);letter-spacing:.05em}
+footer{background:var(--black);color:#555;padding:2.5rem 0;font-size:.72rem;letter-spacing:.1em}
+footer .container{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.footer-brand{font-weight:900;font-size:1rem;color:var(--white);letter-spacing:-.01em}
+@media(max-width:640px){h1{font-size:2rem}.section-num{font-size:2.5rem;min-width:2.5rem}.nav-link{padding:.75rem 1rem}header{padding:2.5rem 0 2rem}}
+@media print{nav,footer{display:none}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <h1>DX・AI・AWS Update</h1>
+    <p class="header-date">2026 &mdash; 12 &mdash; 05 &nbsp;&nbsp;/&nbsp;&nbsp; Past 24 Hours</p>
+  </div>
+</header>
+
+<nav>
+  <div class="container">
+    <a class="nav-link" href="#domestic">01 &nbsp; 国内 IT・DX</a>
+    <a class="nav-link" href="#ai">02 &nbsp; AI</a>
+    <a class="nav-link" href="#aws">03 &nbsp; AWS</a>
+    <a class="nav-link" href="#security">04 &nbsp; セキュリティ</a>
+  </div>
+</nav>
+
+<main>
+
+  <!-- 01 国内IT・DX -->
+  <section class="section section-domestic" id="domestic">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-num">01</div>
+        <div>
+          <div class="section-title">
+            <span>Domestic IT / DX</span>
+            国内 IT・DX<br>最新動向
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">ビジネスエンジニアリング（B-EN-G）</div>
+          <div class="card-badges">
+            <span class="impact impact-high">重要度 高</span>
+            <span class="card-date">2026-12-04</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://www.sbbit.jp/article/cont1/189023" target="_blank" rel="noopener">ビジネスエンジニアリングにランサムウェア攻撃——会計・販売管理SaaSや SCMハウジングが停止、顧客4社のサービス提供不能に</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">製造・流通業向けERPおよびSCMクラウドを提供するビジネスエンジニアリング（B-EN-G）が、11月30日にランサムウェア攻撃による外部からの不正アクセスを確認し、12月3日に被害を公表した。会計・販売管理システムの SaaS 利用顧客3社と、SCMシステムのハウジング利用顧客1社の計4社向けサービスが暗号化により停止中で、現時点では別環境でのサービス再構築を進めている。情報漏洩の有無は調査中であり、今後の調査結果次第で影響範囲がさらに拡大する可能性がある。日本の製造業・流通業で広く利用されているERP/SCMシステムの停止は、取引先や顧客企業のサプライチェーン業務に直接影響するため、DX基盤を担う SaaS ベンダーへのセキュリティ強化が改めて問われることになりそうだ。</p>
+        </details>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">OrcaRouter / Z.ai（Zhipu AI）</div>
+          <div class="card-badges">
+            <span class="impact impact-low">新機能</span>
+            <span class="card-date">2026-12-04</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://prtimes.jp/main/html/rd/p/000000150.000138449.html" target="_blank" rel="noopener">OrcaRouter、Z.ai の最新フラッグシップモデル「GLM-5.4」の API 提供を開始——日本語対応を含むマルチモーダル LLM を国内ユーザーへ</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">国内 AI API ゲートウェイのOrcaRouterが、中国 Zhipu AI（Z.ai）の最新フラッグシップモデル「GLM-5.4」の API 提供を開始したと発表した。GLM-5.4はテキスト・画像・動画をネイティブに扱えるマルチモーダルMoEモデルで、ネイティブ100万トークンのコンテキストウィンドウを持つ。OrcaRouter はこれにより国内ユーザーが GLM-5.4 を日本語環境で使いやすく利用できる API プランを提供し、中国発の高性能 LLM へのアクセスを国内企業に広げる役割を担う。Z.ai は2026年1月に香港取引所に上場しており、国際展開を加速している。</p>
+        </details>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 02 AI -->
+  <section class="section section-ai" id="ai">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-num">02</div>
+        <div>
+          <div class="section-title">
+            <span>Artificial Intelligence</span>
+            AI 最新<br>アップデート
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">Cognition AI（Devin）</div>
+          <div class="card-badges">
+            <span class="impact impact-high">重要度 高</span>
+            <span class="card-date">2026-12-04</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://www.investing.com/news/stock-market-news/cognition-ai-raises-3b-at-78b-valuation-5065196" target="_blank" rel="noopener">Cognition（Devin）が30億ドル超の資金調達完了——企業評価額780億ドル（3か月で60%増）、年換算売上高14億ドル超・Citi が Devin を1万4000人のエンジニアに展開</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">AIコーディングエージェント「Devin」を開発する Cognition AI が12月4日、Avenir・Founders Fund・General Catalyst・Khosla Ventures・Lightspeed の主導で30億ドル超の資金調達を完了し、企業評価額が780億ドルに達したと発表した。これは2026年9月の評価額480億ドルから約3か月で60%増に相当する。同社の年換算売上高は14億ドル超に拡大し、シティバンクは Devin を1万4000人のエンジニアに展開しテクノロジーベンダー費用を30%削減したと報告している。調達資金はエンジニアリングチームに並走する AI エージェントの機能強化と、ソフトウェアセキュリティ製品の開発に充てる予定。評価額は売上高の約56倍と高いが、エージェント型 AI コーディング市場の成長期待を反映した水準と見られる。</p>
+        </details>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">Alibaba Cloud（Qwen）</div>
+          <div class="card-badges">
+            <span class="impact impact-medium">注目</span>
+            <span class="card-date">2026-12-04</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://fourweekmba.com/ai-alibaba-releases-qwen4-35b-a3b-an-open-model-with-3b-active/" target="_blank" rel="noopener">Alibaba、Qwen4-35B-A3B をオープンウェイトでリリース——総パラメータ35B・推論時アクティブ3B の MoE、100万トークンコンテキスト・Apache 2.0ライセンス</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">Alibaba Cloudが12月4日、Qwen4シリーズ初のオープンウェイトモデル「Qwen4-35B-A3B」を公開した。Mixture-of-Experts（MoE）アーキテクチャを採用しており、総パラメータ35Bに対して推論時にアクティブなのは3.8Bのみとなるため、推論コストを抑えつつ高い性能を発揮できる点が特徴。ネイティブで100万トークンのコンテキストウィンドウをサポートし、テキスト・画像・動画のマルチモーダル入力にも対応する。ライセンスは Apache 2.0 で商用利用・再配布が無償で許可されており、HuggingFace および ModelScope 上で重みが公開された。Qwen4-Max は11月16日にリリース済みで、同シリーズのオープンウェイト展開として初の大型リリースとなる。</p>
+        </details>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 03 AWS -->
+  <section class="section section-aws" id="aws">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-num">03</div>
+        <div>
+          <div class="section-title">
+            <span>Amazon Web Services</span>
+            AWS 最新<br>アップデート
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">Amazon Web Services</div>
+          <div class="card-badges">
+            <span class="impact impact-high">重要度 高</span>
+            <span class="card-date">2026-12-04</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://fool.com/investing/2026/12/04/amazon-challenge-microsoft-suite-office-new-ai-solution-displace-microsoft-unbreakable-grip" target="_blank" rel="noopener">Amazon Quick Docs・Quick Sheets・Quick Slides——AI ネイティブのオフィスツールスイートを発表、Microsoft 365 に正面対抗・Word/Excel/PowerPoint ファイルの相互変換に対応</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">AWS が AWS re:Invent 2026 で発表した「Amazon Quick」は、ビジネスプロセスフローとエージェントをチャットから構築できるワークプレイスプラットフォーム。12月の更新でワードプロセッサ「Quick Docs」（プレビュー）、表計算「Quick Sheets」（2027年1月プレビュー予定）、プレゼンツール「Quick Slides」（同）の3アプリが追加され、Microsoft 365 に直接対抗する構成となった。すべて AI ファースト設計で、既存の Word・Excel・PowerPoint ファイルを読み込んで Quick 形式でも扱え、Microsoft フォーマットへのエクスポートも可能。Amazon が Microsoftに対してかつて年間10億ドル超を M365 ライセンス料として支払っており、今回のリリースはそのコスト削減と自社クラウド顧客基盤の強化を両立する戦略的な動きと見られる。Meta 広告・Amplitude などの新データコネクタも同時追加された。</p>
+        </details>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">Amazon Web Services</div>
+          <div class="card-badges">
+            <span class="impact impact-medium">注目</span>
+            <span class="card-date">2026-12-04</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://dev.to/zubair933/aws-greenlight-iam-for-agents-aws-context-breaking-down-swamis-reinvent-2026-keynote-41bb" target="_blank" rel="noopener">AWS Greenlight（プレビュー）＆ AWS IAM for Agents（プレビュー）発表——エージェントの外部ルール施行とエージェント個別 ID 管理で自律 AI の信頼性・ガバナンスを強化</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">AWS re:Invent 2026 で発表された「AWS Greenlight」は、AIエージェントの外側から会社定義のルールを強制施行するガバナンスサービス（プレビュー）。エージェント自身がルールを変更できない設計で、会社の手順・セキュリティ基準・過去の動作履歴からルール案を自動生成し、新規ルールを人間が承認する仕組み。自動推論によりすべての状態でルールが保たれることを証明するアプローチを採用している。同時発表の「AWS IAM for Agents」は、各エージェント・サブエージェントにアテステッドな短命 ID を付与するプレビューサービスで、CloudTrail での個別追跡や最小権限の適用が可能になる。SailPoint など複数のパートナーが同日に Bedrock AgentCore 連携の一般提供を発表しており、エージェント ID 管理のエコシステムが急速に形成されつつある。</p>
+        </details>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 04 セキュリティ -->
+  <section class="section section-security" id="security">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-num">04</div>
+        <div>
+          <div class="section-title">
+            <span>Cybersecurity</span>
+            セキュリティ<br>最新動向
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">WP Rocket / WP Media / BleepingComputer</div>
+          <div class="card-badges">
+            <span class="impact impact-high">重要度 高</span>
+            <span class="card-date">2026-12-04</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-wordpress-wp-rocket-flaw-to-breach-sites/" target="_blank" rel="noopener">WordPress プラグイン「WP Rocket」に CVSS 9.8 の脆弱性（CVE-2026-125812）——認証不要で PHP コード実行・パッチ公開後数日で自動化攻撃が多発、3.24.2 以降への更新と埋め込みファイル確認が必須</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">WordPress 向け高速化プラグイン「WP Rocket」（3.24.2 未満）に CVSS 3.1 スコア 9.8 の重大な脆弱性（CVE-2026-125812）が確認され、認証不要のリモート攻撃者が PHP ファイルを任意の場所（wp-content/ 以下）に設置して実行できる。WP Media が11月19日にバージョン 3.24.2 で修正済みだが、Patchstack のテレメトリによると11月25日に最初の悪用試行が確認され、翌26日には自動化されたキャンペーンに発展している。有効条件は「LazyLoad for CSS background images」または「Host Fonts Locally」がオンであること（どちらもデフォルトはオフ）。更新後も攻撃者が既にファイルを植えた可能性があるため、wp-content/ 以下の不審ファイルおよび不正管理者アカウントの確認が必須。現時点で CISA KEV への登録はないが、GitHubに公開 PoC が存在するため早急な対応が求められる。</p>
+        </details>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">Foxconn / WhiteArmor / BleepingComputer</div>
+          <div class="card-badges">
+            <span class="impact impact-high">重要度 高</span>
+            <span class="card-date">2026-12-04</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://www.bleepingcomputer.com/news/security/foxconn-confirms-security-breach-after-hackers-demand-15-million/" target="_blank" rel="noopener">Foxconn（鴻海精密）がサーバー侵害を公式確認——新興ランサムグループ WhiteArmor が 55GB のデータ窃取と 1500 万ドルの身代金を要求、12月19日を期限に漏洩を警告</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">世界最大のEMS（電子機器受託製造）企業 Foxconn（鴻海精密工業）が、サーバー侵害が発生したことを株式取引所への適時開示で公式に認めた。新興データ窃取グループ「WhiteArmor」が11月29日にリークサイトに投稿し、採用・従業員記録・サプライヤー情報・工場アクセスデータ・入札データを含む55GBのファイルを窃取したと主張している。同グループは15百万ドルのビットコイン身代金を要求し、12月19日までに支払いがない場合はデータを公開すると警告。Foxconn は「ホストシステムの悪意ある暗号化は確認されず、業務に影響はない」と述べているが、取得されたデータの種類や件数は確認していない。WhiteArmor の主張はあくまで自己申告であり、政府機関やセキュリティベンダーによる独立した検証は未実施。サプライチェーン関係者や Foxconn 製造拠点の取引先企業は、今後の続報に注意が必要だ。</p>
+        </details>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">Acronis / CISA / The Hacker News</div>
+          <div class="card-badges">
+            <span class="impact impact-high">重要度 高</span>
+            <span class="card-date">2026-12-04</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://thehackernews.com/2026/12/hackers-target-acronis-backup-plugin.html" target="_blank" rel="noopener">Acronis Backup cPanel/WHM プラグインの脆弱性（CVE-2026-87887）が CISA KEV に登録——標的型攻撃での実悪用を確認、12月17日までの修正適用を連邦機関に義務化</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">CISA は12月3日、Acronis Backup plugin for cPanel &amp; WHM および Acronis Backup extension for Plesk（Linux 向け）に存在する認可不備の脆弱性（CVE-2026-87887、CVSS 7.5）を KEV（Known Exploited Vulnerabilities）カタログに追加し、連邦機関に対して12月17日までの修正適用を義務付けた。Acronis は cPanel/WHM 向けで標的型の限定的悪用を確認しており、修正済みバージョン（cPanel/WHM 1.9.3.1031 以降、Plesk 1.8.12.659 以降）への更新を推奨している。なお 1.9.4 ユーザーは一時的に 1.9.3 へのダウングレードと hotfix 適用が必要となる場合がある。同社のバックアッププラグインは今年9月の CVE-2026-87886 に続く2件目の KEV 登録となっており、Acronis 製品を運用するホスティング事業者や企業は速やかに対処すること。</p>
+        </details>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">京王電鉄グループ / 日本経済新聞</div>
+          <div class="card-badges">
+            <span class="impact impact-high">重要度 高</span>
+            <span class="card-date">2026-12-04</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://www.nikkei.com/article/DGXZQOUC049070U6A201C2000000/" target="_blank" rel="noopener">京王電鉄、ランサムウェア被害による情報漏洩の対象者数が「増加の見通し」——旅客1000万人超・パスポート写し160万件・カード番号も含む規模に拡大</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">京王電鉄グループは12月4日、9月のランサムウェア攻撃を受けた情報漏洩について、すでに公表していた約1,063万人を超えて対象者数がさらに増加する見通しであると日本経済新聞が報じた。漏洩の可能性がある情報は、ホテル宿泊客のパスポート写し（約160万件）、クレジットカード番号、不動産取引の本人確認書類などを含む。グループ48社に侵害が波及し、京王プレッソイン予約・京王ストアのキャッシュレス決済・京王ポイント・京王バス定期券窓口のカード決済などサービス障害も発生した。個人情報保護委員会への報告を経て今後も調査が続く見込みで、被害者数の確定には時間を要する。対象者は氏名・住所・生年月日・連絡先などの基本情報に加え、センシティブな書類も漏洩対象になり得るため、フィッシング・なりすまし詐欺のリスクが高い状態が継続している。</p>
+        </details>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <span class="footer-brand">DX・AI・AWS Update</span>
+    <span>2026-12-05 &nbsp; 過去24時間以内のアップデートを自動収集。情報の正確性は各リンク先をご確認ください。</span>
+  </div>
+</footer>
+
+</body>
+</html>
