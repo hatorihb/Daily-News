@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DX・AI・AWS Update</title>
+<style>
+:root{
+  --black:#0a0a0a;
+  --white:#ffffff;
+  --red:#E60012;
+  --gray:#f2f2f2;
+  --mid:#888;
+  --border:#e0e0e0;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Helvetica Neue','Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;
+  background:var(--white);
+  color:var(--black);
+  font-size:16px;
+  line-height:1.6;
+}
+a{color:inherit;text-decoration:none}
+header{background:var(--black);color:var(--white);padding:4rem 0 3.5rem}
+.container{max-width:960px;margin:0 auto;padding:0 2rem}
+.header-label{font-size:.7rem;font-weight:700;letter-spacing:.25em;color:var(--red);text-transform:uppercase;margin-bottom:1.25rem}
+h1{font-size:clamp(2rem,5vw,3.5rem);font-weight:900;line-height:1.05;letter-spacing:-.02em;margin-bottom:1.5rem}
+.header-date{font-size:.8rem;letter-spacing:.15em;color:#888;font-weight:400}
+nav{border-bottom:2px solid var(--black);background:var(--white);position:sticky;top:0;z-index:100}
+nav .container{display:flex;gap:0;overflow-x:auto}
+.nav-link{font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mid);padding:1rem 1.5rem;border-right:1px solid var(--border);white-space:nowrap;transition:color .15s,background .15s}
+.nav-link:first-child{border-left:1px solid var(--border)}
+.nav-link:hover{color:var(--black);background:var(--gray)}
+main{padding:0}
+.section{border-bottom:1px solid var(--border)}
+.section-header{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:1.5rem;padding:3rem 0 2rem;border-bottom:1px solid var(--border)}
+.section-num{font-size:4rem;font-weight:900;color:var(--gray);line-height:1;letter-spacing:-.04em;min-width:4rem;text-align:right}
+.section-title{font-size:clamp(1.1rem,2.5vw,1.5rem);font-weight:900;letter-spacing:-.01em;line-height:1.2}
+.section-title span{display:block;font-size:.7rem;font-weight:400;letter-spacing:.15em;text-transform:uppercase;color:var(--mid);margin-bottom:.4rem}
+.section-domestic .section-num{color:#ffe0e0}
+.section-title{color:var(--red)}
+.card{display:grid;grid-template-columns:1fr;border-bottom:1px solid var(--border);padding:2rem 0}
+.card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-bottom:.75rem;flex-wrap:wrap}
+.card-service{font-size:.7rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--mid)}
+.card-badges{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.impact{font-size:.65rem;font-weight:700;letter-spacing:.08em;padding:.2rem .6rem;text-transform:uppercase}
+.impact-high{background:var(--red);color:var(--white)}
+.impact-medium{background:var(--black);color:var(--white)}
+.impact-low{background:var(--gray);color:var(--black)}
+.card-date{font-size:.7rem;color:var(--mid);letter-spacing:.05em}
+.card-title{font-size:clamp(1rem,2vw,1.2rem);font-weight:800;line-height:1.3;letter-spacing:-.01em;margin-bottom:.5rem}
+.card-title a{border-bottom:2px solid transparent;transition:border-color .15s}
+.card-title a:hover{border-bottom-color:var(--black)}
+.section-domestic .card-title a:hover{border-bottom-color:var(--red)}
+details{margin-top:.75rem}
+summary{list-style:none;display:flex;align-items:center;gap:.5rem;cursor:pointer;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mid);width:fit-content;padding:.25rem 0;border-bottom:1px solid var(--border);transition:color .15s,border-color .15s}
+summary::-webkit-details-marker{display:none}
+summary::before{content:'';display:inline-block;width:.5rem;height:.5rem;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .2s;flex-shrink:0}
+details[open] summary::before{transform:rotate(45deg);margin-top:-.25rem}
+summary:hover{color:var(--black);border-color:var(--black)}
+.section-domestic summary:hover{color:var(--red);border-color:var(--red)}
+.card-desc{margin-top:1rem;font-size:.9rem;line-height:1.9;color:#333;max-width:680px}
+.empty-note{padding:2rem 0;font-size:.9rem;color:var(--mid);letter-spacing:.05em}
+footer{background:var(--black);color:#555;padding:2.5rem 0;font-size:.72rem;letter-spacing:.1em}
+footer .container{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.footer-brand{font-weight:900;font-size:1rem;color:var(--white);letter-spacing:-.01em}
+@media(max-width:640px){h1{font-size:2rem}.section-num{font-size:2.5rem;min-width:2.5rem}.nav-link{padding:.75rem 1rem}header{padding:2.5rem 0 2rem}}
+@media print{nav,footer{display:none}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <h1>DX・AI・AWS Update</h1>
+    <p class="header-date">2026 — 12 — 07 &nbsp;&nbsp;/&nbsp;&nbsp; Past 24 Hours</p>
+  </div>
+</header>
+
+<nav>
+  <div class="container">
+    <a class="nav-link" href="#domestic">01 &nbsp; 国内 IT・DX</a>
+    <a class="nav-link" href="#ai">02 &nbsp; AI</a>
+    <a class="nav-link" href="#aws">03 &nbsp; AWS</a>
+    <a class="nav-link" href="#security">04 &nbsp; セキュリティ</a>
+  </div>
+</nav>
+
+<main>
+
+  <!-- 01 国内IT・DX -->
+  <section class="section section-domestic" id="domestic">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-num">01</div>
+        <div>
+          <div class="section-title">
+            <span>Domestic IT / DX</span>
+            国内 IT・DX<br>最新動向
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">東急レクリエーション / 109シネマズ</div>
+          <div class="card-badges">
+            <span class="impact impact-high">重要度 高</span>
+            <span class="card-date">2026-12-07</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://www.techno-edge.net/article/2026/12/07/5912.html" target="_blank" rel="noopener">109シネマズへの不正アクセス続報：チケット販売再開未定、会員最大9万1364件の個人情報漏洩を確認</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">東急レクリエーション運営の109シネマズ（全19劇場）で、公式サイトへの不正アクセスによりCinema Pointカード会員の氏名・住所・電話番号・メールアドレス等最大9万1364件の個人情報が漏洩した恐れがある（クレジットカード情報は含まれない）。12月2日の最初の発表以降、劇場窓口・オンラインともに新規チケット販売を停止しており、12月7日（本日）時点でも再開時期は未定。外部専門家による調査を継続中で、個人情報保護委員会・警察へ届出済み。影響を受けた会員には個別通知を予定。12月7日以降の上映分の取り扱いについて同社は判明次第告知するとしている。</p>
+        </details>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">株式会社ベアーズ</div>
+          <div class="card-badges">
+            <span class="impact impact-high">重要度 高</span>
+            <span class="card-date">2026-12-06</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://www.sbbit.jp/article/cont1/189062" target="_blank" rel="noopener">家事代行「ベアーズ」が不正アクセス被害：利用者・従業員計9万7000人超の個人情報漏洩、鍵管理・口座情報も対象</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">株式会社ベアーズ（家事代行サービス）が基幹システムへの不正アクセスを公表。利用者9万7000人超の氏名・住所・電話番号・メールアドレスのほか、家事代行スタッフが顧客宅の鍵を管理する「鍵管理情報」と口座情報も漏洩対象となっている。クレジットカード情報の漏洩はなし。個人情報保護委員会・警察に届出済み。物理的な鍵情報が漏洩しているため利用者への二次被害リスクが高く、影響を受けた顧客には鍵の交換等の対応が推奨される。なおNHKが12月4日に当初報道したが、その後の調査で従業員情報も含む規模が明らかになっている。</p>
+        </details>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 02 AI -->
+  <section class="section section-ai" id="ai">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-num">02</div>
+        <div>
+          <div class="section-title">
+            <span>Artificial Intelligence</span>
+            AI 最新<br>アップデート
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">Amazon / Amazon Science</div>
+          <div class="card-badges">
+            <span class="impact impact-medium">重要度 中</span>
+            <span class="card-date">2026-12-06</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://wisevoter.com/world/2026/12/06/amazon-releases-chronos-3-open-forecasting-models" target="_blank" rel="noopener">Amazon、時系列予測オープンウェイトモデル「Chronos-3」公開—自然言語テキストで予測を操作できる新機能</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">AmazonがApache 2.0ライセンスのオープンウェイト時系列予測モデル「Chronos-3」をリリース（HuggingFace: amazon/chronos-3）。25Mから1.5Bパラメータまで5サイズ展開。最大の特徴はテキストエンコーダを用いた「テキストステアリング」機能で、「年末商戦の需要増加を見込んで」などの自然言語指示で予測を誘導できる。fev-bench・GIFT-Eval・TIMEの3ベンチマークで最高性能を達成。現在ファインチューニングとマネージドホスティングは未提供だが、今後AWSサービスとの統合が見込まれる。需要予測・異常検知・金融分析などへの適用が期待される。</p>
+        </details>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">Hugging Face / NVIDIA</div>
+          <div class="card-badges">
+            <span class="impact impact-medium">重要度 中</span>
+            <span class="card-date">2026-12-06</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://sureno.ai/news/2026-12-06/transcript-hugging-face-ceo-clement-delangue-on-face-the-nation-with-margaret" target="_blank" rel="noopener">Hugging Face CEO、NVIDIA買収後のAI集権化リスクと安全性ギャップを公言—「オープン性維持」へのコミットメントを再確認</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">NVIDIAによるHugging Face買収（130億ドル・2027年上半期クローズ予定）に際し、CEO Clément DelangueがCBS「Face the Nation」に出演。NVIDIAはオープン性維持をコミットしているとしながらも、AI集権化リスクとAIセキュリティのギャップへの懸念を表明。モデル配布の独立性が重要と主張し、オープンソースコミュニティの役割を強調した。買収後もHugging Faceが独立したモデルホスティング・研究プラットフォームとして機能する見通しを示す一方、ガバナンス上の課題も議論された。日本の生成AIサービスもHugging Faceに依存しているケースが多く、今後の動向は注目される。</p>
+        </details>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 03 AWS -->
+  <section class="section section-aws" id="aws">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-num">03</div>
+        <div>
+          <div class="section-title">
+            <span>Amazon Web Services</span>
+            AWS 最新<br>アップデート
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">Amazon Athena / AWS re:Invent 2026</div>
+          <div class="card-badges">
+            <span class="impact impact-high">重要度 高</span>
+            <span class="card-date">2026-12-07</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://ranthebuilder.cloud/blog/aws-re-invent-2026-top-announcements-and-takeaways/" target="_blank" rel="noopener">Amazon AthenaがDuckDB Scalesベースの新エンジンをプレビュー提供—最大2倍高速・100GB超クエリのコスト50%削減</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">AWS re:Invent 2026（12月1日）で発表。Athenaが分散型「DuckDB Scales」を採用したクエリエンジンのプレビューを開始。100GB超のクエリでコスト50%削減・クエリ速度最大2倍を実現（AWS発表値）。IcebergV3・Arrow result streaming・ADCCドライバ対応。なお2026年8月にAWSはDuckDB開発会社DuckLabsの買収を発表しており、今回のAthena統合はその第一弾。将来的にAmazon EMR・Amazon Redshiftにも展開予定。GAは2027年初頭見込み。現在5リージョンでプレビュー開始。</p>
+        </details>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">Amazon Bedrock / AWS re:Invent 2026 後記</div>
+          <div class="card-badges">
+            <span class="impact impact-medium">重要度 中</span>
+            <span class="card-date">2026-12-07</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates" target="_blank" rel="noopener">re:Invent 2026 後記：Amazon Ergo（オープンウェイトLLM）・AWS Context GA・Bedrock Gatewayほか主要発表まとめ</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">11月30日〜12月4日に開催されたAWS re:Invent 2026の主要発表振り返り。Amazonが初の内製オープンウェイトモデル「Ergo」（1.1兆パラメータMoE、55B active）を公開。Amazon Context（エージェントへのビジネス共通文脈付与）がGA。Bedrock Gateway（プレビュー）はモデルアクセス・費用上限・推論監視を一元管理。EC2 Graviton5新インスタンス（X9g・C9gn）も発表。今年の主テーマは「AIエージェントをスケールで信頼して動かすこと」で、ガバナンス・コスト管理・ハードウェア分離・セキュリティが中心となった。</p>
+        </details>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 04 セキュリティ -->
+  <section class="section section-security" id="security">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-num">04</div>
+        <div>
+          <div class="section-title">
+            <span>Cybersecurity</span>
+            セキュリティ<br>最新情報
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">CISA KEV / Microsoft Azure APIM / Ping Identity</div>
+          <div class="card-badges">
+            <span class="impact impact-high">重要度 高</span>
+            <span class="card-date">2026-12-06</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://news.sulat.com/2026/12/06/cisa-kev-pingidm-azure-apim/" target="_blank" rel="noopener">【本日12/7が修正期限】CISA KEV追加：Azure APIM CVE-2026-139934（CVSS 9.8）・PingIDM CVE-2026-80325/80326（CVSS 9.3）悪用確認済み</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">CISAが12月4日にKEVカタログへ3件を追加し、連邦機関に本日12月7日を期限とする修正を義務化。CVE-2026-139934はAzure API Management Classic Tierの認証不要リモート管理操作バイパス（CVSS 9.8）で、ノルウェー国家安全保障局が国内エネルギー企業への悪用を確認。Microsoftは11月19日に修正済みだが、パッチ適用後も格納済みクレデンシャルのローテーションが必要。CVE-2026-80325/80326はPing Identity PingIDMの認証済みユーザーによる任意スクリプト実行・アクセス制御バイパス（CVSS 9.3）で、ForgeRock IDM旧バージョンも影響対象。</p>
+        </details>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">JetBrains TeamCity / watchTowr</div>
+          <div class="card-badges">
+            <span class="impact impact-high">重要度 高</span>
+            <span class="card-date">2026-12-06</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents" target="_blank" rel="noopener">JetBrains TeamCity CVE-2026-136858（CVSS 9.1）：開示翌日から実攻撃を確認—ビルドエージェントなりすましでCI/CDシークレット窃取</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">TeamCity On-Premises全バージョンに影響する認証バイパス脆弱性（CVE-2026-136858、CVSS 9.1）。認証不要の攻撃者がビルドエージェントになりすましCI/CDパイプラインのシークレット・ビルド成果物を窃取可能。12月2日に開示、翌3日にwatchTowr のハニーポットで実攻撃を確認。TeamCity Cloud（SaaS版）は修正済み。On-Premises版は2026.1.7・2026.2.3・2026.3に更新、またはサーバー再起動不要のプラグインを適用（2021.2以降対応）。CI/CDの性質上、シークレット漏洩から横展開・サプライチェーン攻撃につながるリスクが高く、即時アップデートが強く推奨される。</p>
+        </details>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">Mixpanel</div>
+          <div class="card-badges">
+            <span class="impact impact-medium">重要度 中</span>
+            <span class="card-date">2026-12-06</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://www.prsol.cc/2026/12/06/mixpanel-breach-opensource-flaw-analysis/" target="_blank" rel="noopener">Mixpanel、OSSの脆弱性を悪用した2度目の侵害を公表—13ヶ月で繰り返し被害、OAuth連携サービスの確認が必要</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">データ分析プラットフォームのMixpanelが12月5日、自社Webアプリが使用するサードパーティOSSの脆弱性を悪用した不正アクセスを公表。全ユーザーをサインアウトし内部クレデンシャルをローテーション、OAuth連携サードパーティアプリのアクセスも無効化した。対象は一部顧客のワークスペースで、流出データの種類や影響件数は未開示。影響を受けたワークスペースには個別通知済み。13ヶ月で2度目の侵害。Mixpanelと連携するOAuthアプリや、プロジェクトAPIシークレットを使用するシステムは、現在も有効なOAuthトークンの確認と再認証の実施が推奨される。</p>
+        </details>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <span class="footer-brand">DX·AI·AWS Update</span>
+    <span>2026-12-07 &nbsp;·&nbsp; Daily Report</span>
+  </div>
+</footer>
+
+</body>
+</html>
