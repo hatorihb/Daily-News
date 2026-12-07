@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DX・AI・AWS Update</title>
+<style>
+:root{
+  --black:#0a0a0a;
+  --white:#ffffff;
+  --red:#E60012;
+  --gray:#f2f2f2;
+  --mid:#888;
+  --border:#e0e0e0;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Helvetica Neue','Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;
+  background:var(--white);
+  color:var(--black);
+  font-size:16px;
+  line-height:1.6;
+}
+a{color:inherit;text-decoration:none}
+header{background:var(--black);color:var(--white);padding:4rem 0 3.5rem}
+.container{max-width:960px;margin:0 auto;padding:0 2rem}
+.header-label{font-size:.7rem;font-weight:700;letter-spacing:.25em;color:var(--red);text-transform:uppercase;margin-bottom:1.25rem}
+h1{font-size:clamp(2rem,5vw,3.5rem);font-weight:900;line-height:1.05;letter-spacing:-.02em;margin-bottom:1.5rem}
+.header-date{font-size:.8rem;letter-spacing:.15em;color:#888;font-weight:400}
+nav{border-bottom:2px solid var(--black);background:var(--white);position:sticky;top:0;z-index:100}
+nav .container{display:flex;gap:0;overflow-x:auto}
+.nav-link{font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mid);padding:1rem 1.5rem;border-right:1px solid var(--border);white-space:nowrap;transition:color .15s,background .15s}
+.nav-link:first-child{border-left:1px solid var(--border)}
+.nav-link:hover{color:var(--black);background:var(--gray)}
+main{padding:0}
+.section{border-bottom:1px solid var(--border)}
+.section-header{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:1.5rem;padding:3rem 0 2rem;border-bottom:1px solid var(--border)}
+.section-num{font-size:4rem;font-weight:900;color:var(--gray);line-height:1;letter-spacing:-.04em;min-width:4rem;text-align:right}
+.section-title{font-size:clamp(1.1rem,2.5vw,1.5rem);font-weight:900;letter-spacing:-.01em;line-height:1.2}
+.section-title span{display:block;font-size:.7rem;font-weight:400;letter-spacing:.15em;text-transform:uppercase;color:var(--mid);margin-bottom:.4rem}
+.section-domestic .section-num{color:#ffe0e0}
+.section-title{color:var(--red)}
+.card{display:grid;grid-template-columns:1fr;border-bottom:1px solid var(--border);padding:2rem 0}
+.card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-bottom:.75rem;flex-wrap:wrap}
+.card-service{font-size:.7rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--mid)}
+.card-badges{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.impact{font-size:.65rem;font-weight:700;letter-spacing:.08em;padding:.2rem .6rem;text-transform:uppercase}
+.impact-high{background:var(--red);color:var(--white)}
+.impact-medium{background:var(--black);color:var(--white)}
+.impact-low{background:var(--gray);color:var(--black)}
+.card-date{font-size:.7rem;color:var(--mid);letter-spacing:.05em}
+.card-title{font-size:clamp(1rem,2vw,1.2rem);font-weight:800;line-height:1.3;letter-spacing:-.01em;margin-bottom:.5rem}
+.card-title a{border-bottom:2px solid transparent;transition:border-color .15s}
+.card-title a:hover{border-bottom-color:var(--black)}
+.section-domestic .card-title a:hover{border-bottom-color:var(--red)}
+details{margin-top:.75rem}
+summary{list-style:none;display:flex;align-items:center;gap:.5rem;cursor:pointer;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mid);width:fit-content;padding:.25rem 0;border-bottom:1px solid var(--border);transition:color .15s,border-color .15s}
+summary::-webkit-details-marker{display:none}
+summary::before{content:'';display:inline-block;width:.5rem;height:.5rem;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .2s;flex-shrink:0}
+details[open] summary::before{transform:rotate(45deg);margin-top:-.25rem}
+summary:hover{color:var(--black);border-color:var(--black)}
+.section-domestic summary:hover{color:var(--red);border-color:var(--red)}
+.card-desc{margin-top:1rem;font-size:.9rem;line-height:1.9;color:#333;max-width:680px}
+.empty-note{padding:2rem 0;font-size:.9rem;color:var(--mid);letter-spacing:.05em}
+footer{background:var(--black);color:#555;padding:2.5rem 0;font-size:.72rem;letter-spacing:.1em}
+footer .container{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.footer-brand{font-weight:900;font-size:1rem;color:var(--white);letter-spacing:-.01em}
+@media(max-width:640px){h1{font-size:2rem}.section-num{font-size:2.5rem;min-width:2.5rem}.nav-link{padding:.75rem 1rem}header{padding:2.5rem 0 2rem}}
+@media print{nav,footer{display:none}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <h1>DX・AI・AWS Update</h1>
+    <p class="header-date">2026 — 12 — 08 &nbsp;&nbsp;/&nbsp;&nbsp; Past 24 Hours</p>
+  </div>
+</header>
+
+<nav>
+  <div class="container">
+    <a class="nav-link" href="#domestic">01 &nbsp; 国内 IT・DX</a>
+    <a class="nav-link" href="#ai">02 &nbsp; AI</a>
+    <a class="nav-link" href="#aws">03 &nbsp; AWS</a>
+    <a class="nav-link" href="#security">04 &nbsp; セキュリティ</a>
+  </div>
+</nav>
+
+<main>
+
+  <!-- 01 国内IT・DX -->
+  <section class="section section-domestic" id="domestic">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-num">01</div>
+        <div>
+          <div class="section-title">
+            <span>Domestic IT / DX</span>
+            国内 IT・DX<br>最新動向
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">大阪ガス / Daigasグループ</div>
+          <div class="card-badges">
+            <span class="impact impact-high">重要度 高</span>
+            <span class="card-date">2026-12-07</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://www.prsol.cc/2026/12/07/osaka-gas-unauthorized-access-9-services-suspended/" target="_blank" rel="noopener">大阪ガス不正アクセス続報：「マイ大阪ガス」等9サービス停止中、登録会員179万件に影響の恐れ</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">12月3日に不正アクセスを検知・4日に公表した大阪ガスの続報。「マイ大阪ガス」「スマイLINK」「スマぴこ」「Daigasオンラインストア」など家庭用・業務産業用の計9サービスが停止中。マイ大阪ガスの登録会員数は約179万件で、顧客情報の漏洩の有無を外部専門機関が引き続き調査中。都市ガス・電気の供給への影響はなし。空調設備の遠隔監視関連にも一部影響が出ているとされる。12月7日時点でサービス再開時期は未定。侵入経路・攻撃手口は調査中で未発表。個人情報保護委員会・警察への届出は完了。</p>
+        </details>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">アララ株式会社 / メール配信「アララメッセージ」</div>
+          <div class="card-badges">
+            <span class="impact impact-high">重要度 高</span>
+            <span class="card-date">2026-12-07</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://act1.co.jp/2026-12-07-06/" target="_blank" rel="noopener">アララメッセージ不正アクセス続報：SQLインジェクションが侵入起点と確定、被害メールアドレス8,203万件規模で調査完了</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">10月28〜31日に発生したメール配信サービス「アララメッセージ」への不正アクセスについて、第三者調査機関による調査が完了。侵入の起点がWebサーバの脆弱性を悪用したSQLインジェクション攻撃だったことが確定した。外部に持ち出されたメールアドレス等の件数は8,203万件規模（アララ契約企業約380社の顧客・従業員情報）で確定。北陸電力・北海道電力など大手インフラ企業の顧客データを含む。サービスは10月31日に全面停止しており、再開時期は未定。今後、件名・送信元を偽装したなりすましメールや標的型フィッシングへの注意が必要。</p>
+        </details>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 02 AI -->
+  <section class="section section-ai" id="ai">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-num">02</div>
+        <div>
+          <div class="section-title">
+            <span>Artificial Intelligence</span>
+            AI 最新<br>アップデート
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">OpenAI / Anthropic / 暗号研究</div>
+          <div class="card-badges">
+            <span class="impact impact-high">重要度 高</span>
+            <span class="card-date">2026-12-07</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://www.helpnetsecurity.com/2026/12/07/openai-anthropic-ai-models-cryptography-flaws/" target="_blank" rel="noopener">OpenAI・AnthropicがAIによるインターネット暗号化の脆弱性発見を公表、ポスト量子暗号移行を2027年初頭に加速</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">OpenAIとAnthropicは12月5日、両社の未公開AIモデルがインターネット暗号化に使われる数学アルゴリズムの脆弱性を発見したと共同発表した。影響を受ける具体的なアルゴリズムは非公表だが、NISTの量子耐性標準（CRYSTALS-Kyberなど）には影響なし。NSAは国家安全保障システム運用者に量子耐性暗号への移行加速を要請し、両社はポスト量子暗号への完全移行を当初予定より早めた2027年初頭に設定した。Google・OpenAI・AnthropicはNSAの要請を受けAI支援の暗号研究を一時停止したとされる（未確認）。セキュリティ研究者のBruce Schneierら専門家は「曖昧な情報開示は安全性を高めない」と完全開示を求めている。</p>
+        </details>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">Character Technologies / Character.AI</div>
+          <div class="card-badges">
+            <span class="impact impact-medium">重要度 中</span>
+            <span class="card-date">2026-12-07</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://aiedgeline.jp/articles/2026-12-07-latest-ai-funding-rounds-and-valuations-zqetdv" target="_blank" rel="noopener">Character.AI破産セール：米国の2,100万人分チャット履歴が3,200万ドルで第三者移管へ、42州司法長官が異議申立</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">AIキャラクターチャットサービスCharacter.AIが破産手続きを進め、米国2,100万人分のチャット履歴を含む資産の売却を計画。落札候補としてSmirks and Pangs Acquisition LLC（New York系投資ファームOctave Advisors支援）が選定され、売却額は3,200万ドルとされる。42の州司法長官は「購入者は旧プライバシーポリシーに拘束されない」として異議を申し立て、デラウェア州破産裁判所での最終承認が焦点になっている。同社は「データブローカーへの売却ではなくプラットフォームの継続運営が目的」と主張。未成年ユーザーのデータは除外対象。同日、AIコーディングエージェント「Devin」のCognitionが780億ドル評価額で30億ドル超の調達を完了し、AI業界の明暗が分かれた形となった。</p>
+        </details>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 03 AWS -->
+  <section class="section section-aws" id="aws">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-num">03</div>
+        <div>
+          <div class="section-title">
+            <span>Amazon Web Services</span>
+            AWS 最新<br>アップデート
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">Amazon Web Services / AWS Greenlight</div>
+          <div class="card-badges">
+            <span class="impact impact-high">重要度 高</span>
+            <span class="card-date">2026-12-07</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/aws-greenlight-preview/" target="_blank" rel="noopener">AWS Greenlight（プレビュー）：自然言語ルールをAIエージェントに数学的に強制、Delta・Paylocityが先行採用</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">re:Invent 2026（12月1日）で発表されたAWSの新サービス「Greenlight」がプレビュー公開。AIエージェントの外部から自然言語でルールを定義し、自動推論（Automated Reasoning）によりルール違反を数学的・決定論的に防ぐ仕組み。エージェント自身が改変できない独立したポリシーエンジンにより、テストや人手チェックでは発見しにくいツール呼び出しの組み合わせも事前検証する。KiroとClaude Codeのプラグインとして利用可能。Delta Air LinesとPaylocityが先行導入を発表。現在US East（バージニア）・US West（オレゴン）・Europe（アイルランド）・シドニーリージョンでプレビュー利用可能。GA時期は未定。</p>
+        </details>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">Amazon Web Services / AWS Amplify</div>
+          <div class="card-badges">
+            <span class="impact impact-medium">重要度 中</span>
+            <span class="card-date">2026-12-07</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://builder.aws.com/content/3MoX4km30yIhiTVcOq8uGzH5Qbf/my-favorite-launches-of-aws-reinvent-2026" target="_blank" rel="noopener">re:Invent 2026：AWS Amplify刷新—ホスティング・PostgreSQL DB・認証・データAPIを月額単一プランに統合</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">re:Invent 2026でAWSがAmplifyを刷新し、従来別々だったホスティング・PostgreSQL DB・ユーザー認証（Cognito連携）・データAPIを月額単一プランとして統合して再投入。フルスタックWebアプリが1分以内に本番環境へデプロイ可能になるとAWSは説明。Next.js・Nuxt・SvelteKitなどのモダンフレームワークをサポート。既存のAmplifyユーザーはコード変更なしでマイグレーション可能とされる。フリーティア上限の廃止など価格構造も簡素化。GigStackやCoralogixを含む約17社の早期採用企業が参加。構成要素を把握するためのアーキテクチャ図も公開されており、エンタープライズ向けユースケースへの対応が強化されている。</p>
+        </details>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 04 セキュリティ -->
+  <section class="section section-security" id="security">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-num">04</div>
+        <div>
+          <div class="section-title">
+            <span>Cybersecurity</span>
+            セキュリティ<br>最新動向
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">TeamViewer / CVE-2026-125690</div>
+          <div class="card-badges">
+            <span class="impact impact-high">重要度 高</span>
+            <span class="card-date">2026-12-07</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://thehackernews.com/2026/12/teamviewer-warns-of-critical-cvss-100.html" target="_blank" rel="noopener">【緊急パッチ】TeamViewer CVE-2026-125690（CVSS 10.0）：認証不要のリモートコード実行、12/7パッチ公開</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">TeamViewerのリモートコントロールクライアントにCVSS 10.0の脆弱性チェーン（CVE-2026-125690 / TV-2026-1017）が発見され、12月7日にパッチが公開された。ネットワーク越しに認証不要・ユーザー操作なしでリモートコード実行が可能。影響範囲：TeamViewer Remote・Tensor・ONE（DEX・Frontline・Engageは対象外）。対策：Windows / Linux / macOS・Portable・ARM版ともにバージョン15.84.7へアップデート（旧ブランチも専用ビルドあり、セキュリティ情報TV-2026-1017を参照）。サーバー側の暫定保護でパッチ未適用クライアントからの新規接続を一時ブロック済みだが、パッチ適用の代替にはならない。12月7日現在、実際の悪用は未確認、公開PoC未報告。</p>
+        </details>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">Microsoft Exchange Server / CVE-2026-145693</div>
+          <div class="card-badges">
+            <span class="impact impact-high">重要度 高</span>
+            <span class="card-date">2026-12-07</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://www.helpnetsecurity.com/2026/12/07/exchange-server-zero-day-cve-2026-145693-exploited/" target="_blank" rel="noopener">【悪用確認・パッチ未公開】Microsoft Exchange Server CVE-2026-145693（CVSS 9.3）：OWAゼロデイを実攻撃で悪用中</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">オンプレミス Exchange Server Subscription Edition の Outlook Web Access（OWA）に、認証不要のクロスサイトスクリプティング（XSS）ゼロデイ脆弱性（CVE-2026-145693、CVSS 9.3）。細工されたメールをユーザーがOWAで開くと、攻撃者のスクリプトが実行されメール盗読・なりすまし送信が可能となる。12月6日にMicrosoftが実際の悪用を確認・公表したが、パッチは現時点で未公開。影響範囲：Exchange SE（全更新レベル）・Exchange 2016・Exchange 2019（後二者はサポート終了で恒久脆弱）。Exchange Onlineへの影響なし。暫定対策：CVE-2026-42897と同一のEME緩和策を適用（印刷・インライン画像に副作用あり）。IE/Edgeレガシーモードでは緩和策が無効。パッチ公開次第、即時適用が必須。</p>
+        </details>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">pnpm / CVE-2026-145650</div>
+          <div class="card-badges">
+            <span class="impact impact-high">重要度 高</span>
+            <span class="card-date">2026-12-07</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://securityonline.info/cve-2026-145650-pnpm-path-traversal-grants-arbitrary-file-write-via/" target="_blank" rel="noopener">pnpm CVE-2026-145650（CVSS 10.0）：パストラバーサルで任意ファイル上書き・コード実行、12.10.0以降へ更新要</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">npmパッケージマネージャー「pnpm」バージョン12.0.0〜12.9.9にCVSS 10.0のパストラバーサル脆弱性（CVE-2026-145650）。グローバル仮想ストアが有効な状態で悪意あるnpmパッケージをインストールすると、パッケージマニフェストのバージョン文字列を悪用してストア外の任意ファイル（git hookなど）を上書き可能となりコード実行につながる。影響するコマンド：`pnpm install`・`pnpm add`・`pnpm update`（frozen-lockfileモードは影響なし）。対策：pnpm 12.10.0以降へのアップグレード。回避策なし。CISAのKEVには未登録、公開PoC未確認。フロントエンド・フルスタックプロジェクトでpnpm v12系を使用している場合は即時アップデートが推奨される。</p>
+        </details>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <span class="footer-brand">DX・AI・AWS Update</span>
+    <span>2026-12-08 &nbsp; 過去24時間以内のアップデートを自動収集。情報の正確性は各リンク先をご確認ください。</span>
+  </div>
+</footer>
+
+</body>
+</html>
