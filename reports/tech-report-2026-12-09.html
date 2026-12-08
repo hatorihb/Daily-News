@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DX・AI・AWS Update</title>
+<style>
+:root{
+  --black:#0a0a0a;
+  --white:#ffffff;
+  --red:#E60012;
+  --gray:#f2f2f2;
+  --mid:#888;
+  --border:#e0e0e0;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Helvetica Neue','Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;
+  background:var(--white);
+  color:var(--black);
+  font-size:16px;
+  line-height:1.6;
+}
+a{color:inherit;text-decoration:none}
+header{background:var(--black);color:var(--white);padding:4rem 0 3.5rem}
+.container{max-width:960px;margin:0 auto;padding:0 2rem}
+.header-label{font-size:.7rem;font-weight:700;letter-spacing:.25em;color:var(--red);text-transform:uppercase;margin-bottom:1.25rem}
+h1{font-size:clamp(2rem,5vw,3.5rem);font-weight:900;line-height:1.05;letter-spacing:-.02em;margin-bottom:1.5rem}
+.header-date{font-size:.8rem;letter-spacing:.15em;color:#888;font-weight:400}
+nav{border-bottom:2px solid var(--black);background:var(--white);position:sticky;top:0;z-index:100}
+nav .container{display:flex;gap:0;overflow-x:auto}
+.nav-link{font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mid);padding:1rem 1.5rem;border-right:1px solid var(--border);white-space:nowrap;transition:color .15s,background .15s}
+.nav-link:first-child{border-left:1px solid var(--border)}
+.nav-link:hover{color:var(--black);background:var(--gray)}
+main{padding:0}
+.section{border-bottom:1px solid var(--border)}
+.section-header{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:1.5rem;padding:3rem 0 2rem;border-bottom:1px solid var(--border)}
+.section-num{font-size:4rem;font-weight:900;color:var(--gray);line-height:1;letter-spacing:-.04em;min-width:4rem;text-align:right}
+.section-title{font-size:clamp(1.1rem,2.5vw,1.5rem);font-weight:900;letter-spacing:-.01em;line-height:1.2}
+.section-title span{display:block;font-size:.7rem;font-weight:400;letter-spacing:.15em;text-transform:uppercase;color:var(--mid);margin-bottom:.4rem}
+.section-domestic .section-num{color:#ffe0e0}
+.section-title{color:var(--red)}
+.card{display:grid;grid-template-columns:1fr;border-bottom:1px solid var(--border);padding:2rem 0}
+.card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-bottom:.75rem;flex-wrap:wrap}
+.card-service{font-size:.7rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--mid)}
+.card-badges{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.impact{font-size:.65rem;font-weight:700;letter-spacing:.08em;padding:.2rem .6rem;text-transform:uppercase}
+.impact-high{background:var(--red);color:var(--white)}
+.impact-medium{background:var(--black);color:var(--white)}
+.impact-low{background:var(--gray);color:var(--black)}
+.card-date{font-size:.7rem;color:var(--mid);letter-spacing:.05em}
+.card-title{font-size:clamp(1rem,2vw,1.2rem);font-weight:800;line-height:1.3;letter-spacing:-.01em;margin-bottom:.5rem}
+.card-title a{border-bottom:2px solid transparent;transition:border-color .15s}
+.card-title a:hover{border-bottom-color:var(--black)}
+.section-domestic .card-title a:hover{border-bottom-color:var(--red)}
+details{margin-top:.75rem}
+summary{list-style:none;display:flex;align-items:center;gap:.5rem;cursor:pointer;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mid);width:fit-content;padding:.25rem 0;border-bottom:1px solid var(--border);transition:color .15s,border-color .15s}
+summary::-webkit-details-marker{display:none}
+summary::before{content:'';display:inline-block;width:.5rem;height:.5rem;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .2s;flex-shrink:0}
+details[open] summary::before{transform:rotate(45deg);margin-top:-.25rem}
+summary:hover{color:var(--black);border-color:var(--black)}
+.section-domestic summary:hover{color:var(--red);border-color:var(--red)}
+.card-desc{margin-top:1rem;font-size:.9rem;line-height:1.9;color:#333;max-width:680px}
+.empty-note{padding:2rem 0;font-size:.9rem;color:var(--mid);letter-spacing:.05em}
+footer{background:var(--black);color:#555;padding:2.5rem 0;font-size:.72rem;letter-spacing:.1em}
+footer .container{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.footer-brand{font-weight:900;font-size:1rem;color:var(--white);letter-spacing:-.01em}
+@media(max-width:640px){h1{font-size:2rem}.section-num{font-size:2.5rem;min-width:2.5rem}.nav-link{padding:.75rem 1rem}header{padding:2.5rem 0 2rem}}
+@media print{nav,footer{display:none}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <h1>DX・AI・AWS Update</h1>
+    <p class="header-date">2026 — 12 — 09 &nbsp;&nbsp;/&nbsp;&nbsp; Past 24 Hours</p>
+  </div>
+</header>
+
+<nav>
+  <div class="container">
+    <a class="nav-link" href="#domestic">01 &nbsp; 国内 IT・DX</a>
+    <a class="nav-link" href="#ai">02 &nbsp; AI</a>
+    <a class="nav-link" href="#aws">03 &nbsp; AWS</a>
+    <a class="nav-link" href="#security">04 &nbsp; セキュリティ</a>
+  </div>
+</nav>
+
+<main>
+
+  <!-- 01 国内IT・DX -->
+  <section class="section section-domestic" id="domestic">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-num">01</div>
+        <div>
+          <div class="section-title">
+            <span>Domestic IT / DX</span>
+            国内 IT・DX<br>最新動向
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">楽天証券 / SBI証券 / 松井証券</div>
+          <div class="card-badges">
+            <span class="impact impact-medium">重要度 中</span>
+            <span class="card-date">2026-12-08</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://www.itmedia.co.jp/news/article/2612/08/2000003832/" target="_blank" rel="noopener">楽天証券情報漏洩続報：SBI証券の移管額6.5倍・松井証券6倍弱に急増、楽天グループがダークウェブ24時間監視</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">11月17日に公表された楽天証券への不正アクセス（約441万件の個人情報・約1,125万件のログインID等が漏洩）の影響が顕在化している。SBI証券は12月8日、他社からの国内株移管額が漏洩発表翌日（11/18）から月末（11/27）にかけて前期比約5倍に増加し、12月の月間移管額は月平均比約6.5倍になったと明らかにした。松井証券も11月の国内株移管額が1〜11月の月単純平均の6倍弱に達し、そのうち8割弱が漏洩発表（11/17）以降に集中した。楽天グループは「会員情報がダークウェブで販売されているか」との報道に対し、24時間体制でのダークウェブ監視を実施中であることをコメントした。楽天証券は影響顧客への補償方針について12月4日に言及している。</p>
+        </details>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">ジョーシス (Josys)</div>
+          <div class="card-badges">
+            <span class="impact impact-high">重要度 高</span>
+            <span class="card-date">2026-12-08</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://atmarkit.itmedia.co.jp/ait/articles/2612/08/news035.html" target="_blank" rel="noopener">ジョーシス (Josys) SaaS統合管理に不正アクセス：Google Workspace・M365等の外部連携APIキー流出リスク、企業は即時無効化を</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">SaaS統合管理サービス「ジョーシス（Josys）」に11月30日未明から不正アクセスが発生し、同社が12月4日に公表した。利用企業がGoogle Workspace・Microsoft 365・GitHub・Salesforceなど複数のSaaSと連携するために登録したアクセスキー（APIキー・OAuth認証情報）が窃取された可能性がある。攻撃者がキーを悪用した場合、連携先SaaSでのデータ閲覧・改ざん・なりすまし操作が可能となる。同社は利用企業に対し全連携SaaSのアクセスキー即時無効化・再発行と各SaaSのアクセスログ点検を要請。12月8日付の@IT解説記事では「SaaS管理ツールが一元管理している認証情報は攻撃者にとって極めて高価値であり、取り引きの入口となりうる」という観点でリスクと企業の対応方針を詳説している。</p>
+        </details>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 02 AI -->
+  <section class="section section-ai" id="ai">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-num">02</div>
+        <div>
+          <div class="section-title">
+            <span>Artificial Intelligence</span>
+            AI 最新<br>アップデート
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">Anthropic / Intuit</div>
+          <div class="card-badges">
+            <span class="impact impact-medium">重要度 中</span>
+            <span class="card-date">2026-12-08</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://seekingalpha.com/news/4680353-anthropic-and-intuit-expand-partnership-adding-quickbooks-to-claude" target="_blank" rel="noopener">Anthropic × Intuit：Claude経由でQuickBooks 500以上の機能を操作可能に、GA公開（米国向け）</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">Anthropicとインテュイットは12月8日、会計ソフト「QuickBooks」をClaude AIから直接操作できるプラグインの一般提供（GA）を発表した。QuickBooksプラグインでは500以上の機能へのアクセスが可能で、「Intuit Accountant Suite」プラグイン（会計士向け、米国でベータ中）も同時リリース。ベータ期間（10月末〜）に85,000社以上が利用し、80%がリピート利用を記録した。帳簿への書き込みなど変更を伴う操作は事前のユーザー確認が必須な設計。AnthropicはQBから取得したデータを自社モデルのトレーニングに使用しないことを確約している。なお両社は2月に提携を発表し、4月の初期統合・7月の機能拡張を経て今回GA。現時点では米国向け提供。</p>
+        </details>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">OpenAI / Microsoft / NVIDIA / Notion</div>
+          <div class="card-badges">
+            <span class="impact impact-medium">重要度 中</span>
+            <span class="card-date">2026-12-08</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://www.itechpost.com/articles/237987/20261208/new-interoperable-context-initiative-brings-nvidia-microsoft-openai-together-ai-agents.htm" target="_blank" rel="noopener">OpenAI・Microsoft・NVIDIA・Notion「Interoperable Context Group」設立：AIエージェント間でスキル・指示の持ち運びを実現へ</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">OpenAI・Microsoft・NVIDIA・Notionの4社は12月8日、AIエージェント間でスキル、プラグイン、指示、ナレッジベースをポータブルにするための業界グループ「Interoperable Context Group」の設立を発表した。MCP・AGENTS.md・Agent Skills・Agent Pluginsといった既存の標準規格を基盤とし、企業がAIプラットフォームを乗り換えても同じカスタマイズを再構築せずに済む環境を目指す。今回は「宣言」に留まっており、具体的な仕様・実装タイムラインは未定。ただしチャット履歴やメモリは現段階ではカバーされず、プラットフォーム間の完全互換には課題が残る。AnthropicとGoogleは初期参加企業に含まれていない。他の業界プレイヤーへの参加を呼びかけており、AI業界のエコシステム標準化の動きとして注目される。</p>
+        </details>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 03 AWS -->
+  <section class="section section-aws" id="aws">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-num">03</div>
+        <div>
+          <div class="section-title">
+            <span>Amazon Web Services</span>
+            AWS 最新<br>アップデート
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">Amazon Web Services / 欧州委員会</div>
+          <div class="card-badges">
+            <span class="impact impact-high">重要度 高</span>
+            <span class="card-date">2026-12-08</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://www.siliconrepublic.com/enterprise/aws-azure-face-strict-rules-as-eus-first-cloud-gatekeepers" target="_blank" rel="noopener">欧州委員会がAWS・AzureをDMAゲートキーパーに初指定：クラウドロックイン是正とデータポータビリティ義務、2027年6月までに準拠必要</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">欧州委員会は12月8日、Amazon Web Services（AWS）とMicrosoft Azureをデジタル市場法（DMA）に基づく「ゲートキーパー」として初指定した。クラウドコンピューティング分野での初の指定となる。両サービスは定量的なユーザー数閾値を満たさないため、市場への重大な影響力を根拠とする定性的判断基準が適用された。指定により、ロックイン防止・相互運用性確保・競合サービスとの公正な条件・顧客データポータビリティ（他クラウドへの移行支援）が義務付けられ、コンプライアンス達成期限は約6ヶ月後の2027年6月。準拠違反には年間売上高の最大10%の制裁金が科せられる。なおGoogle Cloudは今回の指定対象に含まれず、Microsoftは「Googleが除外された」点を批判した。AmazonはEU裁判所への上訴を示唆している。</p>
+        </details>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">Amazon Web Services / Amazon Bedrock</div>
+          <div class="card-badges">
+            <span class="impact impact-low">重要度 低</span>
+            <span class="card-date">2026-12-08</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/bedrock-web-search-runtime/" target="_blank" rel="noopener">Amazon Bedrock：OpenAI GPTモデルへのサーバーサイドウェブ検索ツール提供開始（bedrock-runtimeエンドポイント）</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">Amazon BedrockがOpenAI GPTモデルへのサーバーサイドウェブ検索ツール（bedrock-runtimeエンドポイント経由）の提供を開始した。これまでbedrock-mantleエンドポイントのみ対応していたウェブ検索機能が、Responses API呼び出しのツールエントリとして利用可能になった。サービスは関連性の高いソース引用付きのコンパクトな検索結果を返し、ドメインフィルタリングとクロスリージョンルーティングをサポートする。アクセス制御とCloudTrailログは元のリージョンに紐づく。AIエージェントがリアルタイム情報検索を必要とするユースケースでの活用が想定される。</p>
+        </details>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 04 セキュリティ -->
+  <section class="section section-security" id="security">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-num">04</div>
+        <div>
+          <div class="section-title">
+            <span>Cybersecurity</span>
+            セキュリティ<br>最新動向
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">Microsoft / CVE-2026-145693・CVE-2026-139934</div>
+          <div class="card-badges">
+            <span class="impact impact-high">重要度 高</span>
+            <span class="card-date">2026-12-08</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://www.bleepingcomputer.com/news/microsoft/microsoft-december-2026-patch-tuesday-fixes-1-541-flaws-four-zero-days/" target="_blank" rel="noopener">【悪用確認・CISA KEV】Microsoft 12月定例Patch Tuesday：1,329件のCVE修正、Exchange（CVSS 9.3）とAzure API Management（CVSS 9.8）に実攻撃確認</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">Microsoftは12月8日の定例パッチで1,329件（BleepingComputer集計1,541件）のCVEを修正した。うち4件がゼロデイで、2件が実際の悪用確認済み：①CVE-2026-145693（Exchange Server OWAのXSS、CVSS 9.3）はCISA KEV登録済み・連邦機関への12/10対応期限が設定されたが永続パッチは未提供（緩和策のみ）；②CVE-2026-139934（Azure API Management Classic、CVSS 9.8）はCISA KEV登録済みで、攻撃者によるAPIシークレット不正取得の実害が確認されており、利用者は認証情報のローテーションが必要。公開済みゼロデイには③CVE-2026-20961（Entra Connect Sync権限昇格）④CVE-2026-135312（Windows Narrator権限昇格）も含まれる。Critical評価は107件。セキュリティ担当者は優先度を付けて早急なパッチ適用が求められる。</p>
+        </details>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">Google / Android / CVE-2026-55268・CVE-2026-58820</div>
+          <div class="card-badges">
+            <span class="impact impact-medium">重要度 中</span>
+            <span class="card-date">2026-12-08</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://forest.watch.impress.co.jp/docs/news/2162656.html" target="_blank" rel="noopener">2026年12月のAndroidセキュリティ情報：System権限昇格のCritical脆弱性（CVE-2026-55268等）を含む21件に対処</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">Googleは12月7日に2026年12月のAndroidセキュリティ情報を公開（窓の杜が12月8日に報道）。21件の脆弱性を修正し、うち3件がCritical・18件がHighと評価された。最も深刻な問題はSystemコンポーネントのCritical権限昇格脆弱性（CVE-2026-55268・CVE-2026-58820）で、ユーザー操作不要・追加権限不要で攻撃が成立する可能性がある。その他、Android Framework・Android Automotive OS・MediaCommunicationService等にHigh評価の特権昇格脆弱性が複数含まれる（CVE-2026-58905・CVE-2026-58909・CVE-2026-59040等）。全修正の適用にはパッチレベル「2026-12-05」以降が必要。12月8日時点で実際の悪用は未確認とされる。各スマートフォンメーカーのアップデートが順次配信される見込み。</p>
+        </details>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">DoorDash / 攻撃グループ「The Cabal」</div>
+          <div class="card-badges">
+            <span class="impact impact-high">重要度 高</span>
+            <span class="card-date">2026-12-08</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://9to5google.com/2026/12/08/if-youve-ever-used-doordash-before-your-personal-info-probably-got-stolen-using-ai/" target="_blank" rel="noopener">DoorDash 2億7400万アカウント大規模漏洩：AIを悪用した攻撃グループ「The Cabal」が氏名・メール・電話番号等を盗取</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">フードデリバリー大手DoorDashは12月8日、10月22日〜11月25日の間に「自動化されたAIツールを使った不正アクセス」が発生したと公表した。攻撃グループ「The Cabal」がTorベースのリークサイトに3億件超の記録（顧客・ドライバー）を掲載した。Have I Been Pwned（HIBP）が入手したデータには約2億7400万件のメールアドレスが含まれ、うち約半数が過去未流出のものと報告されている。漏洩項目は氏名・メールアドレス・MD5ハッシュ・電話番号等。パスワード・クレジットカード情報・銀行口座詳細・ドライバーの政府発行ID番号はアクセスされていないとDoorDashは主張する。同社は脆弱性を閉じ、法執行機関に通報済みとしているが、影響を受けたユーザーへの直接通知が行われていないとの報道もあり、カリフォルニア州・テキサス州への届出も未確認とされる。</p>
+        </details>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <span class="footer-brand">DX・AI・AWS Update</span>
+    <span>2026-12-09 &nbsp; 過去24時間以内のアップデートを自動収集。情報の正確性は各リンク先をご確認ください。</span>
+  </div>
+</footer>
+
+</body>
+</html>
