@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DX・AI・AWS Update</title>
+<style>
+:root{
+  --black:#0a0a0a;
+  --white:#ffffff;
+  --red:#E60012;
+  --gray:#f2f2f2;
+  --mid:#888;
+  --border:#e0e0e0;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Helvetica Neue','Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;
+  background:var(--white);
+  color:var(--black);
+  font-size:16px;
+  line-height:1.6;
+}
+a{color:inherit;text-decoration:none}
+header{background:var(--black);color:var(--white);padding:4rem 0 3.5rem}
+.container{max-width:960px;margin:0 auto;padding:0 2rem}
+.header-label{font-size:.7rem;font-weight:700;letter-spacing:.25em;color:var(--red);text-transform:uppercase;margin-bottom:1.25rem}
+h1{font-size:clamp(2rem,5vw,3.5rem);font-weight:900;line-height:1.05;letter-spacing:-.02em;margin-bottom:1.5rem}
+.header-date{font-size:.8rem;letter-spacing:.15em;color:#888;font-weight:400}
+nav{border-bottom:2px solid var(--black);background:var(--white);position:sticky;top:0;z-index:100}
+nav .container{display:flex;gap:0;overflow-x:auto}
+.nav-link{font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mid);padding:1rem 1.5rem;border-right:1px solid var(--border);white-space:nowrap;transition:color .15s,background .15s}
+.nav-link:first-child{border-left:1px solid var(--border)}
+.nav-link:hover{color:var(--black);background:var(--gray)}
+main{padding:0}
+.section{border-bottom:1px solid var(--border)}
+.section-header{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:1.5rem;padding:3rem 0 2rem;border-bottom:1px solid var(--border)}
+.section-num{font-size:4rem;font-weight:900;color:var(--gray);line-height:1;letter-spacing:-.04em;min-width:4rem;text-align:right}
+.section-title{font-size:clamp(1.1rem,2.5vw,1.5rem);font-weight:900;letter-spacing:-.01em;line-height:1.2}
+.section-title span{display:block;font-size:.7rem;font-weight:400;letter-spacing:.15em;text-transform:uppercase;color:var(--mid);margin-bottom:.4rem}
+.section-domestic .section-num{color:#ffe0e0}
+.section-title{color:var(--red)}
+.card{display:grid;grid-template-columns:1fr;border-bottom:1px solid var(--border);padding:2rem 0}
+.card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-bottom:.75rem;flex-wrap:wrap}
+.card-service{font-size:.7rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--mid)}
+.card-badges{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.impact{font-size:.65rem;font-weight:700;letter-spacing:.08em;padding:.2rem .6rem;text-transform:uppercase}
+.impact-high{background:var(--red);color:var(--white)}
+.impact-medium{background:var(--black);color:var(--white)}
+.impact-low{background:var(--gray);color:var(--black)}
+.card-date{font-size:.7rem;color:var(--mid);letter-spacing:.05em}
+.card-title{font-size:clamp(1rem,2vw,1.2rem);font-weight:800;line-height:1.3;letter-spacing:-.01em;margin-bottom:.5rem}
+.card-title a{border-bottom:2px solid transparent;transition:border-color .15s}
+.card-title a:hover{border-bottom-color:var(--black)}
+.section-domestic .card-title a:hover{border-bottom-color:var(--red)}
+details{margin-top:.75rem}
+summary{list-style:none;display:flex;align-items:center;gap:.5rem;cursor:pointer;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mid);width:fit-content;padding:.25rem 0;border-bottom:1px solid var(--border);transition:color .15s,border-color .15s}
+summary::-webkit-details-marker{display:none}
+summary::before{content:'';display:inline-block;width:.5rem;height:.5rem;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .2s;flex-shrink:0}
+details[open] summary::before{transform:rotate(45deg);margin-top:-.25rem}
+summary:hover{color:var(--black);border-color:var(--black)}
+.section-domestic summary:hover{color:var(--red);border-color:var(--red)}
+.card-desc{margin-top:1rem;font-size:.9rem;line-height:1.9;color:#333;max-width:680px}
+.empty-note{padding:2rem 0;font-size:.9rem;color:var(--mid);letter-spacing:.05em}
+footer{background:var(--black);color:#555;padding:2.5rem 0;font-size:.72rem;letter-spacing:.1em}
+footer .container{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.footer-brand{font-weight:900;font-size:1rem;color:var(--white);letter-spacing:-.01em}
+@media(max-width:640px){h1{font-size:2rem}.section-num{font-size:2.5rem;min-width:2.5rem}.nav-link{padding:.75rem 1rem}header{padding:2.5rem 0 2rem}}
+@media print{nav,footer{display:none}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <h1>DX・AI・AWS Update</h1>
+    <p class="header-date">2026 — 12 — 10 &nbsp;&nbsp;/&nbsp;&nbsp; Past 24 Hours</p>
+  </div>
+</header>
+
+<nav>
+  <div class="container">
+    <a class="nav-link" href="#domestic">01 &nbsp; 国内 IT・DX</a>
+    <a class="nav-link" href="#ai">02 &nbsp; AI</a>
+    <a class="nav-link" href="#aws">03 &nbsp; AWS</a>
+    <a class="nav-link" href="#security">04 &nbsp; セキュリティ</a>
+  </div>
+</nav>
+
+<main>
+
+  <!-- 01 国内IT・DX -->
+  <section class="section section-domestic" id="domestic">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-num">01</div>
+        <div>
+          <div class="section-title">
+            <span>Domestic IT / DX</span>
+            国内 IT・DX<br>最新動向
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">プレイド / KARTE / 日本主要企業211社以上</div>
+          <div class="card-badges">
+            <span class="impact impact-high">重要度 高</span>
+            <span class="card-date">2026-12-09</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://aiteller.jp/blog/karte-fusei-access-2026" target="_blank" rel="noopener">KARTE不正アクセス続報：影響企業211社以上に拡大、DHC約1,911万件・JINS約1,829万件・三井住友銀行約1,400万件等 — プレイドは2027年1月中旬の再開を目標</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">11月13日に発生したCXプラットフォーム「KARTE（プレイド）」への不正アクセスによる情報漏洩は、影響を公表した企業・団体数が211社以上に拡大している。公表済みの最大規模はDHC（約1,911万件）、JINS（約1,829万件）、三井住友銀行（約1,400万件）、ピーチ航空（約944万件）など。漏洩情報はメールアドレス・氏名・購入履歴・生年月日等で、企業ごとに異なる。なお本件はKARTEを利用する各企業が直接攻撃されたものではなく、第三者がプレイドのシステムに不正アクセスすることで複数企業のデータが被害を受けた点が特徴。プレイドはサービスを全停止しており、2027年1月中旬の再開を目標としている。漏洩したAPIキーを通じて連携先の他サービスにも波及するリスクがあり、KARTE連携認証情報の無効化・再発行が各企業に求められている。</p>
+        </details>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">日本政府 / AI・デジタル改革推進会議</div>
+          <div class="card-badges">
+            <span class="impact impact-medium">重要度 中</span>
+            <span class="card-date">2026-12-09</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://nippon.com/en/articles/-/58538" target="_blank" rel="noopener">政府「AI・デジタル改革中間整理」公表：中小企業40万社AI支援「AXプラン」、既存規制16,000件超のAI活用可否見直しを方針化</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">日本政府はAI・デジタル改革推進会議の中間整理として「AI・デジタル改革中間整理」をとりまとめ、中小企業40万社のAI活用を伴走支援する「AX社会実装加速化プラン」を示した。AIの意思決定には人間が最終責任を持つ原則を明示しつつ、目視・対面義務などAIが代替できる可能性がある既存規制16,000件以上を見直す方針を掲げ、2027年3月までに見直し方針を策定する。医療・介護・物流・建設など生活インフラ分野でのAI活用を重点化する。なおIPAの「DX銘柄」は2027年度より「AX銘柄（AIトランスフォーメーション銘柄）」に刷新される方向も示されており、企業のAI投資・戦略に影響が見込まれる。</p>
+        </details>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 02 AI -->
+  <section class="section section-ai" id="ai">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-num">02</div>
+        <div>
+          <div class="section-title">
+            <span>Artificial Intelligence</span>
+            AI 最新<br>アップデート
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">Google / Workspace / Gemini</div>
+          <div class="card-badges">
+            <span class="impact impact-medium">重要度 中</span>
+            <span class="card-date">2026-12-09</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://9to5google.com/2026/12/09/gemini-agent-google-workspace/" target="_blank" rel="noopener">Google Workspace「Gemini Agent」&「Minis」を本格展開：ノートPC閉後もCloud上で自律タスク処理、チームメンバーとして追加可能なAI</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">Googleは12月9日、Google Workspaceにおける「Gemini Agent」と「Minis」の本格展開を発表した。Gemini AgentはPCを閉じてもCloudで継続してタスクを実行する「永続型クラウド実行」に対応し、Gmail・Drive・Docs等のWorkspaceアプリを横断して自律処理する。MiniはAIエージェントをチームメンバーとして追加する機能で、専用のGmailアドレス・Drive・ストレージを持ち、自然言語プロンプトで作成・カスタマイズ可能。エージェントにはGemini 4のほか、AnthropicのClaude・OpenAIモデルも選択できる。まずBusiness Standard・Business Plusプランの新規セルフサービス顧客向けに展開が始まり、順次拡大。チーム全体のエージェントを一元管理する統合管理コンソールも提供される。</p>
+        </details>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">Google / Gemini API / AI Studio</div>
+          <div class="card-badges">
+            <span class="impact impact-low">重要度 低</span>
+            <span class="card-date">2026-12-09</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://magica.com/news/google-gemini-4-argon-api-carbon-migration" target="_blank" rel="noopener">Google、Gemini 4 Argon APIを12月15日にGemini 4 Carbonへ自動移行：既存インテグレーションはコード変更不要</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">GoogleはGemini API上の「Gemini 4 Argon」モデルを2026年12月15日に「Gemini 4 Carbon」へ自動移行（リダイレクト）する。両モデルはAPIスキーマとレート制限が共通のため、既存のインテグレーションはコード変更なしでそのまま継続可能とされる。なおArgonのバッチ処理時のエンキューキャップは500万トークン。12月1日の移行通知から約2週間での切り替えとなり、開発者は本番コードベースへの影響を事前検証することが推奨される。AI Studio管理画面でも移行後のモデルバージョンと動作の確認が可能。Gemini 4 ArgonはGemini 4系の中間バージョン、CarbonはArgon後継の最新版に位置づけられている。</p>
+        </details>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 03 AWS -->
+  <section class="section section-aws" id="aws">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-num">03</div>
+        <div>
+          <div class="section-title">
+            <span>Amazon Web Services</span>
+            AWS 最新<br>アップデート
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">Amazon Web Services / AWS re:Invent 2026</div>
+          <div class="card-badges">
+            <span class="impact impact-medium">重要度 中</span>
+            <span class="card-date">2026-12-09</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://www.fierce-network.com/cloud/aws-greenlight-and-context-aim-keep-ai-agents-accurate-and-check" target="_blank" rel="noopener">AWS re:Invent 2026 注目発表：AWS Context（GA）＋AWS Greenlight（Preview）— AIエージェントに「正しく知る」×「正しく行動する」基盤を提供</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">AWSはre:Invent 2026（11月30日〜12月4日）でAIエージェント基盤の新サービス2つを発表した。「AWS Context」（GA）は企業内データの意味・関係性をグラフ化し、エージェントが業務を正しく理解して処理できる「共有コンテキスト」を提供するサービス（コンテキストグラフ作成は無料）。もう一方の「AWS Greenlight」（Preview）は言語モデルの外側で数学的な自動推論を使い、エージェントが定められたルール・範囲内で動作していることをリアルタイムに検証する。ContextグラフからGreenlightがルールを推論する連携も可能で、「正しく知り、正しく行動するエージェント」の構築を目指す設計。Matt Garman CEOのキーノートでは「AIエージェントをパイロットフェーズから本番稼働へ移行させる」ことが主要テーマとして掲げられた。</p>
+        </details>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">Amazon Web Services / Amazon Ergo</div>
+          <div class="card-badges">
+            <span class="impact impact-medium">重要度 中</span>
+            <span class="card-date">2026-12-09</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://www.infoq.com/news/2026/12/aws-reinvent-2026-highlights/" target="_blank" rel="noopener">AWS re:Invent 2026 ハイライト：Amazon Ergo（1.1兆パラメータ・オープンウェイト）、AWS IAM for Agents、AWS Assurance 等が発表</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">re:Invent 2026ではAmazon Ergoが注目を集めた。1.1兆パラメータ・100万トークンコンテキストウィンドウのオープンウェイト基盤モデルで、ソフトウェアエンジニアリングと企業ワークフロー向けに特化している。その他の主要発表は以下の通り：「AWS IAM for Agents」（Preview）はエージェントの実行ごとに暗号学的に検証可能なランタイムIDを動的発行する；「AWS Assurance」（GA）はリソース自動検出・証拠収集・15以上のコンプライアンスフレームワークへのマッピングを連続実施するコンプライアンスサービス；「Amazon S3」は汎用バケットのデフォルトストレージクラスをIntelligent-Tieringに設定可能になった；「AWS Amplify」はホスティング・PostgreSQL DB・認証・自動生成Data APIを一体化したサービスとしてリニューアル。</p>
+        </details>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 04 セキュリティ -->
+  <section class="section section-security" id="security">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-num">04</div>
+        <div>
+          <div class="section-title">
+            <span>Cybersecurity</span>
+            セキュリティ<br>最新動向
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">Microsoft / IIS / ASP.NET / CVE-2026-142748</div>
+          <div class="card-badges">
+            <span class="impact impact-high">重要度 高</span>
+            <span class="card-date">2026-12-09</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://www.helpnetsecurity.com/2026/12/09/nemesiis-cve-2026-142748-december-2026-patch-tuesday/" target="_blank" rel="noopener">【悪用確認・CISA KEV】NemesIIS（CVE-2026-142748, CVSS 9.8）：Windows Server 2012〜2025のIIS/ASP.NET Frameworkに認証不要1リクエストRCE — CISAが12月9日にKEV追加</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">「NemesIIS（CVE-2026-142748, CVSS 9.8）」はMicrosoft IIS（Windows Server 2012〜2025）上のASP.NET Frameworkに存在する認証不要のリモートコード実行脆弱性。攻撃者は単一HTTPリクエストだけでコード実行可能で、実際の悪用（in-the-wild exploitation）がwatchTowr・Huntress等によって確認されており、CISAは12月9日にKnown Exploited Vulnerabilities（KEV）カタログへ追加した。影響範囲：ASP.NET Framework（.NET Core/.NET 5+は非対象）を使用するIIS搭載の全現行Windows Server。SharePoint・ExchangeもIIS/ASP.NET基盤のため影響を受ける。修正パッチは12月8日の「.NET Frameworkセキュリティ更新プログラム」に含まれる（Windowsの累積更新プログラム単独では修正されない点に注意）。影響バージョン：Windows Server 2012〜2025。修正バージョン：12月8日付 .NET Frameworkセキュリティ更新適用済み版。</p>
+        </details>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">TeamViewer / CVE-2026-125690 / TV-2026-1017</div>
+          <div class="card-badges">
+            <span class="impact impact-high">重要度 高</span>
+            <span class="card-date">2026-12-09</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://thecybersecguru.com/news/teamviewer-cve-2026-125690-cvss-10-rce-patch/" target="_blank" rel="noopener">【緊急・CVSS 10.0】TeamViewer（CVE-2026-125690）：認証なし・ゼロクリックのリモートコード実行 — Remote・Tensor・ONE の全プラットフォームが対象、即時更新を推奨</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">TeamViewerは12月7日に最高深刻度CVSS 10.0の脆弱性「CVE-2026-125690」（TV-2026-1017）を公開した。TeamViewer Remote・Tensor・ONE（Windows/macOS/Linuxデスクトップクライアント）ならびにAndroid/iOSモバイル版が影響を受ける（Frontline・Engage・DEXは非対象）。攻撃には認証不要・ユーザー操作不要（ゼロクリック）でネットワーク経由のコード実行が可能。公表時点では実際の悪用は未確認だが、TeamViewerは未対応端末へのアクセスをサーバー側で制限する暫定措置を実施。修正バージョン：デスクトップ版 15.84.7、Android QuickSupport 15.84.325、iOS QuickSupport 15.84.419（Windowsレガシー13.2向けにも個別修正あり）。12月第2週セキュリティブリーフィングで最優先対応が推奨されており、TeamViewerを使用する全組織は即時アップデートが必要。</p>
+        </details>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">Node.js / セキュリティリリース</div>
+          <div class="card-badges">
+            <span class="impact impact-medium">重要度 中</span>
+            <span class="card-date">2026-12-09</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://nodejs.org/en/blog/vulnerability/december-2026-security-releases" target="_blank" rel="noopener">Node.js 12月セキュリティリリース：全サポートライン（22.x・24.x・26.x）が12月9日に更新公開 — 高リスク脆弱性を含む可能性</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">Node.jsプロジェクトは12月9日、全サポートラインでセキュリティアップデートを公開した。対象は22.x・24.x・26.x（LTS・Currentを含む）の各リリースライン。12月2日のoss-securityメーリングリストによる事前通知では、高リスクの脆弱性が含まれる可能性が示唆されていた。前回（2026年11月）のリリースではHTTP/2処理に関する高深刻度脆弱性（CVE-2026-123863、CVE-2026-123866）が修正されており、今回もHTTP関連実装の修正が含まれる可能性がある。Node.jsを本番環境で使用する組織・開発者は各ラインの最新バージョンへの早急な更新を推奨。なおGo言語のセキュリティアップデートも12月8日に公開されており、同週はオープンソースランタイムの更新が重なっているため、年末のシステム停止計画も含めた計画的な適用が推奨される。</p>
+        </details>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <span class="footer-brand">DX・AI・AWS Update</span>
+    <span>2026-12-10 &nbsp; 過去24時間以内のアップデートを自動収集。情報の正確性は各リンク先をご確認ください。</span>
+  </div>
+</footer>
+
+</body>
+</html>
