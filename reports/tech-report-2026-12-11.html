@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DX・AI・AWS Update</title>
+<style>
+:root{
+  --black:#0a0a0a;
+  --white:#ffffff;
+  --red:#E60012;
+  --gray:#f2f2f2;
+  --mid:#888;
+  --border:#e0e0e0;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Helvetica Neue','Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;
+  background:var(--white);
+  color:var(--black);
+  font-size:16px;
+  line-height:1.6;
+}
+a{color:inherit;text-decoration:none}
+header{background:var(--black);color:var(--white);padding:4rem 0 3.5rem}
+.container{max-width:960px;margin:0 auto;padding:0 2rem}
+.header-label{font-size:.7rem;font-weight:700;letter-spacing:.25em;color:var(--red);text-transform:uppercase;margin-bottom:1.25rem}
+h1{font-size:clamp(2rem,5vw,3.5rem);font-weight:900;line-height:1.05;letter-spacing:-.02em;margin-bottom:1.5rem}
+.header-date{font-size:.8rem;letter-spacing:.15em;color:#888;font-weight:400}
+nav{border-bottom:2px solid var(--black);background:var(--white);position:sticky;top:0;z-index:100}
+nav .container{display:flex;gap:0;overflow-x:auto}
+.nav-link{font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mid);padding:1rem 1.5rem;border-right:1px solid var(--border);white-space:nowrap;transition:color .15s,background .15s}
+.nav-link:first-child{border-left:1px solid var(--border)}
+.nav-link:hover{color:var(--black);background:var(--gray)}
+main{padding:0}
+.section{border-bottom:1px solid var(--border)}
+.section-header{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:1.5rem;padding:3rem 0 2rem;border-bottom:1px solid var(--border)}
+.section-num{font-size:4rem;font-weight:900;color:var(--gray);line-height:1;letter-spacing:-.04em;min-width:4rem;text-align:right}
+.section-title{font-size:clamp(1.1rem,2.5vw,1.5rem);font-weight:900;letter-spacing:-.01em;line-height:1.2}
+.section-title span{display:block;font-size:.7rem;font-weight:400;letter-spacing:.15em;text-transform:uppercase;color:var(--mid);margin-bottom:.4rem}
+.section-domestic .section-num{color:#ffe0e0}
+.section-title{color:var(--red)}
+.card{display:grid;grid-template-columns:1fr;border-bottom:1px solid var(--border);padding:2rem 0}
+.card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-bottom:.75rem;flex-wrap:wrap}
+.card-service{font-size:.7rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--mid)}
+.card-badges{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.impact{font-size:.65rem;font-weight:700;letter-spacing:.08em;padding:.2rem .6rem;text-transform:uppercase}
+.impact-high{background:var(--red);color:var(--white)}
+.impact-medium{background:var(--black);color:var(--white)}
+.impact-low{background:var(--gray);color:var(--black)}
+.card-date{font-size:.7rem;color:var(--mid);letter-spacing:.05em}
+.card-title{font-size:clamp(1rem,2vw,1.2rem);font-weight:800;line-height:1.3;letter-spacing:-.01em;margin-bottom:.5rem}
+.card-title a{border-bottom:2px solid transparent;transition:border-color .15s}
+.card-title a:hover{border-bottom-color:var(--black)}
+.section-domestic .card-title a:hover{border-bottom-color:var(--red)}
+details{margin-top:.75rem}
+summary{list-style:none;display:flex;align-items:center;gap:.5rem;cursor:pointer;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mid);width:fit-content;padding:.25rem 0;border-bottom:1px solid var(--border);transition:color .15s,border-color .15s}
+summary::-webkit-details-marker{display:none}
+summary::before{content:'';display:inline-block;width:.5rem;height:.5rem;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .2s;flex-shrink:0}
+details[open] summary::before{transform:rotate(45deg);margin-top:-.25rem}
+summary:hover{color:var(--black);border-color:var(--black)}
+.section-domestic summary:hover{color:var(--red);border-color:var(--red)}
+.card-desc{margin-top:1rem;font-size:.9rem;line-height:1.9;color:#333;max-width:680px}
+.empty-note{padding:2rem 0;font-size:.9rem;color:var(--mid);letter-spacing:.05em}
+footer{background:var(--black);color:#555;padding:2.5rem 0;font-size:.72rem;letter-spacing:.1em}
+footer .container{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.footer-brand{font-weight:900;font-size:1rem;color:var(--white);letter-spacing:-.01em}
+@media(max-width:640px){h1{font-size:2rem}.section-num{font-size:2.5rem;min-width:2.5rem}.nav-link{padding:.75rem 1rem}header{padding:2.5rem 0 2rem}}
+@media print{nav,footer{display:none}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <h1>DX・AI・AWS Update</h1>
+    <p class="header-date">2026 &mdash; 12 &mdash; 11 &nbsp;&nbsp;/&nbsp;&nbsp; Past 24 Hours</p>
+  </div>
+</header>
+
+<nav>
+  <div class="container">
+    <a class="nav-link" href="#domestic">01 &nbsp; 国内 IT・DX</a>
+    <a class="nav-link" href="#ai">02 &nbsp; AI</a>
+    <a class="nav-link" href="#aws">03 &nbsp; AWS</a>
+    <a class="nav-link" href="#security">04 &nbsp; セキュリティ</a>
+  </div>
+</nav>
+
+<main>
+
+  <!-- 01 国内IT・DX -->
+  <section class="section section-domestic" id="domestic">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-num">01</div>
+        <div>
+          <div class="section-title">
+            <span>Domestic IT / DX</span>
+            国内 IT・DX<br>最新動向
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">経済産業省 / 東京証券取引所 / IPA</div>
+          <div class="card-badges">
+            <span class="impact impact-medium">注目</span>
+            <span class="card-date">2026-12-10</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://kabutan.jp/news/marketnews/?b=n202612100871" target="_blank" rel="noopener">経産省・東証・IPA、「DX銘柄」→「AX銘柄（AIトランスフォーメーション銘柄）」に刷新決定 — 2027年より選定開始・DXセレクションもAXへ改称</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">経済産業省・東京証券取引所・IPAは12月9日、共同で実施してきた「DX銘柄」を「AX銘柄（AIトランスフォーメーション銘柄）」として刷新すると発表。2027年よりAIを全社的な経営変革に組み込む企業を表彰する新制度に移行し、DXセレクションも「AXセレクション」に改称される。AX銘柄2027の応募受付は2027年1月4日開始、選定企業公表は2027年4月予定。日本の大企業のAI活用を「銘柄」という形で市場に可視化し、企業変革を加速させる狙い。</p>
+        </details>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">MM総研 / 国内サイバー攻撃・情報漏えい統計</div>
+          <div class="card-badges">
+            <span class="impact impact-medium">注目</span>
+            <span class="card-date">2026-12-10</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://www.gamebusiness.jp/article/2026/12/10/29079.html" target="_blank" rel="noopener">MM総研「2026年11月末時点の国内情報漏えい約6億6,600万件、前年通年の約13.4倍」— 約半数がサービス提供元への攻撃が原因</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">MM総研が12月10日に公表した調査によると、2026年11月末時点の国内情報漏えい件数は約6億6,600万件に達し、前年通年比で約13.4倍に急拡大。漏えい件数の約半数はサービス提供元（共同利用サービス）への攻撃に起因しており、KARTEインシデントをはじめとするサプライチェーン攻撃が全体件数を大幅に押し上げた形となった。認証情報の漏えいも前年比31倍超と急増しており、パスワード管理・MFA導入の重要性が改めて浮き彫りになっている。</p>
+        </details>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 02 AI -->
+  <section class="section section-ai" id="ai">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-num">02</div>
+        <div>
+          <div class="section-title">
+            <span>Artificial Intelligence</span>
+            AI 最新<br>アップデート
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">OpenAI / ChatGPT / GPT-Live</div>
+          <div class="card-badges">
+            <span class="impact impact-medium">注目</span>
+            <span class="card-date">2026-12-11</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://interestingengineering.com/ai-robotics/chatgpt-drops-two-voice-modes-december-2026" target="_blank" rel="noopener">OpenAI、ChatGPT音声モードを本日より「GPT-Live」に一本化 — Standard Voice・Advanced Voice Mode は廃止、無料ユーザーも即時切替</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">OpenAIは12月11日より、ChatGPTのStandard VoiceとAdvanced Voice Modeを廃止し、次世代音声モード「GPT-Live」へ自動移行。GPT-Liveは同時発話・割り込み対話に対応し、無料ユーザーはGPT-Live-1.1 Quipモデルを無制限で利用可能。有料プランはローリング24時間あたり3時間の利用制限。ライブビデオ・画面共有機能は当面Advanced Voiceのまま継続提供される予定だが、将来的にはGPT-Liveへ統合される見込み。同日、API上の一部旧モデル（o3等）も提供終了となる。</p>
+        </details>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">Anthropic / Claude Projects / Claude Code</div>
+          <div class="card-badges">
+            <span class="impact impact-medium">注目</span>
+            <span class="card-date">2026-12-10</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://techstrong.ai/features/anthropic-brings-parallel-coding-workflows-to-claude-projects/" target="_blank" rel="noopener">Anthropic、Claude Projectsをパラレルスレッド対応に刷新 — Team向けオプトアウトβ展開開始、各タスクが独立したClaude Codeセッションで並列実行</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">Anthropicは12月9日よりTeamプランでオプトアウト方式のベータ展開を開始（Enterpriseは別途オプトイン）。各プロジェクトに「コーディネーターセッション」が設けられ、タスクを複数スレッドに分割して並列実行できる。各スレッドはフルのClaude Codeクラウドセッションとして動作し、独立したブランチで作業。プロジェクトメモリを共有するためコンテキスト維持が容易になり、ラップトップを閉じてもクラウド上で処理が継続する。並列スレッドはプランの使用量を消費するため、利用枠の管理に注意が必要。</p>
+        </details>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">Alibaba Cloud / Qwen4</div>
+          <div class="card-badges">
+            <span class="impact impact-low">新着</span>
+            <span class="card-date">2026-12-10</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://www.nocode.mba/ai-release-tracker/2026/12" target="_blank" rel="noopener">Alibaba、Qwen4初のオープンウェイトモデル「Qwen4-35B-A3B」を公開 — テキスト・画像・動画入力対応、100万トークンコンテキスト、Apache 2.0ライセンス</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">AlibabaはQwen4シリーズ初のオープンウェイトモデル「Qwen4-35B-A3B」をApache-2.0ライセンスで公開。テキスト・画像・動画のマルチモーダル入力に対応し、最大100万トークンのコンテキストウィンドウを持つ。35Bのアクティブパラメータのうち実際に使用されるのは3Bでコスト効率を高めたアーキテクチャを採用。エンタープライズ向け展開を見据えた大規模コンテキスト処理と、オープンソースコミュニティへの公開を組み合わせた戦略的リリースとなっている。</p>
+        </details>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 03 AWS -->
+  <section class="section section-aws" id="aws">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-num">03</div>
+        <div>
+          <div class="section-title">
+            <span>Amazon Web Services</span>
+            AWS 最新<br>アップデート
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">Amazon Redshift / AWS Glue Data Catalog</div>
+          <div class="card-badges">
+            <span class="impact impact-low">GA</span>
+            <span class="card-date">2026-12-10</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://aws.amazon.com/blogs/big-data/simplify-multi-warehouse-data-governance-with-amazon-redshift-federated-permissions" target="_blank" rel="noopener">Amazon Redshift「Federated Permissions」一般提供開始 — Glue Data Catalogに権限を一元定義し、マルチウェアハウス全体へ追加費用なしで自動適用</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">AWSがAmazon RedshiftのFederated Permissionsを一般提供（GA）。AWS Glue Data CatalogにRedshiftウェアハウスの名前空間を登録することで、アカウント内の全Serverlessワークグループおよびプロビジョニングクラスターにデータ権限を一元適用できる。権限は一箇所で定義・管理でき、追加費用なしで全ウェアハウスに自動反映されるため、マルチウェアハウス環境でのガバナンス設定コストが大幅に削減。S3 TablesやIcebergテーブルとの連携にも対応する。</p>
+        </details>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">Amazon S3 Tables / Apache Iceberg</div>
+          <div class="card-badges">
+            <span class="impact impact-low">アップデート</span>
+            <span class="card-date">2026-12-10</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://releasebot.io/updates/amazon" target="_blank" rel="noopener">Amazon S3 Tables、バケットあたりのテーブル数クォータが10,000から100,000へ10倍拡張 — 大規模Iceberg管理ワークロードへの対応強化</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">Amazon S3 TablesのバケットあたりテーブルアーカーテーブルD上限がこれまでの10,000から100,000テーブルへ10倍に拡大。S3 TablesはS3上でApache Icebergテーブルをネイティブに管理するサービスで、SageMaker Lakehouse・Redshift・Athenaと統合して大規模なデータレイク・ウェアハウス構成を実現する。クォータ拡張により、エンタープライズ規模のマルチテナント分析環境や数万テーブルを扱うデータメッシュ構成が追加申請なしで対応可能になった。</p>
+        </details>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 04 セキュリティ -->
+  <section class="section section-security" id="security">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-num">04</div>
+        <div>
+          <div class="section-title">
+            <span>Cybersecurity</span>
+            セキュリティ<br>最新動向
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">Microsoft / Exchange Server / OWA / CVE-2026-145693</div>
+          <div class="card-badges">
+            <span class="impact impact-high">重要度 高</span>
+            <span class="card-date">2026-12-10</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://www.securityweek.com/microsoft-warns-of-exploited-exchange-zero-day/" target="_blank" rel="noopener">【悪用確認・パッチ未提供】Exchange Server OWAにCVSS 9.3のXSSゼロデイ（CVE-2026-145693）— 認証不要で悪意あるJavaScript実行、恒久修正なし・緩和策のみ</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">Microsoft Exchange ServerのOutlook Web Access（OWA）に認証不要のXSS脆弱性CVE-2026-145693（CVSS 9.3）が発見され、実際の悪用が確認されCISA KEVカタログに登録。影響対象はExchange Server SE（全オンプレミス版）・Exchange 2016・2019。Exchange Onlineは非対象。12月のPatch Tuesdayで恒久修正が提供されず、既存のCVE-2026-42897向け緩和策（EOMTスクリプト）の継続適用が唯一の対処。緩和策は一部の運用上の問題を引き起こすが、恒久パッチ公開まで維持が必須。Exchange 2016/2019は拡張サポート終了（2026年10月）のため、将来的にも修正が提供されない可能性がある。</p>
+        </details>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">Microsoft / Azure API Management / CVE-2026-139934</div>
+          <div class="card-badges">
+            <span class="impact impact-high">重要度 高</span>
+            <span class="card-date">2026-12-10</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://www.crowdstrike.com/en-us/blog/patch-tuesday-analysis-december-2026/" target="_blank" rel="noopener">【CISA KEV・CVSS 9.8】Azure API Management クラシックティアで認証不要の特権昇格（CVE-2026-139934）— APIシークレット・クレデンシャル窃取の悪用確認、即時ローテーションを推奨</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">Azure API Management（APIM）のクラシックティア（Developer・Basic・Standard・Premium）に不正認可バグCVE-2026-139934（CVSS 9.8）が発見され、APIシークレットや認証情報の窃取に悪用される事例が確認。MicrosoftはNovember 19にプラットフォーム側を修正したが、既存の露出済みクレデンシャルは自動的に無効化されない。APIMシークレット・トークン・名前付き値・Azure Key Vaultシークレットの即時ローテーション、ならびにレガシーダイレクト管理APIの無効化を推奨。CISAが12月4日にKEVカタログ登録。v2ティアおよびConsumptionティアは影響なし。</p>
+        </details>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">Microsoft / Windows Update / 2026年12月度 Patch Tuesday</div>
+          <div class="card-badges">
+            <span class="impact impact-medium">要対応</span>
+            <span class="card-date">2026-12-10</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://forest.watch.impress.co.jp/docs/news/2163041.html" target="_blank" rel="noopener">Microsoft 2026年最後のWindows Update：1,329件の脆弱性・「緊急」107件 — Exchange ServerのゼロデイCVE-2026-145693は恒久パッチなし、年末のシステム停止期間に適用遅れのリスク</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">Microsoftが12月の月例パッチ（Patch Tuesday）で1,329件の脆弱性を修正。「緊急」は107件と年間最多水準で、悪用が確認されたゼロデイはExchange Server OWA（CVE-2026-145693、CVSS 9.3）とAzure APIM（CVE-2026-139934、CVSS 9.8）の2件。ただしExchange ServerのゼロデイはPatching Tuesdayの対象外で恒久修正なし・緩和策継続が必要。年末年始にかけてシステム停止期間が設定される企業では更新適用が後ろ倒しになりやすく、その間の攻撃リスクに対して特段の注意と監視強化が求められる。</p>
+        </details>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <span class="footer-brand">DX・AI・AWS Update</span>
+    <span>2026-12-11 &nbsp; 過去24時間以内のアップデートを自動収集。情報の正確性は各リンク先をご確認ください。</span>
+  </div>
+</footer>
+
+</body>
+</html>
