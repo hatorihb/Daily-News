@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DX・AI・AWS Update</title>
+<style>
+:root{
+  --black:#0a0a0a;
+  --white:#ffffff;
+  --red:#E60012;
+  --gray:#f2f2f2;
+  --mid:#888;
+  --border:#e0e0e0;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Helvetica Neue','Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;
+  background:var(--white);
+  color:var(--black);
+  font-size:16px;
+  line-height:1.6;
+}
+a{color:inherit;text-decoration:none}
+header{background:var(--black);color:var(--white);padding:4rem 0 3.5rem}
+.container{max-width:960px;margin:0 auto;padding:0 2rem}
+.header-label{font-size:.7rem;font-weight:700;letter-spacing:.25em;color:var(--red);text-transform:uppercase;margin-bottom:1.25rem}
+h1{font-size:clamp(2rem,5vw,3.5rem);font-weight:900;line-height:1.05;letter-spacing:-.02em;margin-bottom:1.5rem}
+.header-date{font-size:.8rem;letter-spacing:.15em;color:#888;font-weight:400}
+nav{border-bottom:2px solid var(--black);background:var(--white);position:sticky;top:0;z-index:100}
+nav .container{display:flex;gap:0;overflow-x:auto}
+.nav-link{font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mid);padding:1rem 1.5rem;border-right:1px solid var(--border);white-space:nowrap;transition:color .15s,background .15s}
+.nav-link:first-child{border-left:1px solid var(--border)}
+.nav-link:hover{color:var(--black);background:var(--gray)}
+main{padding:0}
+.section{border-bottom:1px solid var(--border)}
+.section-header{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:1.5rem;padding:3rem 0 2rem;border-bottom:1px solid var(--border)}
+.section-num{font-size:4rem;font-weight:900;color:var(--gray);line-height:1;letter-spacing:-.04em;min-width:4rem;text-align:right}
+.section-title{font-size:clamp(1.1rem,2.5vw,1.5rem);font-weight:900;letter-spacing:-.01em;line-height:1.2}
+.section-title span{display:block;font-size:.7rem;font-weight:400;letter-spacing:.15em;text-transform:uppercase;color:var(--mid);margin-bottom:.4rem}
+.section-domestic .section-num{color:#ffe0e0}
+.section-title{color:var(--red)}
+.card{display:grid;grid-template-columns:1fr;border-bottom:1px solid var(--border);padding:2rem 0}
+.card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-bottom:.75rem;flex-wrap:wrap}
+.card-service{font-size:.7rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--mid)}
+.card-badges{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.impact{font-size:.65rem;font-weight:700;letter-spacing:.08em;padding:.2rem .6rem;text-transform:uppercase}
+.impact-high{background:var(--red);color:var(--white)}
+.impact-medium{background:var(--black);color:var(--white)}
+.impact-low{background:var(--gray);color:var(--black)}
+.card-date{font-size:.7rem;color:var(--mid);letter-spacing:.05em}
+.card-title{font-size:clamp(1rem,2vw,1.2rem);font-weight:800;line-height:1.3;letter-spacing:-.01em;margin-bottom:.5rem}
+.card-title a{border-bottom:2px solid transparent;transition:border-color .15s}
+.card-title a:hover{border-bottom-color:var(--black)}
+.section-domestic .card-title a:hover{border-bottom-color:var(--red)}
+details{margin-top:.75rem}
+summary{list-style:none;display:flex;align-items:center;gap:.5rem;cursor:pointer;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mid);width:fit-content;padding:.25rem 0;border-bottom:1px solid var(--border);transition:color .15s,border-color .15s}
+summary::-webkit-details-marker{display:none}
+summary::before{content:'';display:inline-block;width:.5rem;height:.5rem;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .2s;flex-shrink:0}
+details[open] summary::before{transform:rotate(45deg);margin-top:-.25rem}
+summary:hover{color:var(--black);border-color:var(--black)}
+.section-domestic summary:hover{color:var(--red);border-color:var(--red)}
+.card-desc{margin-top:1rem;font-size:.9rem;line-height:1.9;color:#333;max-width:680px}
+.empty-note{padding:2rem 0;font-size:.9rem;color:var(--mid);letter-spacing:.05em}
+footer{background:var(--black);color:#555;padding:2.5rem 0;font-size:.72rem;letter-spacing:.1em}
+footer .container{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.footer-brand{font-weight:900;font-size:1rem;color:var(--white);letter-spacing:-.01em}
+@media(max-width:640px){h1{font-size:2rem}.section-num{font-size:2.5rem;min-width:2.5rem}.nav-link{padding:.75rem 1rem}header{padding:2.5rem 0 2rem}}
+@media print{nav,footer{display:none}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <h1>DX・AI・AWS Update</h1>
+    <p class="header-date">2026 — 12 — 12 &nbsp;&nbsp;/&nbsp;&nbsp; Past 24 Hours</p>
+  </div>
+</header>
+
+<nav>
+  <div class="container">
+    <a class="nav-link" href="#domestic">01 &nbsp; 国内 IT・DX</a>
+    <a class="nav-link" href="#ai">02 &nbsp; AI</a>
+    <a class="nav-link" href="#aws">03 &nbsp; AWS</a>
+    <a class="nav-link" href="#security">04 &nbsp; セキュリティ</a>
+  </div>
+</nav>
+
+<main>
+
+  <!-- 01 国内IT・DX -->
+  <section class="section section-domestic" id="domestic">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-num">01</div>
+        <div>
+          <div class="section-title">
+            <span>Domestic IT / DX</span>
+            国内 IT・DX<br>最新動向
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">IPA / 経済産業省 / NEDO</div>
+          <div class="card-badges">
+            <span class="card-date">2026-12-11</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://prtimes.jp/main/html/rd/p/000000055.000178657.html" target="_blank" rel="noopener">IPA、電力・ガス・通信・水道などインフラ管理DXの標準指針「インフラ管理DXガイドライン Ver1.0」を公開 — デジタルライフライン整備計画の一環</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">IPAはデジタル庁・経済産業省・NEDOと連携し「デジタルライフライン全国総合整備計画」の一環として、電力・ガス・通信・上下水道などのインフラ設備データのデジタル化と標準化を促すガイドラインを初めて正式版として公開した。Ver1.0ではインフラ事業者がデータモデルを統一し、設備情報を横断的に利活用するための指針を詳細に規定している。2026年10月に実施したパブリックコメント（案）を経て今回の正式版公開となり、業界横断のデータ連携や老朽化インフラの効率的な維持管理への活用が期待される。</p>
+        </details>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">INDUSTRIAL-X</div>
+          <div class="card-badges">
+            <span class="card-date">2026-12-11</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://prtimes.jp/main/html/rd/p/000000198.000051016.html" target="_blank" rel="noopener">INDUSTRIAL-X、サイバー攻撃を受けた企業の「初動調査」と「経営判断」を一体で支援する新サービスを提供開始 — ランサムウェア対応に特化</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">産業DX支援を手掛けるINDUSTRIAL-Xは、サイバー攻撃被害を受けた企業向けに、インシデント発生直後の「初動調査」と「経営判断」を一体で支援するサービスの提供を2026年12月11日より開始した。技術的なフォレンジック調査と同時に、事業継続・情報開示・規制対応などの経営意思決定を素早く行えるよう伴走支援するもので、急増するランサムウェア被害への対応を想定している。初動72時間での正確な被害範囲把握と取締役会への経営報告書作成をワンストップで提供するとしている。</p>
+        </details>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">パパゲーノ / AI支援さん</div>
+          <div class="card-badges">
+            <span class="card-date">2026-12-11</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://prtimes.jp/main/html/rd/p/000000050.000098762.html" target="_blank" rel="noopener">障害福祉向けDXアプリ「AI支援さん」に「国内情報処理モード」を追加 — 生成AI・音声文字起こし処理を日本国内サーバーで完結</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">障害福祉事業者向けDXアプリ「AI支援さん」を提供するパパゲーノは、AIによる文章生成・自動化・音声文字起こしなどの処理をすべて日本国内のサーバーで実行する「国内情報処理モード」を2026年12月11日より提供開始した。個人情報保護・データレジデンシー要件への対応を求める福祉機関・行政連携先のニーズに応えたもので、既存ユーザーも追加コストなしで利用できるとしている。福祉現場での音声記録・ケア記録の自動作成など、センシティブな個人情報を扱う業務でのAI活用を後押しする。</p>
+        </details>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 02 AI -->
+  <section class="section section-ai" id="ai">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-num">02</div>
+        <div>
+          <div class="section-title">
+            <span>Artificial Intelligence</span>
+            AI 最新<br>アップデート
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">OpenAI / GPT-6.3 Astra</div>
+          <div class="card-badges">
+            <span class="impact impact-high">注目リリース</span>
+            <span class="card-date">2026-12-11</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://fortune.com/2026/12/11/openai-launches-new-frontier-model-gpt-6-3-ceo-sam-altman-says-it-is-not/" target="_blank" rel="noopener">OpenAI、最新フラッグシップモデル「GPT-6.3 Astra」をリリース — ネイティブ音声・動画入力と24時間Persistentモード対応、APIで即日提供</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">OpenAIは2026年12月11日、フラッグシップモデル「GPT-6.3 Astra」をリリースした。APIではモデルID <code>gpt-6.3-astra</code> で即日利用可能で、前モデル比25%の高速化を達成している。Responses APIとAgents APIを通じてネイティブ音声・動画認識に対応し、マルチモーダル入力が扱える。開発者向けCodexでは最大24時間のPersistentモードが利用可能となり、長時間の自律エージェント処理が実現した。ChatGPT Plus・Pro・Businessユーザーは前バージョンの3倍の使用量が含まれる。APIの料金は入力$8/百万トークン、キャッシュ$0.40/百万トークン、出力$40/百万トークンで変更なし。ヘルスケア向け派生モデル（GPT-6.3 Astra Healthcare等）もResponses API経由で提供される。</p>
+        </details>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">Zuora / Agentic Workforce</div>
+          <div class="card-badges">
+            <span class="card-date">2026-12-11</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://prtimes.jp/main/html/rd/p/000000075.000042566.html" target="_blank" rel="noopener">Zuora、見積から入金（O2C）業務全体を担うAIエージェント群「Agentic Workforce」を発表 — 請求・収益管理・更新対応を自律処理</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">サブスクリプション管理大手のZuoraは、見積（Quote）から入金（Cash）まで受注処理（O2C）の全ステップを自律的に担うAIエージェント群「Agentic Workforce」を発表した。請求書の生成・送付、支払い催促、更新通知、収益認識レポート作成などを複数のAIエージェントが連携して処理し、人手による監視を最小化するとしている。同社の顧客基盤（1,000社以上のグローバル企業）が対象で、SalesforceやNetSuiteとのインテグレーションも提供予定としている。財務・経理部門における反復業務の自動化に特化したエンタープライズ向けAIエージェント展開事例として注目される。</p>
+        </details>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 03 AWS -->
+  <section class="section section-aws" id="aws">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-num">03</div>
+        <div>
+          <div class="section-title">
+            <span>Amazon Web Services</span>
+            AWS 最新<br>アップデート
+          </div>
+        </div>
+      </div>
+      <p class="empty-note">本日は過去24時間以内の新しいAWSアップデートは確認されませんでした。（AWS re:Invent 2026 期間中の発表は前週レポートに掲載済み）</p>
+    </div>
+  </section>
+
+  <!-- 04 セキュリティ -->
+  <section class="section section-security" id="security">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-num">04</div>
+        <div>
+          <div class="section-title">
+            <span>Cybersecurity</span>
+            セキュリティ<br>最新動向
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">Microsoft / IIS / CVE-2026-105519</div>
+          <div class="card-badges">
+            <span class="impact impact-high">重要度 高</span>
+            <span class="card-date">2026-12-11</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://www.helpnetsecurity.com/2026/12/11/microsoft-iis-cve-2026-105519-exploitation/" target="_blank" rel="noopener">【悪用確認・緊急パッチ】Microsoft IISに新たなゼロデイ CVE-2026-105519 — CVSS 8.1・認証不要のアクセス制御バイパス、CISA KEV登録（連邦期限12/13）</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">MicrosoftはWindowsのWebサーバー「IIS（Internet Information Services）」に新たな脆弱性CVE-2026-105519（CVSS 8.1・Microsoft独自評価はCritical）を公表し、2026年12月10日に定例外の緊急パッチを公開した。認証不要のリモート攻撃者がアクセス制御をバイパスでき、設定によっては機密情報漏洩・DoS・リモートコード実行にも発展し得る。Microsoftは実際の悪用（in-the-wild exploitation）を確認しており、IPAも速やかな適用を呼びかけている。CISAは同脆弱性をKnown Exploited Vulnerabilitiesカタログに追加し、連邦機関に対して12月13日までの対処を義務付けた。Windows Updateを通じてKB5143579が配布されており、適用後の再起動が必要。影響を受けるバージョンはWindows Server 2016以降（IIS組み込み）。</p>
+        </details>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">Fortinet / FortiManager / FortiAnalyzer / CVE-2026-147577</div>
+          <div class="card-badges">
+            <span class="impact impact-high">重要度 高</span>
+            <span class="card-date">2026-12-11</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://www.security-next.com/194038" target="_blank" rel="noopener">【CISA KEV登録・CVSS 9.6】FortiManager/FortiAnalyzerに認証不要の重大脆弱性 CVE-2026-147577 — 細工HTTPリクエストでコマンド実行、Fortinet実悪用確認・修正版8.0.3/7.6.9にアップデートを</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">Fortinet製の統合管理製品FortiManagerおよびFortiAnalyzerに認証不要（Unauthenticated）のコマンド実行脆弱性CVE-2026-147577（CVSS 9.6）が確認された。攻撃者は細工したHTTP/HTTPSリクエストを送信するだけで管理インターフェースを通じて任意のコマンドを実行でき、Fortinetは自社製品での実際の悪用を確認している。影響バージョンはFortiManager/FortiAnalyzer 8.0.1・8.0.2・7.6.8（クラウド版含む）で、修正版は8.0.3以上または7.6.9以上へのアップグレードが必要。CISAは12月11日付けでKEVカタログに登録し、連邦機関に12月13日までの対処を義務付けた。IoC（侵害指標）として4つの攻撃者IPアドレスと投下ファイル <code>/tmp/a_auth_keys.bak</code> が公表されており、侵害調査を推奨する。</p>
+        </details>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">Microsoft / IIS / ASP.NET / CVE-2026-142748 / NemesIIS</div>
+          <div class="card-badges">
+            <span class="impact impact-high">重要度 高</span>
+            <span class="card-date">2026-12-11</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://sophos.com/en-us/blog/nemesiis-exploitation-targets-asp-net-machine-keys" target="_blank" rel="noopener">【大規模悪用確認・CVSS 9.8】NemesIIS（CVE-2026-142748）IIS/ASP.NET RCEが組織横断で大規模悪用 — パッチ適用後もASP.NETマシンキー更新が必須</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">Microsoft IIS上でクラシックASP.NETを実行する環境に影響する事前認証リモートコード実行脆弱性「NemesIIS」（CVE-2026-142748、CVSS 9.8）が、12月8日のPatch Tuesdayで修正後も大規模に悪用され続けている。CrowdStrikeは12月9日から多セクター・多地域での大規模悪用対応を開始し、GreyNoiseも攻撃を観測している。攻撃者は脆弱性を足がかりにASP.NETマシンキーを窃取しており、パッチ適用後も旧キーが残存する場合は永続的なバックドアアクセスが維持される恐れがあるとSophosが警告している。影響バージョンは.NET Framework 3.5〜4.8.1（ASP.NET Core・.NET 5以降は除外）で、修正は12月Windows Update（KB5143492等）から適用可能。パッチ適用と合わせてASP.NETマシンキーの即時ローテーションを強く推奨する。</p>
+        </details>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <span class="footer-brand">DX・AI・AWS Update</span>
+    <span>2026-12-12 &nbsp; 過去24時間以内のアップデートを自動収集。情報の正確性は各リンク先をご確認ください。</span>
+  </div>
+</footer>
+
+</body>
+</html>
