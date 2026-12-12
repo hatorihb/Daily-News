@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AX・AI・AWS Update</title>
+<style>
+:root{
+  --black:#0a0a0a;
+  --white:#ffffff;
+  --red:#E60012;
+  --gray:#f2f2f2;
+  --mid:#888;
+  --border:#e0e0e0;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Helvetica Neue','Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;
+  background:var(--white);
+  color:var(--black);
+  font-size:16px;
+  line-height:1.6;
+}
+a{color:inherit;text-decoration:none}
+header{background:var(--black);color:var(--white);padding:4rem 0 3.5rem}
+.container{max-width:960px;margin:0 auto;padding:0 2rem}
+.header-label{font-size:.7rem;font-weight:700;letter-spacing:.25em;color:var(--red);text-transform:uppercase;margin-bottom:1.25rem}
+h1{font-size:clamp(2rem,5vw,3.5rem);font-weight:900;line-height:1.05;letter-spacing:-.02em;margin-bottom:1.5rem}
+.header-date{font-size:.8rem;letter-spacing:.15em;color:#888;font-weight:400}
+nav{border-bottom:2px solid var(--black);background:var(--white);position:sticky;top:0;z-index:100}
+nav .container{display:flex;gap:0;overflow-x:auto}
+.nav-link{font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mid);padding:1rem 1.5rem;border-right:1px solid var(--border);white-space:nowrap;transition:color .15s,background .15s}
+.nav-link:first-child{border-left:1px solid var(--border)}
+.nav-link:hover{color:var(--black);background:var(--gray)}
+main{padding:0}
+.section{border-bottom:1px solid var(--border)}
+.section-header{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:1.5rem;padding:3rem 0 2rem;border-bottom:1px solid var(--border)}
+.section-num{font-size:4rem;font-weight:900;color:var(--gray);line-height:1;letter-spacing:-.04em;min-width:4rem;text-align:right}
+.section-title{font-size:clamp(1.1rem,2.5vw,1.5rem);font-weight:900;letter-spacing:-.01em;line-height:1.2}
+.section-title span{display:block;font-size:.7rem;font-weight:400;letter-spacing:.15em;text-transform:uppercase;color:var(--mid);margin-bottom:.4rem}
+.section-domestic .section-num{color:#ffe0e0}
+.section-title{color:var(--red)}
+.card{display:grid;grid-template-columns:1fr;border-bottom:1px solid var(--border);padding:2rem 0}
+.card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-bottom:.75rem;flex-wrap:wrap}
+.card-service{font-size:.7rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--mid)}
+.card-badges{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.impact{font-size:.65rem;font-weight:700;letter-spacing:.08em;padding:.2rem .6rem;text-transform:uppercase}
+.impact-high{background:var(--red);color:var(--white)}
+.impact-medium{background:var(--black);color:var(--white)}
+.impact-low{background:var(--gray);color:var(--black)}
+.card-date{font-size:.7rem;color:var(--mid);letter-spacing:.05em}
+.card-title{font-size:clamp(1rem,2vw,1.2rem);font-weight:800;line-height:1.3;letter-spacing:-.01em;margin-bottom:.5rem}
+.card-title a{border-bottom:2px solid transparent;transition:border-color .15s}
+.card-title a:hover{border-bottom-color:var(--black)}
+.section-domestic .card-title a:hover{border-bottom-color:var(--red)}
+details{margin-top:.75rem}
+summary{list-style:none;display:flex;align-items:center;gap:.5rem;cursor:pointer;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mid);width:fit-content;padding:.25rem 0;border-bottom:1px solid var(--border);transition:color .15s,border-color .15s}
+summary::-webkit-details-marker{display:none}
+summary::before{content:'';display:inline-block;width:.5rem;height:.5rem;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .2s;flex-shrink:0}
+details[open] summary::before{transform:rotate(45deg);margin-top:-.25rem}
+summary:hover{color:var(--black);border-color:var(--black)}
+.section-domestic summary:hover{color:var(--red);border-color:var(--red)}
+.card-desc{margin-top:1rem;font-size:.9rem;line-height:1.9;color:#333;max-width:680px}
+.empty-note{padding:2rem 0;font-size:.9rem;color:var(--mid);letter-spacing:.05em}
+.slide{position:relative;aspect-ratio:16/9;margin:2rem 0;padding:1.9rem 2.25rem 1.6rem 2.6rem;border:1px solid var(--border);background:var(--white);display:grid;grid-template-columns:1fr;grid-template-rows:auto auto 1fr auto;gap:1rem;box-shadow:0 1px 0 var(--border),0 12px 28px -18px rgba(0,0,0,.25)}
+.slide::before{content:'';position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--red)}
+.slide-top{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+.slide-tags{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.stage{font-size:.65rem;font-weight:700;letter-spacing:.08em;padding:.18rem .6rem;border:1.5px solid var(--red);color:var(--red)}
+.slide-head{font-size:clamp(1.15rem,2.4vw,1.5rem);font-weight:900;line-height:1.38;letter-spacing:-.01em}
+.slide-body{display:grid;grid-template-columns:15.5rem 1fr;gap:2rem;align-items:start;align-self:center}
+.slide-body.no-kpi{grid-template-columns:1fr}
+.kpis{display:grid;gap:1rem}
+.kpi{border-top:3px solid var(--black);padding-top:.55rem}
+.kpi-num{font-size:2.5rem;font-weight:900;color:var(--red);line-height:1.05;letter-spacing:-.03em}
+.kpi-num small{font-size:1.1rem;margin-left:.15rem}
+.kpi-label{font-size:.76rem;color:#444;line-height:1.5;margin-top:.3rem}
+.points{list-style:none;display:grid;gap:.7rem}
+.points li{display:grid;grid-template-columns:4.6rem 1fr;gap:.75rem;font-size:.92rem;line-height:1.6;color:#222}
+.no-kpi .points li{font-size:1rem}
+.points b{font-size:.65rem;font-weight:700;letter-spacing:.06em;background:var(--black);color:var(--white);padding:.12rem .4rem;height:fit-content;text-align:center;margin-top:.2rem}
+.slide-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:1.5rem;border-top:1px solid var(--border);padding-top:.85rem}
+.why{font-size:.86rem;line-height:1.6;color:#222}
+.why b{color:var(--red);font-size:.72rem;letter-spacing:.08em;margin-right:.6rem}
+.src{font-size:.74rem;font-weight:700;letter-spacing:.06em;white-space:nowrap;border-bottom:2px solid var(--black);padding-bottom:.1rem;transition:color .15s,border-color .15s}
+.src:hover{color:var(--red);border-color:var(--red)}
+@media(max-width:640px){.slide{aspect-ratio:auto;padding:1.35rem 1.15rem 1.15rem 1.5rem;gap:.85rem}.slide-body{grid-template-columns:1fr;gap:1.1rem}.kpis{grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr))}.kpi-num{font-size:1.9rem}.points li{grid-template-columns:1fr;gap:.25rem;font-size:.88rem}.points b{width:fit-content}.slide-foot{flex-direction:column;align-items:flex-start;gap:.6rem}}
+footer{background:var(--black);color:#555;padding:2.5rem 0;font-size:.72rem;letter-spacing:.1em}
+footer .container{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.footer-brand{font-weight:900;font-size:1rem;color:var(--white);letter-spacing:-.01em}
+@media(max-width:640px){h1{font-size:2rem}.section-num{font-size:2.5rem;min-width:2.5rem}.nav-link{padding:.75rem 1rem}header{padding:2.5rem 0 2rem}}
+@media print{nav,footer{display:none}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <h1>AX・AI・AWS Update</h1>
+    <p class="header-date">2026 — 12 — 13 &nbsp;&nbsp;/&nbsp;&nbsp; Past 24 Hours</p>
+  </div>
+</header>
+
+<nav>
+  <div class="container">
+    <a class="nav-link" href="#domestic">01 &nbsp; 国内 AX</a>
+    <a class="nav-link" href="#ai">02 &nbsp; AI</a>
+    <a class="nav-link" href="#aws">03 &nbsp; AWS</a>
+    <a class="nav-link" href="#security">04 &nbsp; セキュリティ</a>
+  </div>
+</nav>
+
+<main>
+
+  <!-- 01 国内AX（AIトランスフォーメーション） -->
+  <section class="section section-domestic" id="domestic">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-num">01</div>
+        <div>
+          <div class="section-title">
+            <span>Domestic AI Transformation</span>
+            国内 AX<br>最新動向
+          </div>
+        </div>
+      </div>
+
+      <div class="card slide">
+        <div class="slide-top">
+          <div class="card-service">富士通</div>
+          <div class="slide-tags">
+            <span class="stage">全社展開</span>
+            <span class="card-date">2026-12-12</span>
+          </div>
+        </div>
+        <h3 class="slide-head">富士通、自社工場でPhysical OS V1.0を本番稼働させAIエージェントとロボットの協働を実現</h3>
+        <div class="slide-body no-kpi">
+          <ul class="points">
+            <li><b>何が</b><span>富士通が「Fujitsu Kozuchi Physical OS」V1.0を開発し、石川県かほく市の笠島工場での先行導入を経てトライアル提供を開始した</span></li>
+            <li><b>どう変わる</b><span>LLM「Takane」が自然言語の作業指示を受け取り複数ロボットへのタスク割り振りを自動化、人とロボットの安全な協働体制が実現する</span></li>
+            <li><b>今後</b><span>コマツとの水中デジタルツイン実証も並行して進め、製造・インフラ領域でのAI活用を加速する</span></li>
+          </ul>
+        </div>
+        <div class="slide-foot">
+          <p class="why"><b>なぜ重要か</b>国内製造業がPhysical AIと生成AIを統合した現場AX基盤を自社開発・実運用する先行モデルとして、他業種への展開指針となりうる</p>
+          <a class="src" href="https://cloud.watch.impress.co.jp/docs/news/2163511.html" target="_blank" rel="noopener">出典: cloud.watch.impress.co.jp →</a>
+        </div>
+      </div>
+
+      <div class="card slide">
+        <div class="slide-top">
+          <div class="card-service">NTTデータグループ</div>
+          <div class="slide-tags">
+            <span class="stage">全社展開</span>
+            <span class="card-date">2026-12-12</span>
+          </div>
+        </div>
+        <h3 class="slide-head">NTTデータグループ、AIエージェント需要の急拡大を受けAI実践人材育成目標を全社員規模20万人体制へ大幅引き上げ</h3>
+        <div class="slide-body no-kpi">
+          <ul class="points">
+            <li><b>何が</b><span>NTTデータグループが戦略説明会で、AI実践人材の育成目標を全社員規模の20万人へ上方修正すると発表した</span></li>
+            <li><b>どう変わる</b><span>米国シリコンバレーにAI特化の新会社を設立してグローバルな技術革新を取り込み、顧客企業のAIエージェント導入支援体制を強化する</span></li>
+            <li><b>今後</b><span>想定を超える顧客需要に対応するため、2027年度中に20万人体制の実現を目指す</span></li>
+          </ul>
+        </div>
+        <div class="slide-foot">
+          <p class="why"><b>なぜ重要か</b>大手SIerが社員全員をAI実践者にする方針を掲げることで、企業のAXを支える人材エコシステム形成が加速する可能性を示す</p>
+          <a class="src" href="https://aidiver.jp/article/detail/280" target="_blank" rel="noopener">出典: aidiver.jp →</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 02 AI -->
+  <section class="section section-ai" id="ai">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-num">02</div>
+        <div>
+          <div class="section-title">
+            <span>Artificial Intelligence</span>
+            AI 最新<br>アップデート
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">Anthropic / Claude Duet</div>
+          <div class="card-badges">
+            <span class="impact impact-high">注目リリース</span>
+            <span class="card-date">2026-12-12</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://the-decoder.com/anthropic-officially-launches-claude-duet-in-more-than-150-countries-without-a-waitlist/" target="_blank" rel="noopener">Anthropic、プロアクティブAIエージェント「Claude Duet」を150カ国以上で正式一般提供開始 — 待機リスト廃止・Pro/Max/Ultra/Team向けに展開</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">AnthropicはClaude Duet（Claude Opus 5.5ベース）を150カ国以上で正式GA（一般提供）とし、既存の待機リストを廃止した。Pro・Max・Ultra・Teamプランの加入者がスマートフォンアプリ・Macアプリ・ウェブブラウザから利用可能で、ユーザーのメール・カレンダーを能動的に確認してアクションの提案や返信の起草を行う「プロアクティブAIエージェント」として設計されている。Enterpriseプランはプライベートベータとして提供を継続しており、英国・EEA・スイスを除く世界市場での展開となる。利用枠は既存のClaude会話・Claude Codeと共通クレジットを使用し、一部の米国既存ユーザーには1月8日まで週500ドル分のプロモーションクレジットが付与される。</p>
+        </details>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">Microsoft / Brad Smith</div>
+          <div class="card-badges">
+            <span class="impact impact-medium">政策提言</span>
+            <span class="card-date">2026-12-12</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://pbs.org/newshour/show/safety-needs-to-catch-up-microsoft-president-urges-action-on-ai-risks" target="_blank" rel="noopener">MicrosoftのブラッドSmith社長、「AI安全がまだ技術に追いついていない」と議会に5項目の包括的AI規制を提言</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">Microsoft社長のブラッド・スミスが議会と連邦政府に宛てたAI安全に関する公開書簡を発表し、PBSニュースのインタビューで「AIの安全はまだ技術に追いついていない」と警告した。5項目の提言として、危険なAI能力への法的制限・強制的なインシデント報告制度・AI安全標準の義務化・国際的な安全協調・政府による研究投資を求めている。ディープフェイクやサイバー攻撃を支援するAIの悪用が主な懸念で、能力競争の加速に対し安全性の制度設計が追いついていない現状への警鐘として業界内外の注目を集めている。大手テック企業がAI規制強化を自ら求める形での提言は異例で、2027年のAI立法議論に影響を与えるとみられる。</p>
+        </details>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">Google Cloud / SynthID</div>
+          <div class="card-badges">
+            <span class="impact impact-low">新機能</span>
+            <span class="card-date">2026-12-12</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://letsdatascience.com/news/google-adds-c2pa-checks-to-synthid-detector-releases-verify-4a1a34b2" target="_blank" rel="noopener">Google Cloud、AI生成コンテンツ検証API「Verify AI」を画像向けに一般提供開始 — SynthID DetectorにC2PA規格チェックも統合</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">Google CloudはAI生成コンテンツの検証を行う「Verify AI API」を画像向けに正式一般提供（GA）とした。同APIは画像に埋め込まれたSynthIDウォーターマーク検出に加え、Content Credentials（C2PA規格）チェックを組み合わせることで、AI生成かどうかの信頼性評価を提供する。SynthID Detector（動画・音声対応の別ツール）とは異なり、Verify AI APIは開発者向けAPIとして企業のコンテンツパイプラインやモデレーションシステムへの組み込みを想定している。AIフェイク対策やメディア信頼性確保を求める企業・メディア機関への活用が期待される。</p>
+        </details>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 03 AWS -->
+  <section class="section section-aws" id="aws">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-num">03</div>
+        <div>
+          <div class="section-title">
+            <span>Amazon Web Services</span>
+            AWS 最新<br>アップデート
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">Amazon Aurora DSQL</div>
+          <div class="card-badges">
+            <span class="impact impact-medium">新機能 GA</span>
+            <span class="card-date">2026-12-12</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-dsql-point-in-time-recovery/" target="_blank" rel="noopener">Amazon Aurora DSQLにポイントインタイムリカバリ（PITR）が追加 — 最大35日間保持・ナノ秒単位の任意時刻に復元可能</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">AWSは2026年12月12日、フルマネージド分散SQLデータベース「Amazon Aurora DSQL」にポイントインタイムリカバリ（PITR）機能を追加した。1〜35日間のリテンション期間内の任意のナノ秒まで指定してクラスターを新規クラスターとして復元可能となった。従来のスナップショットベースのバックアップと異なり、継続的な変更ログを保持することでヒューマンエラーや誤操作からのより細かい復元に対応する。re:Invent 2026で発表された新世代のサーバーレス分散SQLデータベースAurora DSQLのエンタープライズ向け信頼性が一段階向上し、金融・医療など高可用性要件の厳しい業種での採用が進むとみられる。</p>
+        </details>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">Amazon OpenSearch Service</div>
+          <div class="card-badges">
+            <span class="impact impact-medium">新機能</span>
+            <span class="card-date">2026-12-12</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-opensearch-intelligent-ingestion-domain-structured-data-s3" target="_blank" rel="noopener">Amazon OpenSearch Service、S3上の構造化データをパイプライン不要でインデックス化できる「インテリジェントインジェスチョン」に対応</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">AWSは2026年12月12日、Amazon OpenSearch Serviceマネージドドメインが Amazon S3上のJSON/NDJSONファイルを専用取り込みパイプラインなしで直接インデックス化できるインテリジェントインジェスチョン機能に対応したと発表した。スキーママッピング不要でS3のデータをOpenSearchへ取り込めるほか、スパースベクター埋め込みの生成にも対応し、RAGアーキテクチャの構築をシンプル化する。これによりS3に蓄積した大量テキスト・ログデータからの全文検索やAI検索の導入工数を大幅に削減できる。re:Invent 2026でAWSが打ち出したデータ分析エコシステム強化の流れに沿う機能拡張で、AIアプリケーション開発の効率向上が期待される。</p>
+        </details>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">Amazon S3 Vectors</div>
+          <div class="card-badges">
+            <span class="impact impact-low">新機能</span>
+            <span class="card-date">2026-12-12</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-s3-vectors-server-access-logging/" target="_blank" rel="noopener">Amazon S3 Vectors、ベクターバケットへのサーバーアクセスログ記録に対応 — ログ保存コスト以外の追加料金なし</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">AWSは2026年12月12日、ベクトルデータ専用ストレージ「Amazon S3 Vectors」のベクターバケットに対してサーバーアクセスログの配信機能を追加した。リクエストごとのアクセスログを通常のS3汎用バケットに配信でき、ログ保存コスト以外の追加料金は発生しない。これによりAIアプリケーションにおけるベクター検索・埋め込みデータへのアクセス監査やコスト分析が可能になる。re:Invent 2026で正式提供開始されたS3 Vectorsはベクターデータに最適化されたストレージクラスで、企業のRAG・AI基盤整備において重要性が高まっている。</p>
+        </details>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 04 セキュリティ -->
+  <section class="section section-security" id="security">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-num">04</div>
+        <div>
+          <div class="section-title">
+            <span>Cybersecurity</span>
+            セキュリティ<br>最新動向
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">Microsoft / Exchange Server / CVE-2026-145693</div>
+          <div class="card-badges">
+            <span class="impact impact-high">重要度 高</span>
+            <span class="card-date">2026-12-12</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://windowsforum.com/news/cve-2026-145693-exchange-owa-flaw-exploited-as-admins-report-mitigation-failures.455680/" target="_blank" rel="noopener">【パッチなし・悪用継続・CISA KEV】Exchange Server OWAのゼロデイ CVE-2026-145693（CVSS 9.3）— 緊急緩和措置が効かない報告が多発、手動確認が必須</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">Microsoft Exchange ServerのOutlook Web Access（OWA）に存在する悪用済みゼロデイ脆弱性CVE-2026-145693（CVSS 9.3）について、管理者からExchange緊急緩和サービス（EMAS）が自動適用されない事例が多数報告されている。本脆弱性は認証不要のクロスサイトスクリプティング（XSS）で在野での実悪用が確認されており、CISAは12月7日にKEVカタログへ登録（連邦機関への対処期限は12月10日）したが、恒久パッチは未提供のまま将来のExchange SE更新で提供予定。影響対象はExchange Server SEの全更新レベルおよびサポート終了済みのExchange 2016/2019（恒久修正なし）で、Exchange Onlineは対象外。対処は最新パッチ済み環境でもEOMTツールの手動実行・Health Checkerでの適用確認が必須。CVE番号・CVSS 9.3・認証不要の悪用可能性を考慮し最優先での緩和措置確認を推奨する。</p>
+        </details>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">Adobe / ColdFusion / CVE-2026-130526</div>
+          <div class="card-badges">
+            <span class="impact impact-high">重要度 高</span>
+            <span class="card-date">2026-12-12</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://www.trendmicro.com/ja_jp/research/26/l/the-december-2026-security-update-review.html" target="_blank" rel="noopener">【CVSS 10.0・認証不要RCE】Adobe 12月セキュリティアップデートでColdFusionに最大深刻度の脆弱性CVE-2026-130526 — 計116件に対処、早急なアップデートを</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">Adobeは2026年12月8日の月例セキュリティアップデートにおいて、ColdFusion（2025/2023）に緊急の脆弱性CVE-2026-130526（CVSS 10.0）を含む19件の問題に対処した。CVE-2026-130526はXML外部エンティティ（XXE）注入による任意コード実行で、認証不要・ネットワーク経由・ユーザー操作不要の最高スコアを持つ。影響対象はColdFusion 2025.14以前および2023.26以前で、修正版はColdFusion 2025.15およびColdFusion 2023.27。Adobeは現時点で悪用を確認していないと表明しているが、ColdFusionの高CVSSスコア脆弱性は過去にも公開後短期間で悪用されており、早急なアップデートが求められる。12月のAdobeアップデートは計10件のブレティンで116のCVEに対応しており、Campaign ClassicにもCVSS 10.0の問題が含まれる。</p>
+        </details>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">セキュリティ対策Lab / 週刊CSIRTブリーフィング</div>
+          <div class="card-badges">
+            <span class="impact impact-medium">週次まとめ</span>
+            <span class="card-date">2026-12-12</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://rocket-boys.co.jp/security-measures-lab/weekly-csirt-2026-12-week2/" target="_blank" rel="noopener">週刊CSIRTブリーフィング 2026年12月第2週 — TeamViewer CVSS 10.0（CVE-2026-125690）、Node.jsセキュリティ更新予告、Linux重大脆弱性・年末年始の対応を確認</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">セキュリティ対策Labは2026年12月第2週（12月7〜13日）の重要セキュリティ情報をまとめた。最優先事項はTeamViewer CVSS 10.0の脆弱性チェーンCVE-2026-125690で、認証不要のリモートコード実行が可能で修正版15.84.7への更新が必要。TeamViewerは未更新端末への接続制限措置（接続ブロック）を実施しており、企業のIT部門は業務影響確認とアップデート作業が急務となっている。またNode.jsの直近セキュリティアップデートの事前確認、Linuxカーネルの重大な権限昇格脆弱性への対応、年末年始に向けたシステム停止・変更凍結スケジュールの事前整備も推奨されている。12月のMicrosoft月例更新（1,329件対応）・Adobe月例更新（116件対応）の適用状況確認とあわせて年内の対応を推奨する。</p>
+        </details>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <span class="footer-brand">AX・AI・AWS Update</span>
+    <span>2026-12-13 &nbsp; 過去24時間以内のアップデートを自動収集。情報の正確性は各リンク先をご確認ください。</span>
+  </div>
+</footer>
+
+</body>
+</html>
