@@ -16,7 +16,8 @@ To bypass secret-scan for a legitimate fixture, add the literal string `SECRET-S
 ## Generation rules
 
 - **One report per day**. Do not overwrite a previous day's file.
-- Reports have **4 sections**: 01 国内IT・DX / 02 AI / 03 AWS / 04 セキュリティ. All 4 must be present in every report.
+- Reports have **4 sections**: 01 国内AX / 02 AI / 03 AWS / 04 セキュリティ. All 4 must be present in every report. (01 was 国内IT・DX until 2026-12-12; older reports keep the old heading — don't rewrite them. The section id stays `domestic` because the validators check it.)
+- **01 国内AX (AI transformation)** covers Japanese companies, municipalities and government transforming work, organizations or business with AI: enterprise rollouts of generative AI / AI agents, AX organizations and AI talent programs, AX services for Japanese companies, and domestic AI policy. If Japanese organizations are *using* AI to change, it goes in 01; if it is about *building or selling* AI (models, features, funding, M&A — Japanese AI companies included), it goes in 02. Never list the same story in both. Plain IT/DX news with no AI angle no longer belongs in the report.
 - The search query list in `prompt/routine-prompt.md` includes cybersecurity queries — do not skip them.
 - **Critical vulnerabilities are mandatory.** Anything with CVSS ≥ 9.0, a CISA KEV listing, an emergency vendor patch, confirmed in-the-wild exploitation, or unauthenticated remote exploitability MUST be included and placed first in the security section — never dropped for space. Include CVE number, CVSS score, affected versions, and the fixed version in the description.
 - Target **3+ security cards** per report (and 2+ per other section). If you fall short, re-check the RSS feeds and remaining search queries before finalizing — but never pad with items older than 24 hours.
