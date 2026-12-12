@@ -173,7 +173,9 @@ jobs:
             echo "- 検証: ${VALIDATE}"
             if [ -f "$FILE" ]; then
               for s in domestic ai aws security; do
-                n=$(awk -v id="id=\"${s}\"" 'index($0, id){f=1} f && /<\/section>/{exit} f' "$FILE" | grep -c '<div class="card">' || true)
+                # 01 国内AX はスライド形式（class="card slide"）なので両方を数える。
+                # テンプレートのコメント内の見本カードを数えないよう、先に HTML コメントを除く
+                n=$(perl -0pe 's/<!--.*?-->//gs' "$FILE" | awk -v id="id=\"${s}\"" 'index($0, id){f=1} f && /<\/section>/{exit} f' | grep -cE '<div class="card( slide)?">' || true)
                 echo "- ${s}: ${n} 件"
               done
             fi

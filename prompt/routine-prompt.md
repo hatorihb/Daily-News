@@ -154,6 +154,21 @@ AI業界・テック動向（新機能だけでなく買収・出資・資金調
 
 以下のHTMLテンプレートの `{{ }}` 部分を収集した情報で置換してファイルを作成する。
 
+**01 国内AX はスライド形式カードで書く**（02 AI・03 AWS・04 セキュリティは従来どおりの通常カード）。1記事 = スライド1枚。テンプレートの 01 のコメントにある構造をそのまま使い、以下に従う：
+
+- **見出し（`slide-head`）**：何が起きたかを1文・60字程度で書き直す。記事タイトルを転記しない
+- **AXの段階（`stage`）**：次のいずれか1つ — 試行（PoC）／部門導入／全社展開／事業変革／政策・制度
+- **数字枠（`kpis`）は 0〜2 個**。スライド形式は数字を入れたくなる形なので、次を厳守する：
+  - **記事本文を fetch して、本文に明記されていることを確認できた数値だけ**を使う（導入人数・社数・削減時間・金額・件数など）。検索結果のサマリーだけで見た数値は使わない
+  - 計算・換算・四捨五入・推定をしない。「約」「超」「以上」などの表記も記事のとおり残す
+  - 規模・効果の数値がなく、予定日・期限だけが明記されている場合は、その日付を1つだけ数字枠にしてよい
+  - 該当する数値がない、または本文を確認できなかった（403 等）場合は数字枠を出さない：`kpis` を丸ごと省き、`slide-body` を `class="slide-body no-kpi"` にする。数字枠を埋めるために数値を作らない
+  - 数字の説明（`kpi-label`）は、何の数かがそれだけで分かるように書く
+- **3行（`points`）**は「何が／どう変わる／今後」。各 60字程度で、記事に書かれている事実だけを書く。今後の予定が記事にない場合は「今後」の行を省く（推測で埋めない）
+- **なぜ重要か（`why`）**：国内の企業にとっての示唆を1文・60字程度で。ここだけは解釈を書いてよいが、記事にない事実や数値を持ち込まない
+- **出典（`src`）**：記事の URL を `href` に入れ、表示は「出典: ドメイン名 →」
+- 重要度バッジと `card-date` の付け方は通常カードと同じ
+
 ```html
 <!DOCTYPE html>
 <html lang="ja">
@@ -220,6 +235,29 @@ summary:hover{color:var(--black);border-color:var(--black)}
 .section-domestic summary:hover{color:var(--red);border-color:var(--red)}
 .card-desc{margin-top:1rem;font-size:.9rem;line-height:1.9;color:#333;max-width:680px}
 .empty-note{padding:2rem 0;font-size:.9rem;color:var(--mid);letter-spacing:.05em}
+.slide{position:relative;aspect-ratio:16/9;margin:2rem 0;padding:1.9rem 2.25rem 1.6rem 2.6rem;border:1px solid var(--border);background:var(--white);display:grid;grid-template-columns:1fr;grid-template-rows:auto auto 1fr auto;gap:1rem;box-shadow:0 1px 0 var(--border),0 12px 28px -18px rgba(0,0,0,.25)}
+.slide::before{content:'';position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--red)}
+.slide-top{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+.slide-tags{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.stage{font-size:.65rem;font-weight:700;letter-spacing:.08em;padding:.18rem .6rem;border:1.5px solid var(--red);color:var(--red)}
+.slide-head{font-size:clamp(1.15rem,2.4vw,1.5rem);font-weight:900;line-height:1.38;letter-spacing:-.01em}
+.slide-body{display:grid;grid-template-columns:15.5rem 1fr;gap:2rem;align-items:start;align-self:center}
+.slide-body.no-kpi{grid-template-columns:1fr}
+.kpis{display:grid;gap:1rem}
+.kpi{border-top:3px solid var(--black);padding-top:.55rem}
+.kpi-num{font-size:2.5rem;font-weight:900;color:var(--red);line-height:1.05;letter-spacing:-.03em}
+.kpi-num small{font-size:1.1rem;margin-left:.15rem}
+.kpi-label{font-size:.76rem;color:#444;line-height:1.5;margin-top:.3rem}
+.points{list-style:none;display:grid;gap:.7rem}
+.points li{display:grid;grid-template-columns:4.6rem 1fr;gap:.75rem;font-size:.92rem;line-height:1.6;color:#222}
+.no-kpi .points li{font-size:1rem}
+.points b{font-size:.65rem;font-weight:700;letter-spacing:.06em;background:var(--black);color:var(--white);padding:.12rem .4rem;height:fit-content;text-align:center;margin-top:.2rem}
+.slide-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:1.5rem;border-top:1px solid var(--border);padding-top:.85rem}
+.why{font-size:.86rem;line-height:1.6;color:#222}
+.why b{color:var(--red);font-size:.72rem;letter-spacing:.08em;margin-right:.6rem}
+.src{font-size:.74rem;font-weight:700;letter-spacing:.06em;white-space:nowrap;border-bottom:2px solid var(--black);padding-bottom:.1rem;transition:color .15s,border-color .15s}
+.src:hover{color:var(--red);border-color:var(--red)}
+@media(max-width:640px){.slide{aspect-ratio:auto;padding:1.35rem 1.15rem 1.15rem 1.5rem;gap:.85rem}.slide-body{grid-template-columns:1fr;gap:1.1rem}.kpis{grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr))}.kpi-num{font-size:1.9rem}.points li{grid-template-columns:1fr;gap:.25rem;font-size:.88rem}.points b{width:fit-content}.slide-foot{flex-direction:column;align-items:flex-start;gap:.6rem}}
 footer{background:var(--black);color:#555;padding:2.5rem 0;font-size:.72rem;letter-spacing:.1em}
 footer .container{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
 .footer-brand{font-weight:900;font-size:1rem;color:var(--white);letter-spacing:-.01em}
@@ -259,7 +297,51 @@ footer .container{display:flex;justify-content:space-between;align-items:center;
           </div>
         </div>
       </div>
-      <!-- 国内AXカードをここに繰り返し挿入：
+      <!-- 国内AXの記事は「スライド形式カード」で繰り返し挿入（書き方は手順3の「01 国内AX はスライド形式カードで書く」に従う）：
+      <div class="card slide">
+        <div class="slide-top">
+          <div class="card-service">企業名・組織名</div>
+          <div class="slide-tags">
+            <span class="stage">AXの段階（試行（PoC）／部門導入／全社展開／事業変革／政策・制度 のいずれか1つ）</span>
+            <span class="impact impact-high">重要度 高</span>
+            <span class="card-date">YYYY-MM-DD</span>
+          </div>
+        </div>
+        <h3 class="slide-head">何が起きたかを1文で（記事タイトルの転記ではなく要点を書き直す）</h3>
+        <div class="slide-body">
+          <div class="kpis">
+            <div class="kpi"><div class="kpi-num">数値<small>単位</small></div><div class="kpi-label">何の数かが単独で分かる説明</div></div>
+            （数字枠は最大2つ。記事に明記された数値がなければ kpis を丸ごと省き、slide-body を class="slide-body no-kpi" にする）
+          </div>
+          <ul class="points">
+            <li><b>何が</b><span>何が発表・実施されたか</span></li>
+            <li><b>どう変わる</b><span>業務・組織・事業の何が変わるか</span></li>
+            <li><b>今後</b><span>今後の予定（記事に記載がなければこの行を省く）</span></li>
+          </ul>
+        </div>
+        <div class="slide-foot">
+          <p class="why"><b>なぜ重要か</b>国内の企業にとっての示唆を1文で</p>
+          <a class="src" href="URL" target="_blank" rel="noopener">出典: ドメイン名 →</a>
+        </div>
+      </div>
+      -->
+      <!-- アップデートなし時: <p class="empty-note">本日は過去24時間以内の新しいアップデートは確認されませんでした。</p> -->
+    </div>
+  </section>
+
+  <!-- 02 AI -->
+  <section class="section section-ai" id="ai">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-num">02</div>
+        <div>
+          <div class="section-title">
+            <span>Artificial Intelligence</span>
+            AI 最新<br>アップデート
+          </div>
+        </div>
+      </div>
+      <!-- AIの記事は「通常カード」で繰り返し挿入（03 AWS・04 セキュリティも同じ通常カードを使う。card-title a:hover は黒）：
       <div class="card">
         <div class="card-top">
           <div class="card-service">企業名・組織名</div>
@@ -279,23 +361,6 @@ footer .container{display:flex;justify-content:space-between;align-items:center;
     </div>
   </section>
 
-  <!-- 02 AI -->
-  <section class="section section-ai" id="ai">
-    <div class="container">
-      <div class="section-header">
-        <div class="section-num">02</div>
-        <div>
-          <div class="section-title">
-            <span>Artificial Intelligence</span>
-            AI 最新<br>アップデート
-          </div>
-        </div>
-      </div>
-      <!-- AIカードをここに繰り返し挿入（card-title a:hoverは黒） -->
-      <!-- アップデートなし時: <p class="empty-note">本日は過去24時間以内の新しいアップデートは確認されませんでした。</p> -->
-    </div>
-  </section>
-
   <!-- 03 AWS -->
   <section class="section section-aws" id="aws">
     <div class="container">
@@ -308,7 +373,7 @@ footer .container{display:flex;justify-content:space-between;align-items:center;
           </div>
         </div>
       </div>
-      <!-- AWSカードをここに繰り返し挿入 -->
+      <!-- AWSの記事は通常カード（02 AI のコメント参照）で繰り返し挿入 -->
       <!-- アップデートなし時: <p class="empty-note">本日は過去24時間以内の新しいアップデートは確認されませんでした。</p> -->
     </div>
   </section>
@@ -325,7 +390,7 @@ footer .container{display:flex;justify-content:space-between;align-items:center;
           </div>
         </div>
       </div>
-      <!-- セキュリティカードをここに繰り返し挿入 -->
+      <!-- セキュリティの記事は通常カード（02 AI のコメント参照）で繰り返し挿入 -->
       <!-- アップデートなし時: <p class="empty-note">本日は過去24時間以内の新しいアップデートは確認されませんでした。</p> -->
     </div>
   </section>
@@ -350,10 +415,13 @@ HTMLファイル生成後、コミットする前に、掲載した**全カー�
 1. **URL実在確認**: カードの `href` のURLをfetchし、ページが実在することを確認する（本文確認のために既にfetch済みのURLは省略してよい）
 2. **タイトル一致**: fetchしたページの内容とカードのタイトル・説明文が一致していることを確認する（別記事のURLを貼っていないか）
 3. **日付一致**: ページ上の公開日と `card-date` が一致していることを確認する
+4. **数字枠の確認（01 国内AX のスライドのみ）**: 数字枠の数値と表記（単位・「約」「超」など）が、fetch したページ本文にそのまま書かれていることを確認する
 
 確認の結果、以下に該当するカードは**削除**する（修正できる場合は修正でもよい）：
 - URLが404・存在しない、または別の記事を指している
 - 公開日が24時間より前だった（検索サマリーの日付が間違っていた場合に起きる）
+
+本文で確認できなかった数字枠は、カードごと削除せずにその数字枠だけを削除する（全部なくなったら `no-kpi` にする）。
 
 fetchが403で拒否された場合は、URLの形式（ドメイン・日付パス）が正しいことを確認できていれば掲載してよい。
 カードを削除した結果、セクションが空になった場合は `empty-note` を入れる。
