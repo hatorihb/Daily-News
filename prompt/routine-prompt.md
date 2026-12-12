@@ -1,4 +1,4 @@
-今日の日付を確認し、過去24時間以内に発表されたAI・AWS・国内IT業界のアップデート情報を収集して、HTMLレポートをリポジトリにコミットしてください。
+今日の日付を確認し、過去24時間以内に発表された国内AX（AIトランスフォーメーション）・AI・AWS・セキュリティのアップデート情報を収集して、HTMLレポートをリポジトリにコミットしてください。
 
 ## 手順
 
@@ -26,11 +26,11 @@ RSSの `pubDate`（公開日時）は正確なので、検索結果のサマリ�
 ここで得た記事はそのまま掲載候補にしてよい（`card-date` にはpubDateの日付を使う）。
 
 - AWS What's New（https://aws.amazon.com/about-aws/whats-new/recent/feed/）→ 03 AWS
-- ITmedia NEWS（https://rss.itmedia.co.jp/rss/2.0/itmedia_news.xml）→ 01 国内IT・DX / 04 セキュリティ
-- ITmedia AI＋（https://rss.itmedia.co.jp/rss/2.0/aiplus.xml）→ 02 AI
+- ITmedia NEWS（https://rss.itmedia.co.jp/rss/2.0/itmedia_news.xml）→ 01 国内AX / 04 セキュリティ
+- ITmedia AI＋（https://rss.itmedia.co.jp/rss/2.0/aiplus.xml）→ 01 国内AX / 02 AI
 - Security NEXT（https://www.security-next.com/feed）→ 04 セキュリティ
 - JVN iPedia 新着（https://jvndb.jvn.jp/ja/rss/jvndb_new.rdf）→ 04 セキュリティ
-- 窓の杜（https://forest.watch.impress.co.jp/data/rss/1.0/wf/feed.rdf）→ 04 セキュリティ / 01
+- 窓の杜（https://forest.watch.impress.co.jp/data/rss/1.0/wf/feed.rdf）→ 04 セキュリティ
 - Impress Watch（https://www.watch.impress.co.jp/data/rss/1.0/ipw/feed.rdf）→ 01 / 02
 
 **窓の杜（forest.watch.impress.co.jp）と Impress Watch（www.watch.impress.co.jp）は別サイトである。**
@@ -58,9 +58,9 @@ RSSで拾えない情報（海外AIニュース・政府発表・調査レポー
 3. `AI企業 買収 出資 資金調達 提携 IPO {YYYY-MM-DD}`
 4. `AWS new feature release {YYYY-MM-DD} site:aws.amazon.com`
 5. `AWS アップデート 新機能 今日 {YYYY-MM-DD}`
-6. `日本企業 DX AI活用 新発表 {YYYY-MM-DD}`
-7. `調査レポート ホワイトペーパー 生成AI DX 公開 発表 {YYYY-MM-DD}`
-8. `経産省 デジタル庁 総務省 IT DX AI 施策 発表 {YYYY-MM-DD}`
+6. `日本企業 生成AI AIエージェント 導入 業務変革 AX {YYYY-MM-DD}`
+7. `調査レポート 生成AI 活用 AX 企業 公開 発表 {YYYY-MM-DD}`
+8. `経産省 デジタル庁 総務省 AI 施策 ガイドライン 発表 {YYYY-MM-DD}`
 9. `cybersecurity vulnerability CVE breach incident {YYYY-MM-DD}`
 10. `セキュリティ 不正アクセス 脆弱性 インシデント {YYYY-MM-DD}`
 11. `情報漏洩 サイバー攻撃 ランサムウェア 標的型攻撃 {YYYY-MM-DD}`
@@ -69,7 +69,8 @@ RSSで拾えない情報（海外AIニュース・政府発表・調査レポー
 検索後、重要なページを2〜3件fetchして詳細を確認する。
 AWS What's New（https://aws.amazon.com/jp/about-aws/whats-new/）は必ず1件fetchすること。
 aws.amazon.com が 403 を返した場合は `https://www.amazonaws.cn/en/new/2026/` を代替として使う。
-国内IT・DX情報は以下のソースを優先的にfetchする：
+国内AX情報は以下のソースを優先的にfetchする：
+- ITmedia AI＋（https://www.itmedia.co.jp/aiplus/）
 - ITmedia NEWS（https://www.itmedia.co.jp/news/）
 - 日経クロステック（https://xtech.nikkei.com/）
 - @IT（https://atmarkit.itmedia.co.jp/）
@@ -98,6 +99,14 @@ AI業界・テック動向（新機能だけでなく買収・出資・資金調
 - CISA KEV カタログ（https://www.cisa.gov/known-exploited-vulnerabilities-catalog）
 
 **掲載対象の補足：**
+- **01 国内AX（AIトランスフォーメーション）セクション**は、国内の企業・自治体・行政機関が AI を前提に業務・組織・事業を変革する動きを対象とする。具体的には：
+  - 生成AI・AIエージェントの全社導入や業務適用の事例（導入規模・効果の数字があるものを優先）
+  - AI による業務プロセスや事業モデルの変革、AX 推進体制（CAIO 設置・専門組織の新設・AI 人材育成）
+  - 国内企業向けの AX 支援サービス・ソリューションの提供開始（SIer・コンサル・クラウド事業者など）
+  - 国内の AI 政策・規制・ガイドライン（AI 推進法、AI 基本計画、AI セーフティ・インスティテュート等）、自治体・行政の AI 活用
+  - 国内の AI 活用に関する調査レポート
+- **01 と 02 の線引き**：国内の組織が AI を「使って変わる」話は 01 国内AX、AI を「作る・売る」側の技術・製品・資本の話（モデル公開・新機能・資金調達・買収など、国内 AI 企業を含む）は 02 AI に置く。同じ話題を両方に載せない
+- AI と関係のない一般的な IT・DX ニュース（基幹システム刷新、クラウド移行のみの話題など）は 01 国内AX に載せない
 - AIセクションは新モデル・新機能のリリースだけでなく、AI業界の大型ビジネス動向（買収・出資・資金調達・大型提携・IPO・幹部交代など、海外企業含む）も対象とする。例: 「SpaceX が AI コーディングの Cursor を買収」のような業界再編ニュース
 - Yahoo!ニュース等のアグリゲーターでヒットした記事は、必ず配信元（Impress Watch・ITmedia 等）の一次ソース記事を `href`・`card-date`・出典に使う。Yahoo の記事URLは時間経過で消えるため使わない
 
@@ -118,7 +127,7 @@ AI業界・テック動向（新機能だけでなく買収・出資・資金調
 
 **セクションごとの目標件数：**
 - セキュリティ: **3件以上**（24時間以内に該当する情報がどうしても存在しない場合を除く）
-- 国内IT・DX / AI / AWS: 各2件以上を目安とする
+- 国内AX / AI / AWS: 各2件以上を目安とする
 - 目標に届かない場合は、RSSの取りこぼしがないか・検索クエリを使い切ったかを再確認してから確定する。古い情報での水増しは禁止（下記の除外ルール優先）
 
 **除外ルール：**
@@ -229,7 +238,7 @@ footer .container{display:flex;justify-content:space-between;align-items:center;
 
 <nav>
   <div class="container">
-    <a class="nav-link" href="#domestic">01 &nbsp; 国内 IT・DX</a>
+    <a class="nav-link" href="#domestic">01 &nbsp; 国内 AX</a>
     <a class="nav-link" href="#ai">02 &nbsp; AI</a>
     <a class="nav-link" href="#aws">03 &nbsp; AWS</a>
     <a class="nav-link" href="#security">04 &nbsp; セキュリティ</a>
@@ -238,19 +247,19 @@ footer .container{display:flex;justify-content:space-between;align-items:center;
 
 <main>
 
-  <!-- 01 国内IT・DX -->
+  <!-- 01 国内AX（AIトランスフォーメーション） -->
   <section class="section section-domestic" id="domestic">
     <div class="container">
       <div class="section-header">
         <div class="section-num">01</div>
         <div>
           <div class="section-title">
-            <span>Domestic IT / DX</span>
-            国内 IT・DX<br>最新動向
+            <span>Domestic AI Transformation</span>
+            国内 AX<br>最新動向
           </div>
         </div>
       </div>
-      <!-- 国内ITカードをここに繰り返し挿入：
+      <!-- 国内AXカードをここに繰り返し挿入：
       <div class="card">
         <div class="card-top">
           <div class="card-service">企業名・組織名</div>

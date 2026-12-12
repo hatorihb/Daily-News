@@ -24,9 +24,9 @@ RSS で網羅できる領域の検索は行わない。**実行するのは以�
 
 1. `AI new model feature release announcement {YYYY-MM-DD}`（元の 1）
 2. `AI企業 買収 出資 資金調達 提携 IPO {YYYY-MM-DD}`（元の 3）
-3. `日本企業 DX AI活用 新発表 {YYYY-MM-DD}`（元の 6）
-4. `調査レポート ホワイトペーパー 生成AI DX 公開 発表 {YYYY-MM-DD}`（元の 7）
-5. `経産省 デジタル庁 総務省 IT DX AI 施策 発表 {YYYY-MM-DD}`（元の 8）
+3. `日本企業 生成AI AIエージェント 導入 業務変革 AX {YYYY-MM-DD}`（元の 6）
+4. `調査レポート 生成AI 活用 AX 企業 公開 発表 {YYYY-MM-DD}`（元の 7）
+5. `経産省 デジタル庁 総務省 AI 施策 ガイドライン 発表 {YYYY-MM-DD}`（元の 8）
 6. `cybersecurity vulnerability CVE breach incident {YYYY-MM-DD}`（元の 9）
 7. `緊急パッチ 重大な脆弱性 CVSS 悪用確認 {YYYY-MM-DD}`（元の 12）
 
