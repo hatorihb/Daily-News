@@ -160,7 +160,7 @@ AI業界・テック動向（新機能だけでなく買収・出資・資金調
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DX・AI・AWS Update</title>
+<title>AX・AI・AWS Update</title>
 <style>
 :root{
   --black:#0a0a0a;
@@ -231,7 +231,7 @@ footer .container{display:flex;justify-content:space-between;align-items:center;
 
 <header>
   <div class="container">
-    <h1>DX・AI・AWS Update</h1>
+    <h1>AX・AI・AWS Update</h1>
     <p class="header-date">{YYYY} — {MM} — {DD} &nbsp;&nbsp;/&nbsp;&nbsp; Past 24 Hours</p>
   </div>
 </header>
@@ -334,7 +334,7 @@ footer .container{display:flex;justify-content:space-between;align-items:center;
 
 <footer>
   <div class="container">
-    <span class="footer-brand">DX・AI・AWS Update</span>
+    <span class="footer-brand">AX・AI・AWS Update</span>
     <span>{YYYY-MM-DD} &nbsp; 過去24時間以内のアップデートを自動収集。情報の正確性は各リンク先をご確認ください。</span>
   </div>
 </footer>
