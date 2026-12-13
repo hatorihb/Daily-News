@@ -258,11 +258,11 @@ summary:hover{color:var(--black);border-color:var(--black)}
 .no-kpi .points li{font-size:1rem}
 .points b{font-size:.65rem;font-weight:700;letter-spacing:.06em;background:var(--black);color:var(--white);padding:.12rem .4rem;height:fit-content;text-align:center;margin-top:.2rem}
 .slide-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:1.5rem;border-top:1px solid var(--border);padding-top:.85rem}
-.why{font-size:.86rem;line-height:1.6;color:#222}
-.why b{color:var(--red);font-size:.72rem;letter-spacing:.08em;margin-right:.6rem}
+.why{font-size:1rem;line-height:1.65;color:#222}
+.why b{color:var(--red);font-size:.8rem;letter-spacing:.08em;margin-right:.6rem}
 .src{font-size:.74rem;font-weight:700;letter-spacing:.06em;white-space:nowrap;border-bottom:2px solid var(--black);padding-bottom:.1rem;transition:color .15s,border-color .15s}
 .src:hover{color:var(--red);border-color:var(--red)}
-@media(max-width:640px){.slide{aspect-ratio:auto;padding:1.35rem 1.15rem 1.15rem 1.5rem;gap:.85rem}.slide-body{grid-template-columns:1fr;gap:1.1rem}.kpis{grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr))}.kpi-num{font-size:1.9rem}.points li{grid-template-columns:1fr;gap:.25rem;font-size:.88rem}.points b{width:fit-content}.slide-foot{flex-direction:column;align-items:flex-start;gap:.6rem}}
+@media(max-width:640px){.slide{aspect-ratio:auto;padding:1.35rem 1.15rem 1.15rem 1.5rem;gap:.85rem}.slide-body{grid-template-columns:1fr;gap:1.1rem}.kpis{grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr))}.kpi-num{font-size:1.9rem}.points li{grid-template-columns:1fr;gap:.25rem;font-size:.88rem}.points b{width:fit-content}.why{font-size:.95rem}.slide-foot{flex-direction:column;align-items:flex-start;gap:.6rem}}
 footer{background:var(--black);color:#555;padding:2.5rem 0;font-size:.72rem;letter-spacing:.1em}
 footer .container{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
 .footer-brand{font-weight:900;font-size:1rem;color:var(--white);letter-spacing:-.01em}
