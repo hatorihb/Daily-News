@@ -154,18 +154,23 @@ AI業界・テック動向（新機能だけでなく買収・出資・資金調
 
 以下のHTMLテンプレートの `{{ }}` 部分を収集した情報で置換してファイルを作成する。
 
-**01 国内AX はスライド形式カードで書く**（02 AI・03 AWS・04 セキュリティは従来どおりの通常カード）。1記事 = スライド1枚。テンプレートの 01 のコメントにある構造をそのまま使い、以下に従う：
+**01 国内AX と 02 AI はスライド形式カードで書く**（03 AWS・04 セキュリティは従来どおりの通常カード）。1記事 = スライド1枚。テンプレートの 01・02 のコメントにある構造をそのまま使い、以下に従う：
 
 - **見出し（`slide-head`）**：何が起きたかを1文・60字程度で書き直す。記事タイトルを転記しない
-- **AXの段階（`stage`）**：次のいずれか1つ — 試行（PoC）／部門導入／全社展開／事業変革／政策・制度
+- **分類タグ（`stage`）**：セクションごとに次のいずれか1つ
+  - 01 国内AX（AXの段階）：試行（PoC）／部門導入／全社展開／事業変革／政策・制度
+  - 02 AI（ニュースの種類）：新モデル／新機能／製品・サービス／資金調達・M&A／提携・事業／研究／規制・政策
 - **数字枠（`kpis`）は 0〜2 個**。スライド形式は数字を入れたくなる形なので、次を厳守する：
-  - **記事本文を fetch して、本文に明記されていることを確認できた数値だけ**を使う（導入人数・社数・削減時間・金額・件数など）。検索結果のサマリーだけで見た数値は使わない
+  - **記事本文を fetch して、本文に明記されていることを確認できた数値だけ**を使う。検索結果のサマリーだけで見た数値は使わない
+    - 01 国内AX の例：導入人数・社数・削減時間・金額・件数
+    - 02 AI の例：価格・コンテキスト長・パラメータ数・ベンチマークスコア・資金調達額・買収額・利用者数
+  - ベンチマークスコアは、記事にベンチマーク名とスコアの両方が書かれている場合だけ使い、`kpi-label` にベンチマーク名を入れる。他社モデルとの比較を自分で組み立てない
   - 計算・換算・四捨五入・推定をしない。「約」「超」「以上」などの表記も記事のとおり残す
   - 規模・効果の数値がなく、予定日・期限だけが明記されている場合は、その日付を1つだけ数字枠にしてよい
   - 該当する数値がない、または本文を確認できなかった（403 等）場合は数字枠を出さない：`kpis` を丸ごと省き、`slide-body` を `class="slide-body no-kpi"` にする。数字枠を埋めるために数値を作らない
   - 数字の説明（`kpi-label`）は、何の数かがそれだけで分かるように書く
 - **3行（`points`）**は「何が／どう変わる／今後」。各 60字程度で、記事に書かれている事実だけを書く。今後の予定が記事にない場合は「今後」の行を省く（推測で埋めない）
-- **なぜ重要か（`why`）**：国内の企業にとっての示唆を1文・60字程度で。ここだけは解釈を書いてよいが、記事にない事実や数値を持ち込まない
+- **なぜ重要か（`why`）**：01 は国内の企業にとって、02 は AI を活用する企業・開発者にとっての示唆を1文・60字程度で。ここだけは解釈を書いてよいが、記事にない事実や数値を持ち込まない
 - **出典（`src`）**：記事の URL を `href` に入れ、表示は「出典: ドメイン名 →」
 - 重要度バッジと `card-date` の付け方は通常カードと同じ
 
@@ -297,7 +302,7 @@ footer .container{display:flex;justify-content:space-between;align-items:center;
           </div>
         </div>
       </div>
-      <!-- 国内AXの記事は「スライド形式カード」で繰り返し挿入（書き方は手順3の「01 国内AX はスライド形式カードで書く」に従う）：
+      <!-- 国内AXの記事は「スライド形式カード」で繰り返し挿入（書き方は手順3の「01 国内AX と 02 AI はスライド形式カードで書く」に従う）：
       <div class="card slide">
         <div class="slide-top">
           <div class="card-service">企業名・組織名</div>
@@ -341,7 +346,51 @@ footer .container{display:flex;justify-content:space-between;align-items:center;
           </div>
         </div>
       </div>
-      <!-- AIの記事は「通常カード」で繰り返し挿入（03 AWS・04 セキュリティも同じ通常カードを使う。card-title a:hover は黒）：
+      <!-- AIの記事も「スライド形式カード」で繰り返し挿入（書き方は手順3の「01 国内AX と 02 AI はスライド形式カードで書く」に従う）：
+      <div class="card slide">
+        <div class="slide-top">
+          <div class="card-service">企業名・組織名</div>
+          <div class="slide-tags">
+            <span class="stage">ニュースの種類（新モデル／新機能／製品・サービス／資金調達・M&A／提携・事業／研究／規制・政策 のいずれか1つ）</span>
+            <span class="impact impact-high">重要度 高</span>
+            <span class="card-date">YYYY-MM-DD</span>
+          </div>
+        </div>
+        <h3 class="slide-head">何が起きたかを1文で（記事タイトルの転記ではなく要点を書き直す）</h3>
+        <div class="slide-body">
+          <div class="kpis">
+            <div class="kpi"><div class="kpi-num">数値<small>単位</small></div><div class="kpi-label">何の数かが単独で分かる説明（ベンチマークならベンチマーク名を入れる）</div></div>
+            （数字枠は最大2つ。記事に明記された数値がなければ kpis を丸ごと省き、slide-body を class="slide-body no-kpi" にする）
+          </div>
+          <ul class="points">
+            <li><b>何が</b><span>何が発表・提供されたか</span></li>
+            <li><b>どう変わる</b><span>何ができるようになるか／業界の何が変わるか</span></li>
+            <li><b>今後</b><span>提供時期・対象地域・今後の予定（記事に記載がなければこの行を省く）</span></li>
+          </ul>
+        </div>
+        <div class="slide-foot">
+          <p class="why"><b>なぜ重要か</b>AIを活用する企業・開発者にとっての示唆を1文で</p>
+          <a class="src" href="URL" target="_blank" rel="noopener">出典: ドメイン名 →</a>
+        </div>
+      </div>
+      -->
+      <!-- アップデートなし時: <p class="empty-note">本日は過去24時間以内の新しいアップデートは確認されませんでした。</p> -->
+    </div>
+  </section>
+
+  <!-- 03 AWS -->
+  <section class="section section-aws" id="aws">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-num">03</div>
+        <div>
+          <div class="section-title">
+            <span>Amazon Web Services</span>
+            AWS 最新<br>アップデート
+          </div>
+        </div>
+      </div>
+      <!-- AWSの記事は「通常カード」で繰り返し挿入（04 セキュリティも同じ通常カードを使う）：
       <div class="card">
         <div class="card-top">
           <div class="card-service">企業名・組織名</div>
@@ -361,23 +410,6 @@ footer .container{display:flex;justify-content:space-between;align-items:center;
     </div>
   </section>
 
-  <!-- 03 AWS -->
-  <section class="section section-aws" id="aws">
-    <div class="container">
-      <div class="section-header">
-        <div class="section-num">03</div>
-        <div>
-          <div class="section-title">
-            <span>Amazon Web Services</span>
-            AWS 最新<br>アップデート
-          </div>
-        </div>
-      </div>
-      <!-- AWSの記事は通常カード（02 AI のコメント参照）で繰り返し挿入 -->
-      <!-- アップデートなし時: <p class="empty-note">本日は過去24時間以内の新しいアップデートは確認されませんでした。</p> -->
-    </div>
-  </section>
-
   <!-- 04 セキュリティ -->
   <section class="section section-security" id="security">
     <div class="container">
@@ -390,7 +422,7 @@ footer .container{display:flex;justify-content:space-between;align-items:center;
           </div>
         </div>
       </div>
-      <!-- セキュリティの記事は通常カード（02 AI のコメント参照）で繰り返し挿入 -->
+      <!-- セキュリティの記事は通常カード（03 AWS のコメント参照）で繰り返し挿入 -->
       <!-- アップデートなし時: <p class="empty-note">本日は過去24時間以内の新しいアップデートは確認されませんでした。</p> -->
     </div>
   </section>
@@ -415,7 +447,7 @@ HTMLファイル生成後、コミットする前に、掲載した**全カー�
 1. **URL実在確認**: カードの `href` のURLをfetchし、ページが実在することを確認する（本文確認のために既にfetch済みのURLは省略してよい）
 2. **タイトル一致**: fetchしたページの内容とカードのタイトル・説明文が一致していることを確認する（別記事のURLを貼っていないか）
 3. **日付一致**: ページ上の公開日と `card-date` が一致していることを確認する
-4. **数字枠の確認（01 国内AX のスライドのみ）**: 数字枠の数値と表記（単位・「約」「超」など）が、fetch したページ本文にそのまま書かれていることを確認する
+4. **数字枠の確認（01 国内AX・02 AI のスライド）**: 数字枠の数値と表記（単位・「約」「超」など）が、fetch したページ本文にそのまま書かれていることを確認する
 
 確認の結果、以下に該当するカードは**削除**する（修正できる場合は修正でもよい）：
 - URLが404・存在しない、または別の記事を指している
