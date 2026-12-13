@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AX・AI・AWS Update</title>
+<style>
+:root{
+  --black:#0a0a0a;
+  --white:#ffffff;
+  --red:#E60012;
+  --gray:#f2f2f2;
+  --mid:#888;
+  --border:#e0e0e0;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Helvetica Neue','Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;
+  background:var(--white);
+  color:var(--black);
+  font-size:16px;
+  line-height:1.6;
+}
+a{color:inherit;text-decoration:none}
+header{background:var(--black);color:var(--white);padding:4rem 0 3.5rem}
+.container{max-width:960px;margin:0 auto;padding:0 2rem}
+.header-label{font-size:.7rem;font-weight:700;letter-spacing:.25em;color:var(--red);text-transform:uppercase;margin-bottom:1.25rem}
+h1{font-size:clamp(2rem,5vw,3.5rem);font-weight:900;line-height:1.05;letter-spacing:-.02em;margin-bottom:1.5rem}
+.header-date{font-size:.8rem;letter-spacing:.15em;color:#888;font-weight:400}
+nav{border-bottom:2px solid var(--black);background:var(--white);position:sticky;top:0;z-index:100}
+nav .container{display:flex;gap:0;overflow-x:auto}
+.nav-link{font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mid);padding:1rem 1.5rem;border-right:1px solid var(--border);white-space:nowrap;transition:color .15s,background .15s}
+.nav-link:first-child{border-left:1px solid var(--border)}
+.nav-link:hover{color:var(--black);background:var(--gray)}
+main{padding:0}
+.section{border-bottom:1px solid var(--border)}
+.section-header{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:1.5rem;padding:3rem 0 2rem;border-bottom:1px solid var(--border)}
+.section-num{font-size:4rem;font-weight:900;color:var(--gray);line-height:1;letter-spacing:-.04em;min-width:4rem;text-align:right}
+.section-title{font-size:clamp(1.1rem,2.5vw,1.5rem);font-weight:900;letter-spacing:-.01em;line-height:1.2}
+.section-title span{display:block;font-size:.7rem;font-weight:400;letter-spacing:.15em;text-transform:uppercase;color:var(--mid);margin-bottom:.4rem}
+.section-domestic .section-num{color:#ffe0e0}
+.section-title{color:var(--red)}
+.card{display:grid;grid-template-columns:1fr;border-bottom:1px solid var(--border);padding:2rem 0}
+.card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-bottom:.75rem;flex-wrap:wrap}
+.card-service{font-size:.7rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--mid)}
+.card-badges{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.impact{font-size:.65rem;font-weight:700;letter-spacing:.08em;padding:.2rem .6rem;text-transform:uppercase}
+.impact-high{background:var(--red);color:var(--white)}
+.impact-medium{background:var(--black);color:var(--white)}
+.impact-low{background:var(--gray);color:var(--black)}
+.card-date{font-size:.7rem;color:var(--mid);letter-spacing:.05em}
+.card-title{font-size:clamp(1rem,2vw,1.2rem);font-weight:800;line-height:1.3;letter-spacing:-.01em;margin-bottom:.5rem}
+.card-title a{border-bottom:2px solid transparent;transition:border-color .15s}
+.card-title a:hover{border-bottom-color:var(--black)}
+.section-domestic .card-title a:hover{border-bottom-color:var(--red)}
+details{margin-top:.75rem}
+summary{list-style:none;display:flex;align-items:center;gap:.5rem;cursor:pointer;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mid);width:fit-content;padding:.25rem 0;border-bottom:1px solid var(--border);transition:color .15s,border-color .15s}
+summary::-webkit-details-marker{display:none}
+summary::before{content:'';display:inline-block;width:.5rem;height:.5rem;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .2s;flex-shrink:0}
+details[open] summary::before{transform:rotate(45deg);margin-top:-.25rem}
+summary:hover{color:var(--black);border-color:var(--black)}
+.section-domestic summary:hover{color:var(--red);border-color:var(--red)}
+.card-desc{margin-top:1rem;font-size:.9rem;line-height:1.9;color:#333;max-width:680px}
+.empty-note{padding:2rem 0;font-size:.9rem;color:var(--mid);letter-spacing:.05em}
+.slide{position:relative;aspect-ratio:16/9;margin:2rem 0;padding:1.9rem 2.25rem 1.6rem 2.6rem;border:1px solid var(--border);background:var(--white);display:grid;grid-template-columns:1fr;grid-template-rows:auto auto 1fr auto;gap:1rem;box-shadow:0 1px 0 var(--border),0 12px 28px -18px rgba(0,0,0,.25)}
+.slide::before{content:'';position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--red)}
+.slide-top{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+.slide-tags{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.stage{font-size:.65rem;font-weight:700;letter-spacing:.08em;padding:.18rem .6rem;border:1.5px solid var(--red);color:var(--red)}
+.slide-head{font-size:clamp(1.15rem,2.4vw,1.5rem);font-weight:900;line-height:1.38;letter-spacing:-.01em}
+.slide-body{display:grid;grid-template-columns:15.5rem 1fr;gap:2rem;align-items:start;align-self:center}
+.slide-body.no-kpi{grid-template-columns:1fr}
+.kpis{display:grid;gap:1rem}
+.kpi{border-top:3px solid var(--black);padding-top:.55rem}
+.kpi-num{font-size:2.5rem;font-weight:900;color:var(--red);line-height:1.05;letter-spacing:-.03em}
+.kpi-num small{font-size:1.1rem;margin-left:.15rem}
+.kpi-label{font-size:.76rem;color:#444;line-height:1.5;margin-top:.3rem}
+.points{list-style:none;display:grid;gap:.7rem}
+.points li{display:grid;grid-template-columns:4.6rem 1fr;gap:.75rem;font-size:.92rem;line-height:1.6;color:#222}
+.no-kpi .points li{font-size:1rem}
+.points b{font-size:.65rem;font-weight:700;letter-spacing:.06em;background:var(--black);color:var(--white);padding:.12rem .4rem;height:fit-content;text-align:center;margin-top:.2rem}
+.slide-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:1.5rem;border-top:1px solid var(--border);padding-top:.85rem}
+.why{font-size:.86rem;line-height:1.6;color:#222}
+.why b{color:var(--red);font-size:.72rem;letter-spacing:.08em;margin-right:.6rem}
+.src{font-size:.74rem;font-weight:700;letter-spacing:.06em;white-space:nowrap;border-bottom:2px solid var(--black);padding-bottom:.1rem;transition:color .15s,border-color .15s}
+.src:hover{color:var(--red);border-color:var(--red)}
+@media(max-width:640px){.slide{aspect-ratio:auto;padding:1.35rem 1.15rem 1.15rem 1.5rem;gap:.85rem}.slide-body{grid-template-columns:1fr;gap:1.1rem}.kpis{grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr))}.kpi-num{font-size:1.9rem}.points li{grid-template-columns:1fr;gap:.25rem;font-size:.88rem}.points b{width:fit-content}.slide-foot{flex-direction:column;align-items:flex-start;gap:.6rem}}
+footer{background:var(--black);color:#555;padding:2.5rem 0;font-size:.72rem;letter-spacing:.1em}
+footer .container{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.footer-brand{font-weight:900;font-size:1rem;color:var(--white);letter-spacing:-.01em}
+@media(max-width:640px){h1{font-size:2rem}.section-num{font-size:2.5rem;min-width:2.5rem}.nav-link{padding:.75rem 1rem}header{padding:2.5rem 0 2rem}}
+@media print{nav,footer{display:none}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <h1>AX・AI・AWS Update</h1>
+    <p class="header-date">2026-12-14 &nbsp;&nbsp;/&nbsp;&nbsp; Past 24 Hours</p>
+  </div>
+</header>
+
+<nav>
+  <div class="container">
+    <a class="nav-link" href="#domestic">01 &nbsp; 国内 AX</a>
+    <a class="nav-link" href="#ai">02 &nbsp; AI</a>
+    <a class="nav-link" href="#aws">03 &nbsp; AWS</a>
+    <a class="nav-link" href="#security">04 &nbsp; セキュリティ</a>
+  </div>
+</nav>
+
+<main>
+
+  <!-- 01 国内AX（AIトランスフォーメーション） -->
+  <section class="section section-domestic" id="domestic">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-num">01</div>
+        <div>
+          <div class="section-title">
+            <span>Domestic AI Transformation</span>
+            国内 AX<br>最新動向
+          </div>
+        </div>
+      </div>
+
+      <!-- 政府AI行動計画 -->
+      <div class="card slide">
+        <div class="slide-top">
+          <div class="card-service">政府（AI・デジタル改革推進会議）</div>
+          <div class="slide-tags">
+            <span class="stage">政策・制度</span>
+            <span class="card-date">2026-12-13</span>
+          </div>
+        </div>
+        <h3 class="slide-head">政府、医療・介護・建設など人手不足5分野に AI 集中投入する行動計画を決定</h3>
+        <div class="slide-body no-kpi">
+          <ul class="points">
+            <li><b>何が</b><span>政府の AI・デジタル改革推進会議が12月7日に中間整理をとりまとめ、AI 活用の行動計画を決定。医療・介護・建設・物流・公共交通の各分野に分野別の数値目標を設定した。</span></li>
+            <li><b>どう変わる</b><span>病院の AI 導入率5割・建設分野4.8万人分の業務削減などの定量目標を掲げ、AI 活用を前提とした約1.6万法令の規制見直しも実施する。省庁横断で AX 推進体制が具体化する。</span></li>
+            <li><b>今後</b><span>「AI・デジタル改革原則」を策定し、各省庁と民間企業が連携してロードマップを実行する予定。</span></li>
+          </ul>
+        </div>
+        <div class="slide-foot">
+          <p class="why"><b>なぜ重要か</b>国が分野ごとの数値目標と規制改革をセットで打ち出したことで、SIer・クラウド事業者の AX 支援需要と政府調達が一気に具体化する。</p>
+          <a class="src" href="https://ityarou.com/ithoudan/28255/" target="_blank" rel="noopener">出典: ityarou.com →</a>
+        </div>
+      </div>
+
+      <!-- 日立×Sakana AI OTセキュリティ -->
+      <div class="card slide">
+        <div class="slide-top">
+          <div class="card-service">日立製作所 × Sakana AI</div>
+          <div class="slide-tags">
+            <span class="stage">試行（PoC）</span>
+            <span class="card-date">2026-12-13</span>
+          </div>
+        </div>
+        <h3 class="slide-head">日立×Sakana AI、鉄道・電力設備の OT 脆弱性を AI が自律分析・修復コード生成するサービスを共同開発へ</h3>
+        <div class="slide-body no-kpi">
+          <ul class="points">
+            <li><b>何が</b><span>日立製作所と Sakana AI が12月11日にサイバーセキュリティとソブリン AI 分野での戦略提携を発表。Sakana の「Fugu Cyber」モデルで OT 系インフラの脆弱性を探索し、日立の OT 知見で影響分析、AI が修復コードを生成する仕組みを共同研究・開発する。</span></li>
+            <li><b>どう変わる</b><span>脆弱性発見から修復コード提案まで AI が一貫して担うことで、鉄道・電力・製造のセキュリティ対応速度が向上する。本番環境への適用前は必ず専門家が最終承認する設計。</span></li>
+            <li><b>今後</b><span>成果は日立のサービスに順次反映予定。Sakana AI は国産モデル「Sarashina」を2027年に提供予定。</span></li>
+          </ul>
+        </div>
+        <div class="slide-foot">
+          <p class="why"><b>なぜ重要か</b>国内の社会インフラを守る OT セキュリティに AI エージェントが本格参入することで、熟練エンジニア不足の補完と対応速度の向上が現実的になる。</p>
+          <a class="src" href="https://thenextweb.com/news/hitachi-sakana-ai-alliance-cyber-defence-sovereign-ai" target="_blank" rel="noopener">出典: thenextweb.com →</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 02 AI -->
+  <section class="section section-ai" id="ai">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-num">02</div>
+        <div>
+          <div class="section-title">
+            <span>Artificial Intelligence</span>
+            AI 最新<br>アップデート
+          </div>
+        </div>
+      </div>
+
+      <!-- OpenAI GPT-6.3 Astra -->
+      <div class="card slide">
+        <div class="slide-top">
+          <div class="card-service">OpenAI</div>
+          <div class="slide-tags">
+            <span class="stage">新モデル</span>
+            <span class="impact impact-high">重要度 高</span>
+            <span class="card-date">2026-12-13</span>
+          </div>
+        </div>
+        <h3 class="slide-head">OpenAI、ChatGPT のデフォルトモデルを GPT-6.3 Astra に刷新 — 音声・映像をリアルタイムで直接認識</h3>
+        <div class="slide-body no-kpi">
+          <ul class="points">
+            <li><b>何が</b><span>OpenAI が12月11日に GPT-6.3 Astra を発表し、ChatGPT のデフォルトモデルとして採用した。前バージョンへのユーザー不満に応えた急速なリリースサイクル。Amazon Bedrock および Google Vertex AI でも利用可能になった。</span></li>
+            <li><b>どう変わる</b><span>音声・映像を直接かつリアルタイムで認識できるマルチモーダル能力を初めて搭載。ユーザーは ChatGPT 上でより自然な音声・映像インタラクションが可能になる。</span></li>
+            <li><b>今後</b><span>Amazon Bedrock・Google Vertex AI を通じた企業利用が12月中旬より可能。</span></li>
+          </ul>
+        </div>
+        <div class="slide-foot">
+          <p class="why"><b>なぜ重要か</b>主要クラウドへの同時展開により、フロンティアモデルの採択サイクルが数か月単位から数週間単位に短縮され、企業の AI 基盤選定戦略の見直しが迫られる。</p>
+          <a class="src" href="https://ityarou.com/ithoudan/28255/" target="_blank" rel="noopener">出典: ityarou.com →</a>
+        </div>
+      </div>
+
+      <!-- Anthropic RSI警告 -->
+      <div class="card slide">
+        <div class="slide-top">
+          <div class="card-service">Anthropic</div>
+          <div class="slide-tags">
+            <span class="stage">研究</span>
+            <span class="card-date">2026-12-13</span>
+          </div>
+        </div>
+        <h3 class="slide-head">Anthropic、Claude が社内マージコードの90%超を執筆と開示 — 再帰的自己改善（RSI）の閾値が迫っていると警告</h3>
+        <div class="slide-body no-kpi">
+          <ul class="points">
+            <li><b>何が</b><span>Anthropic が、Claude が自社コードベースへのマージ済みコードの90%超を書いていることを公表。責任ある拡大ポリシー（RSP）v3.4 を通じて、AI が次世代モデルを自律的に開発・改善する「再帰的自己改善（RSI）」のリスクが急速に高まっているとして評価を引き上げた。</span></li>
+            <li><b>どう変わる</b><span>現時点でいずれのモデルも RSI のしきい値を超えていないとしつつ、加速する開発速度が安全対策の実装を上回る可能性があることを開示。人間による管理継続のための政策対話が始まった。</span></li>
+            <li><b>今後</b><span>RSP の更新検討を継続し、フロンティア安全ロードマップとリスクレポートを定期公開する予定。</span></li>
+          </ul>
+        </div>
+        <div class="slide-foot">
+          <p class="why"><b>なぜ重要か</b>AI 大手が RSI リスクを定量的に開示し始めたことで、AI 安全規制や企業ガバナンスポリシーの策定に対する圧力が高まる先行指標となる。</p>
+          <a class="src" href="https://www.tomshardware.com/uk/tech-industry/artificial-intelligence/anthropic-warns-ai-self-improvement-could-end-in-lost-human-control" target="_blank" rel="noopener">出典: tomshardware.com →</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 03 AWS -->
+  <section class="section section-aws" id="aws">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-num">03</div>
+        <div>
+          <div class="section-title">
+            <span>Amazon Web Services</span>
+            AWS 最新<br>アップデート
+          </div>
+        </div>
+      </div>
+
+      <!-- AWS Quick 音声会話 -->
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">Amazon Web Services</div>
+          <div class="card-badges">
+            <span class="card-date">2026-12-13</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://dev.classmethod.jp/articles/20261213-aws-quick-talk-preview/" target="_blank" rel="noopener">AWS Quick に音声会話（Talk）機能が追加 — Mac / Windows / iOS でのプレビュー提供開始</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">AWS の AI 開発支援ツール「AWS Quick」が、デスクトップ（Mac / Windows）とモバイル（iOS）向けに音声会話機能「Talk」をプレビュー公開した。従来のテキスト入力に加え、音声で AI と自然に会話しながら AWS リソースの操作やアプリ開発の質問に答えられるようになる。複数の言語に対応し、コンテキストを維持したまま会話を継続できる。現在はプレビュー段階で、利用可能リージョンは限定的。</p>
+        </details>
+      </div>
+
+      <!-- Aurora PostgreSQL データベースブランチング -->
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">Amazon Web Services</div>
+          <div class="card-badges">
+            <span class="card-date">2026-12-13</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://dev.classmethod.jp/en/articles/aurora-postgresql-database-branching-preview/" target="_blank" rel="noopener">Amazon Aurora PostgreSQL、AI コーディングエージェント向けデータベースブランチング機能をプレビュー公開（re:Invent 2026）</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">AWS が Amazon Aurora PostgreSQL 向けに、AIコーディングエージェントからの利用を主な用途として想定したデータベースブランチング機能をプレビュー公開した（re:Invent 2026 での発表）。各ブランチは差分データのみを保存するため、クローンより高速・低コストで即座に書き込み可能なコピーを作成できる。対象は Aurora PostgreSQL 17 以降で、US East（Ohio）・Europe（Frankfurt）・Asia Pacific（Mumbai）で利用可能。1クラスターあたり最大50ブランチまで作成可能。</p>
+        </details>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 04 セキュリティ -->
+  <section class="section section-security" id="security">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-num">04</div>
+        <div>
+          <div class="section-title">
+            <span>Cybersecurity</span>
+            セキュリティ<br>最新動向
+          </div>
+        </div>
+      </div>
+
+      <!-- Vite CVE-2026-140097 （最優先・CISA KEV） -->
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">Vite / フロントエンドビルドツール</div>
+          <div class="card-badges">
+            <span class="impact impact-high">重要度 高</span>
+            <span class="card-date">2026-12-13</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://cipherssecurity.com/vite-cve-2026-140097/" target="_blank" rel="noopener">Vite に CVSS 9.1 の重大 RCE 脆弱性（CVE-2026-140097）、CISA KEV 登録済み — Havoc C2 マルウェア配備に実際に悪用中</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">Vite の Dev Server に、認証不要でサーバーファイルの読み取りとリモートコード実行（RCE）が可能な脆弱性（CVE-2026-140097、CVSS 4.0 スコア: 9.1）が確認された。攻撃者は <code>/@id/</code> パスを使ってファイルアクセス制限をバイパスし、Rust ローダーと「Havoc Demon」C2 インプラントを標的サーバーに展開する。Unit 42 が12月1日以降の実攻撃を記録し、CISA が KnownExploited Vulnerabilities（KEV）カタログに追加した。連邦機関向けの BOD 26-04 適用期限は2026年12月14日（本日）。影響バージョン: Vite 4.0.0〜&lt;6.4.6、7.x〜&lt;7.3.8、8.x〜&lt;8.3.7。対処: Vite 6.4.6 / 7.3.8 / 8.1.7 / 8.2.5 / 8.3.7 以降へ即時更新。パッチ適用前にすでに公開状態だったサーバーは侵害済みとみなすこと。</p>
+        </details>
+      </div>
+
+      <!-- CVE-2026-105519 Microsoft IIS ゼロデイ -->
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">Microsoft / Windows IIS</div>
+          <div class="card-badges">
+            <span class="impact impact-high">重要度 高</span>
+            <span class="card-date">2026-12-13</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://www.bleepingcomputer.com/news/security/microsoft-releases-emergency-patch-for-new-iis-zero-day-exploited-in-attacks/" target="_blank" rel="noopener">Microsoft IIS ゼロデイ CVE-2026-105519、CISA KEV 登録 — 連邦機関パッチ適用期限は本日（2026-12-13）、緊急アウトバンドパッチ適用必須</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">Microsoft は12月10日、Windows IIS の経路名解決の欠陥（CVE-2026-105519、CVSS 8.1）に対して緊急アウトバンドパッチを公開した。ASP.NET Forms 認証と設定ベースのアクセス制限を組み合わせた環境で、認証不要の攻撃者がアクセス制限をバイパスしてリモートコード実行を達成できる。12月10日に CISA の Known Exploited Vulnerabilities（KEV）カタログへ追加され、連邦行政機関（FCEB）向けの修正期限は2026年12月13日（本日）。なお、12月8日の Patch Tuesday で修正した NemesIIS（CVE-2026-142748）の修正とは別パッチであり、両方の適用が必要。影響: Windows Server、Windows 11、Windows 10 の複数バージョン。</p>
+        </details>
+      </div>
+
+      <!-- SharePoint Server RCE -->
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">Microsoft / SharePoint Server</div>
+          <div class="card-badges">
+            <span class="impact impact-high">重要度 高</span>
+            <span class="card-date">2026-12-13</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://securityweek.com/fresh-sharepoint-vulnerability-exploited-soon-after-disclosure" target="_blank" rel="noopener">SharePoint Server に CVSS 9.8 の認証不要 RCE 脆弱性2件（CVE-2026-130196 / CVE-2026-136562）、公開直後から悪用確認</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">Microsoft が12月8日の Patch Tuesday で修正した SharePoint Server の2件の重大な RCE 脆弱性が、公開直後から実際の攻撃に利用されていることが確認された。CVE-2026-130196（デシリアライゼーション欠陥、CWE-502）と CVE-2026-136562（ヒープバッファオーバーフロー）はいずれも CVSS 9.8 で、認証不要のリモートコード実行が可能。影響を受ける製品は SharePoint Server Subscription Edition。ワークアラウンドは存在せず、KB5002953（12月8日更新）の即時適用が必要。インターネット直接公開している SharePoint は VPN や リバースプロキシで保護することを推奨。</p>
+        </details>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <span class="footer-brand">AX・AI・AWS Update</span>
+    <span>2026-12-14 &nbsp; 過去24時間以内のアップデートを自動収集。情報の正確性は各リンク先をご確認ください。</span>
+  </div>
+</footer>
+
+</body>
+</html>
