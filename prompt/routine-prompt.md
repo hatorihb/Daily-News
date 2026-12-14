@@ -140,6 +140,7 @@ AI業界・テック動向（新機能だけでなく買収・出資・資金調
 - レポート生成前に、リポジトリ内の直近の既存レポート（`ls reports/tech-report-*.html | sort | tail -1`）を読むこと
 - 前日に掲載済みのニュースと同一の発表・事象は掲載しない（別メディアの記事でも中身が同じなら重複とみなす）
 - 続報として新しい事実（被害拡大・パッチ公開・詳細判明など）がある場合のみ、新情報を主体にして掲載してよい
+- 前日のレポートは**掲載済みの内容を確認するためだけ**に読む。CSS や HTML の構造をコピーしてはならない（テンプレートの変更が反映されなくなる）。レポートは必ず手順3のテンプレートから作る
 
 **日付確認の注意点：**
 - 記事の公開日は URL パス（例: `/2026/05/24/`）や記事内の日付で必ず確認する。検索結果のサマリーが示す日付は不正確な場合がある
@@ -153,6 +154,8 @@ AI業界・テック動向（新機能だけでなく買収・出資・資金調
 ファイル名: `reports/tech-report-{YYYY-MM-DD}.html`
 
 以下のHTMLテンプレートの `{{ }}` 部分を収集した情報で置換してファイルを作成する。
+
+**`<style>` の中身はこのテンプレートから毎回そのまま写すこと。** 前日のレポートの CSS を流用しない。先頭の `/* template-version: … */` のコメントも残す（hook がこの値でテンプレートと一致しているかを検査する）。
 
 **01 国内AX と 02 AI はスライド形式カードで書く**（03 AWS・04 セキュリティは従来どおりの通常カード）。1記事 = スライド1枚。テンプレートの 01・02 のコメントにある構造をそのまま使い、以下に従う：
 
@@ -170,7 +173,12 @@ AI業界・テック動向（新機能だけでなく買収・出資・資金調
   - 該当する数値がない、または本文を確認できなかった（403 等）場合は数字枠を出さない：`kpis` を丸ごと省き、`slide-body` を `class="slide-body no-kpi"` にする。数字枠を埋めるために数値を作らない
   - 数字の説明（`kpi-label`）は、何の数かがそれだけで分かるように書く
 - **3行（`points`）**は「何が／どう変わる／今後」。各 60字程度で、記事に書かれている事実だけを書く。今後の予定が記事にない場合は「今後」の行を省く（推測で埋めない）
-- **なぜ重要か（`why`）**：01 は国内の企業にとって、02 は AI を活用する企業・開発者にとっての示唆を1文・60字程度で。ここだけは解釈を書いてよいが、記事にない事実や数値を持ち込まない
+- **あなたへのインサイト（`insight`）**：このレポートの読者（AI 活用・AX 推進に関わるビジネスパーソン）に向けて、「このニュースを受けて、あなたは何を考え・何をするとよいか」を1〜2文・80字程度で書く
+  - 読者への語りかけで、具体的な行動・判断の観点を示す（例：「〜を自社の◯◯と照らして確認したい」「〜を試すなら△△の条件を先に見極めたい」「〜に備えて□□を整理しておく」）
+  - 01 国内AX：自社の AX 推進で何を検討・準備・比較すべきか
+  - 02 AI：どの AI・機能を試す／評価する価値があるか、導入時に気をつける点（コスト・ガバナンス・データの扱い・ロックインなど）
+  - 「注目が集まる」「今後に期待」「重要な一歩」のような、誰にでも言える一般論は書かない
+  - ここだけは解釈を書いてよいが、記事にない事実や数値を持ち込まない。推測を事実のように断定しない
 - **出典（`src`）**：記事の URL を `href` に入れ、表示は「出典: ドメイン名 →」
 - 重要度バッジと `card-date` の付け方は通常カードと同じ
 
@@ -182,6 +190,7 @@ AI業界・テック動向（新機能だけでなく買収・出資・資金調
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AX・AI・AWS Update</title>
 <style>
+/* template-version: 2026-12-15 */
 :root{
   --black:#0a0a0a;
   --white:#ffffff;
@@ -258,11 +267,12 @@ summary:hover{color:var(--black);border-color:var(--black)}
 .no-kpi .points li{font-size:1rem}
 .points b{font-size:.65rem;font-weight:700;letter-spacing:.06em;background:var(--black);color:var(--white);padding:.12rem .4rem;height:fit-content;text-align:center;margin-top:.2rem}
 .slide-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:1.5rem;border-top:1px solid var(--border);padding-top:.85rem}
-.why{font-size:1rem;line-height:1.65;color:#222}
-.why b{color:var(--red);font-size:.8rem;letter-spacing:.08em;margin-right:.6rem}
+.insight{flex:1 1 auto;align-self:stretch;background:#fff4f4;border-left:4px solid var(--red);padding:.85rem 1.15rem}
+.insight b{display:block;color:var(--red);font-size:.8rem;font-weight:700;letter-spacing:.12em;margin-bottom:.35rem}
+.insight p{font-size:1.1rem;font-weight:700;line-height:1.7;color:var(--black)}
 .src{font-size:.74rem;font-weight:700;letter-spacing:.06em;white-space:nowrap;border-bottom:2px solid var(--black);padding-bottom:.1rem;transition:color .15s,border-color .15s}
 .src:hover{color:var(--red);border-color:var(--red)}
-@media(max-width:640px){.slide{aspect-ratio:auto;padding:1.35rem 1.15rem 1.15rem 1.5rem;gap:.85rem}.slide-body{grid-template-columns:1fr;gap:1.1rem}.kpis{grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr))}.kpi-num{font-size:1.9rem}.points li{grid-template-columns:1fr;gap:.25rem;font-size:.88rem}.points b{width:fit-content}.why{font-size:.95rem}.slide-foot{flex-direction:column;align-items:flex-start;gap:.6rem}}
+@media(max-width:640px){.slide{aspect-ratio:auto;padding:1.35rem 1.15rem 1.15rem 1.5rem;gap:.85rem}.slide-body{grid-template-columns:1fr;gap:1.1rem}.kpis{grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr))}.kpi-num{font-size:1.9rem}.points li{grid-template-columns:1fr;gap:.25rem;font-size:.88rem}.points b{width:fit-content}.insight{flex:none;width:100%}.insight p{font-size:1.02rem}.slide-foot{flex-direction:column;align-items:flex-start;gap:.75rem}}
 footer{background:var(--black);color:#555;padding:2.5rem 0;font-size:.72rem;letter-spacing:.1em}
 footer .container{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
 .footer-brand{font-weight:900;font-size:1rem;color:var(--white);letter-spacing:-.01em}
@@ -325,7 +335,7 @@ footer .container{display:flex;justify-content:space-between;align-items:center;
           </ul>
         </div>
         <div class="slide-foot">
-          <p class="why"><b>なぜ重要か</b>国内の企業にとっての示唆を1文で</p>
+          <div class="insight"><b>あなたへのインサイト</b><p>このニュースを受けて読者が考える・行動するとよいことを1〜2文で（自社の AX 推進の観点）</p></div>
           <a class="src" href="URL" target="_blank" rel="noopener">出典: ドメイン名 →</a>
         </div>
       </div>
@@ -369,7 +379,7 @@ footer .container{display:flex;justify-content:space-between;align-items:center;
           </ul>
         </div>
         <div class="slide-foot">
-          <p class="why"><b>なぜ重要か</b>AIを活用する企業・開発者にとっての示唆を1文で</p>
+          <div class="insight"><b>あなたへのインサイト</b><p>このニュースを受けて読者が考える・行動するとよいことを1〜2文で（試す・評価する価値、導入時の注意点の観点）</p></div>
           <a class="src" href="URL" target="_blank" rel="noopener">出典: ドメイン名 →</a>
         </div>
       </div>

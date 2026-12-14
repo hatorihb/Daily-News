@@ -65,6 +65,18 @@ if [[ "$basename" =~ ^tech-report-([0-9]{4})-([0-9]{2})-([0-9]{2})\.html$ ]]; th
   if [ -n "$stale_dates" ]; then
     errors+="Card date(s) are older than the previous day (${prev_day}). Only yesterday and today are allowed:\n${stale_dates}Remove stale cards or update their dates.\n\n"
   fi
+
+  # 6. CSS が現行テンプレートのものか。前日のレポートの <style> を流用すると、
+  #    テンプレートの変更（例: 文字サイズ）が反映されないまま公開されてしまう。
+  #    テンプレートとレポートが同じチェックアウトにある Claude セッション内でだけ検査する。
+  template="${CLAUDE_PROJECT_DIR:-}/prompt/routine-prompt.md"
+  if [ -n "${CLAUDE_PROJECT_DIR:-}" ] && [ -f "$template" ]; then
+    want=$(grep -oE 'template-version: [0-9A-Za-z._-]+' "$template" | head -1)
+    if [ -n "$want" ] && ! grep -qF "$want" "$file_path"; then
+      got=$(grep -oE 'template-version: [0-9A-Za-z._-]+' "$file_path" | head -1)
+      errors+="Report CSS is not from the current template (expected '${want}', found '${got:-none}').\n  Copy the whole <style> block from prompt/routine-prompt.md — do not reuse the CSS of a previous report.\n\n"
+    fi
+  fi
 fi
 
 if [ -n "$errors" ]; then

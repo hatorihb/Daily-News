@@ -2,6 +2,9 @@
 # .claude/hooks/report-check.sh と secret-scan.sh の挙動テスト。CI（ci.yml）から実行する。
 # 最新のレポートを今日付けに書き換えたものを正常系とし、そこから壊した版が exit 2 で弾かれることを確認する。
 set -uo pipefail
+# template-version の検査は CLAUDE_PROJECT_DIR があるときだけ働く。CI でも Claude セッション内でも
+# 同じ結果になるよう、既定では外しておき、その検査を試すケースでだけ明示的に設定する
+unset CLAUDE_PROJECT_DIR
 
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 WORK=$(mktemp -d)
@@ -62,6 +65,21 @@ cp "$WORK/valid.bak" "$VALID"
 
 printf 'not a report\n' > "$WORK/notes.txt"
 expect "non-report files are ignored" 0 report-check.sh "$WORK/notes.txt"
+
+# template-version：レポートの CSS が現行テンプレートのものか（前日のレポートの CSS 流用を防ぐ）
+PROJ="$WORK/proj"
+mkdir -p "$PROJ/prompt"
+printf '<style>\n/* template-version: test-2 */\n</style>\n' > "$PROJ/prompt/routine-prompt.md"
+sed '/template-version:/d' "$WORK/valid.bak" > "$VALID"
+expect "outside a session the template check is skipped" 0 report-check.sh "$VALID"
+export CLAUDE_PROJECT_DIR="$PROJ"
+expect "report without template marker is rejected" 2 report-check.sh "$VALID"
+sed -i '0,/<style>/s##<style>\n/* template-version: test-1 */#' "$VALID"
+expect "report with an older template marker is rejected" 2 report-check.sh "$VALID"
+sed -i 's#template-version: test-1#template-version: test-2#' "$VALID"
+expect "report with the current template marker passes" 0 report-check.sh "$VALID"
+unset CLAUDE_PROJECT_DIR
+cp "$WORK/valid.bak" "$VALID"
 
 # --- secret-scan.sh ---
 expect "valid report has no secrets" 0 secret-scan.sh "$VALID"
