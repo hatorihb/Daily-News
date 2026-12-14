@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AX・AI・AWS Update</title>
+<style>
+:root{
+  --black:#0a0a0a;
+  --white:#ffffff;
+  --red:#E60012;
+  --gray:#f2f2f2;
+  --mid:#888;
+  --border:#e0e0e0;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Helvetica Neue','Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;
+  background:var(--white);
+  color:var(--black);
+  font-size:16px;
+  line-height:1.6;
+}
+a{color:inherit;text-decoration:none}
+header{background:var(--black);color:var(--white);padding:4rem 0 3.5rem}
+.container{max-width:960px;margin:0 auto;padding:0 2rem}
+h1{font-size:clamp(2rem,5vw,3.5rem);font-weight:900;line-height:1.05;letter-spacing:-.02em;margin-bottom:1.5rem}
+.header-date{font-size:.8rem;letter-spacing:.15em;color:#888;font-weight:400}
+nav{border-bottom:2px solid var(--black);background:var(--white);position:sticky;top:0;z-index:100}
+nav .container{display:flex;gap:0;overflow-x:auto}
+.nav-link{font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mid);padding:1rem 1.5rem;border-right:1px solid var(--border);white-space:nowrap;transition:color .15s,background .15s}
+.nav-link:first-child{border-left:1px solid var(--border)}
+.nav-link:hover{color:var(--black);background:var(--gray)}
+main{padding:0}
+.section{border-bottom:1px solid var(--border)}
+.section-header{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:1.5rem;padding:3rem 0 2rem;border-bottom:1px solid var(--border)}
+.section-num{font-size:4rem;font-weight:900;color:var(--gray);line-height:1;letter-spacing:-.04em;min-width:4rem;text-align:right}
+.section-title{font-size:clamp(1.1rem,2.5vw,1.5rem);font-weight:900;letter-spacing:-.01em;line-height:1.2}
+.section-title span{display:block;font-size:.7rem;font-weight:400;letter-spacing:.15em;text-transform:uppercase;color:var(--mid);margin-bottom:.4rem}
+.section-domestic .section-num{color:#ffe0e0}
+.section-title{color:var(--red)}
+.card{display:grid;grid-template-columns:1fr;border-bottom:1px solid var(--border);padding:2rem 0}
+.card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-bottom:.75rem;flex-wrap:wrap}
+.card-service{font-size:.7rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--mid)}
+.card-badges{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.impact{font-size:.65rem;font-weight:700;letter-spacing:.08em;padding:.2rem .6rem;text-transform:uppercase}
+.impact-high{background:var(--red);color:var(--white)}
+.impact-medium{background:var(--black);color:var(--white)}
+.impact-low{background:var(--gray);color:var(--black)}
+.card-date{font-size:.7rem;color:var(--mid);letter-spacing:.05em}
+.card-title{font-size:clamp(1rem,2vw,1.2rem);font-weight:800;line-height:1.3;letter-spacing:-.01em;margin-bottom:.5rem}
+.card-title a{border-bottom:2px solid transparent;transition:border-color .15s}
+.card-title a:hover{border-bottom-color:var(--black)}
+.section-domestic .card-title a:hover{border-bottom-color:var(--red)}
+details{margin-top:.75rem}
+summary{list-style:none;display:flex;align-items:center;gap:.5rem;cursor:pointer;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mid);width:fit-content;padding:.25rem 0;border-bottom:1px solid var(--border);transition:color .15s,border-color .15s}
+summary::-webkit-details-marker{display:none}
+summary::before{content:'';display:inline-block;width:.5rem;height:.5rem;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .2s;flex-shrink:0}
+details[open] summary::before{transform:rotate(45deg);margin-top:-.25rem}
+summary:hover{color:var(--black);border-color:var(--black)}
+.section-domestic summary:hover{color:var(--red);border-color:var(--red)}
+.card-desc{margin-top:1rem;font-size:.9rem;line-height:1.9;color:#333;max-width:680px}
+.empty-note{padding:2rem 0;font-size:.9rem;color:var(--mid);letter-spacing:.05em}
+.slide{position:relative;aspect-ratio:16/9;margin:2rem 0;padding:1.9rem 2.25rem 1.6rem 2.6rem;border:1px solid var(--border);background:var(--white);display:grid;grid-template-columns:1fr;grid-template-rows:auto auto 1fr auto;gap:1rem;box-shadow:0 1px 0 var(--border),0 12px 28px -18px rgba(0,0,0,.25)}
+.slide::before{content:'';position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--red)}
+.slide-top{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+.slide-tags{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.stage{font-size:.65rem;font-weight:700;letter-spacing:.08em;padding:.18rem .6rem;border:1.5px solid var(--red);color:var(--red)}
+.slide-head{font-size:clamp(1.15rem,2.4vw,1.5rem);font-weight:900;line-height:1.38;letter-spacing:-.01em}
+.slide-body{display:grid;grid-template-columns:15.5rem 1fr;gap:2rem;align-items:start;align-self:center}
+.slide-body.no-kpi{grid-template-columns:1fr}
+.kpis{display:grid;gap:1rem}
+.kpi{border-top:3px solid var(--black);padding-top:.55rem}
+.kpi-num{font-size:2.5rem;font-weight:900;color:var(--red);line-height:1.05;letter-spacing:-.03em}
+.kpi-num small{font-size:1.1rem;margin-left:.15rem}
+.kpi-label{font-size:.76rem;color:#444;line-height:1.5;margin-top:.3rem}
+.points{list-style:none;display:grid;gap:.7rem}
+.points li{display:grid;grid-template-columns:4.6rem 1fr;gap:.75rem;font-size:.92rem;line-height:1.6;color:#222}
+.no-kpi .points li{font-size:1rem}
+.points b{font-size:.65rem;font-weight:700;letter-spacing:.06em;background:var(--black);color:var(--white);padding:.12rem .4rem;height:fit-content;text-align:center;margin-top:.2rem}
+.slide-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:1.5rem;border-top:1px solid var(--border);padding-top:.85rem}
+.why{font-size:.86rem;line-height:1.6;color:#222}
+.why b{color:var(--red);font-size:.72rem;letter-spacing:.08em;margin-right:.6rem}
+.src{font-size:.74rem;font-weight:700;letter-spacing:.06em;white-space:nowrap;border-bottom:2px solid var(--black);padding-bottom:.1rem;transition:color .15s,border-color .15s}
+.src:hover{color:var(--red);border-color:var(--red)}
+@media(max-width:640px){.slide{aspect-ratio:auto;padding:1.35rem 1.15rem 1.15rem 1.5rem;gap:.85rem}.slide-body{grid-template-columns:1fr;gap:1.1rem}.kpis{grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr))}.kpi-num{font-size:1.9rem}.points li{grid-template-columns:1fr;gap:.25rem;font-size:.88rem}.points b{width:fit-content}.slide-foot{flex-direction:column;align-items:flex-start;gap:.6rem}}
+footer{background:var(--black);color:#555;padding:2.5rem 0;font-size:.72rem;letter-spacing:.1em}
+footer .container{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.footer-brand{font-weight:900;font-size:1rem;color:var(--white);letter-spacing:-.01em}
+@media(max-width:640px){h1{font-size:2rem}.section-num{font-size:2.5rem;min-width:2.5rem}.nav-link{padding:.75rem 1rem}header{padding:2.5rem 0 2rem}}
+@media print{nav,footer{display:none}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <h1>AX・AI・AWS Update</h1>
+    <p class="header-date">2026-12-15 &nbsp;&nbsp;/&nbsp;&nbsp; Past 24 Hours</p>
+  </div>
+</header>
+
+<nav>
+  <div class="container">
+    <a class="nav-link" href="#domestic">01 &nbsp; 国内 AX</a>
+    <a class="nav-link" href="#ai">02 &nbsp; AI</a>
+    <a class="nav-link" href="#aws">03 &nbsp; AWS</a>
+    <a class="nav-link" href="#security">04 &nbsp; セキュリティ</a>
+  </div>
+</nav>
+
+<main>
+
+  <!-- 01 国内AX（AIトランスフォーメーション） -->
+  <section class="section section-domestic" id="domestic">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-num">01</div>
+        <div>
+          <div class="section-title">
+            <span>Domestic AI Transformation</span>
+            国内 AX<br>最新動向
+          </div>
+        </div>
+      </div>
+      <p class="empty-note">本日は該当する新着情報がありませんでした。</p>
+    </div>
+  </section>
+
+  <!-- 02 AI -->
+  <section class="section section-ai" id="ai">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-num">02</div>
+        <div>
+          <div class="section-title">
+            <span>Artificial Intelligence</span>
+            AI 最新<br>アップデート
+          </div>
+        </div>
+      </div>
+
+      <!-- DeepSeek V4.1-Flash-1214 -->
+      <div class="card slide">
+        <div class="slide-top">
+          <div class="card-service">DeepSeek</div>
+          <div class="slide-tags">
+            <span class="stage">新モデル</span>
+            <span class="impact impact-high">重要度 高</span>
+            <span class="card-date">2026-12-14</span>
+          </div>
+        </div>
+        <h3 class="slide-head">DeepSeek、コンピュータ操作機能を大幅強化した V4.1-Flash-1214 を公開 — Nvidia・Huawei Ascend 950DT 共同学習で OSWorld 83.3% 達成</h3>
+        <div class="slide-body">
+          <div class="kpis">
+            <div class="kpi">
+              <div class="kpi-num">83.3<small>%</small></div>
+              <div class="kpi-label">OSWorld スコア（コンピュータ操作ベンチマーク）</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-num">61.1<small>%</small></div>
+              <div class="kpi-label">Terminal-Bench 4.1（前バージョン: 39.2%）</div>
+            </div>
+          </div>
+          <ul class="points">
+            <li><b>何が</b><span>DeepSeek が12月14日に V4.1-Flash-1214 を公開。Nvidia GPU と Huawei Ascend 950DT を組み合わせた学習を初採用し、コンピュータ操作性能（Terminal-Bench 4.1: 61.1%、OSWorld: 83.3%）が大幅に向上した。</span></li>
+            <li><b>どう変わる</b><span>MIT ライセンスで Hugging Face にウェイトを公開。DeepSeek の Web・アプリ・API でゼロダウンタイムで自動切替。バックグラウンドでの長時間タスク実行や並列ツールコールにも対応した。</span></li>
+            <li><b>今後</b><span>オープンウェイトで商用利用可能なコンピュータ操作モデルとして、AI エージェントフレームワーク開発者の採用が進む見通し。Claude Opus 5.5（OSWorld 87.2%）との差は縮小している。</span></li>
+          </ul>
+        </div>
+        <div class="slide-foot">
+          <p class="why"><b>なぜ重要か</b>オープンウェイトモデルが商業トップモデルに匹敵するコンピュータ操作性能を達成し、MIT ライセンスで提供されることで、自社展開・自社調整が可能な AI エージェント基盤の選択肢が広がる。</p>
+          <a class="src" href="https://www.testingcatalog.com/deepseek-releases-v4-1-flash-1214-with-better-computer-use/" target="_blank" rel="noopener">出典: testingcatalog.com →</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 03 AWS -->
+  <section class="section section-aws" id="aws">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-num">03</div>
+        <div>
+          <div class="section-title">
+            <span>Amazon Web Services</span>
+            AWS 最新<br>アップデート
+          </div>
+        </div>
+      </div>
+      <p class="empty-note">本日は該当する新着情報がありませんでした。</p>
+    </div>
+  </section>
+
+  <!-- 04 セキュリティ -->
+  <section class="section section-security" id="security">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-num">04</div>
+        <div>
+          <div class="section-title">
+            <span>Cybersecurity</span>
+            セキュリティ<br>最新動向
+          </div>
+        </div>
+      </div>
+
+      <!-- NemesIIS CVE-2026-142748（最優先） -->
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">Microsoft / .NET Framework・IIS</div>
+          <div class="card-badges">
+            <span class="impact impact-high">重要度 高</span>
+            <span class="card-date">2026-12-14</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://securityweek.com/exploitation-of-nemesiis-net-framework-flaw-surges" target="_blank" rel="noopener">「NemesIIS」CVE-2026-142748（CVSS 9.8）が大規模悪用 — パッチ適用後も ASP.NET 機械キーが残存、追加対策が必要</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">12月8日の Patch Tuesday で修正された ASP.NET Forms 認証の欠陥（CVE-2026-142748、CVSS 9.8）が、公開直後から大規模な悪用を受けている。認証不要・ユーザー操作不要で RCE が可能であり、Censys の調査では約55万の未パッチ ASP.NET Web サービスが確認されている。複数の脅威アクターが機械キー窃取・ウェブシェル設置・認証情報収集を組み合わせた攻撃を展開中で、CISA KEV カタログへの追加済み。重要な注意点として、KB5055577 のパッチ適用だけでは既に窃取された ASP.NET 機械キーを無効化できないため、既存のウェブシェルや確立された持続性は残存する。管理者は (1) パッチ適用確認、(2) ASP.NET 機械キーの再生成、(3) ウェブシェル・侵害痕跡の確認が必要。対象: ASP.NET Forms 認証と設定ベースのアクセス制限を組み合わせた .NET Framework 3.5〜4.8.1 環境。</p>
+        </details>
+      </div>
+
+      <!-- FortiManager CVE-2026-147577 -->
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">Fortinet / FortiManager・FortiAnalyzer</div>
+          <div class="card-badges">
+            <span class="impact impact-high">重要度 高</span>
+            <span class="card-date">2026-12-14</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://labs.cloudsecurityalliance.org/research/ciso-daily-briefing-20261214/" target="_blank" rel="noopener">Fortinet FortiManager に CVSS 9.8 の認証バイパス RCE（CVE-2026-147577）— ゼロデイとして悪用済み、CISA KEV 連邦機関パッチ期限（12/13）経過</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">Fortinet は12月9日に FortiManager と FortiAnalyzer に影響する認証バイパス・リモートコード実行脆弱性（CVE-2026-147577、CVSS 9.8）を修正した（FG-IR-26-290）。管理プレーンへの認証不要のコマンド実行が可能で、ゼロデイとして公開前から実際の攻撃に利用されていたことが確認されている。CISA が12月10日に KEV カタログへ追加し、連邦機関向け修正期限は12月13日（昨日）で既に経過した。影響バージョン: FortiManager 8.0.2 以前 / FortiAnalyzer 7.6.8 以前（7.4・7.2 系は影響なし）。修正バージョン: FortiManager 8.0.3・FortiAnalyzer 7.6.9。ネットワーク機器全体の管理基盤への侵害は影響範囲が特に大きく、即時パッチ適用が不可欠。</p>
+        </details>
+      </div>
+
+      <!-- Samba CVE-2026-120972 -->
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">Samba / Linux・Unix ファイル共有</div>
+          <div class="card-badges">
+            <span class="impact impact-high">重要度 高</span>
+            <span class="card-date">2026-12-14</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://securityonline.info/samba-4-25-3-security-update-cve-2026-120972/" target="_blank" rel="noopener">Samba に CVSS 9.8 の SMB セッションハイジャック脆弱性（CVE-2026-120972）— 匿名セッションで可能、AD ドメイン乗っ取りの恐れ</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">Samba がリリースしたセキュリティアップデート（4.25.3 / 4.24.10 / 4.23.14）で CVE-2026-120972（CVSS 9.8）が修正された。クライアントが既存の SMB セッションを別ユーザーの ID で再認証できる欠陥で、LDAP アカウントを持つ攻撃者が Active Directory ドメインの完全乗っ取りを達成できる可能性がある。匿名セッションを使った SMB セッションハイジャックが可能であり、強制署名では防御できない（Microsoft の CVE-2026-69676 に対応する Samba 側の修正）。同リリースでは CVSS 8.8 の CVE-2026-110538（Samba AD DC のアクセスチェック欠陥）も同時修正。ワークアラウンド: 即時パッチ困難な場合は <code>server smb encrypt = required</code> を設定して匿名セッションをブロックすることを推奨。</p>
+        </details>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <span class="footer-brand">AX・AI・AWS Update</span>
+    <span>2026-12-15 &nbsp; 過去24時間以内のアップデートを自動収集。情報の正確性は各リンク先をご確認ください。</span>
+  </div>
+</footer>
+
+</body>
+</html>
