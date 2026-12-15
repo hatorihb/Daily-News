@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AX・AI・AWS Update</title>
+<style>
+/* template-version: 2026-12-15.2 */
+:root{
+  --black:#0a0a0a;
+  --white:#ffffff;
+  --red:#E60012;
+  --gray:#f2f2f2;
+  --mid:#888;
+  --border:#e0e0e0;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Helvetica Neue','Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;
+  background:var(--white);
+  color:var(--black);
+  font-size:16px;
+  line-height:1.6;
+}
+a{color:inherit;text-decoration:none}
+header{background:var(--black);color:var(--white);padding:4rem 0 3.5rem}
+.container{max-width:960px;margin:0 auto;padding:0 2rem}
+.header-label{font-size:.7rem;font-weight:700;letter-spacing:.25em;color:var(--red);text-transform:uppercase;margin-bottom:1.25rem}
+h1{font-size:clamp(2rem,5vw,3.5rem);font-weight:900;line-height:1.05;letter-spacing:-.02em;margin-bottom:1.5rem}
+.header-date{font-size:.8rem;letter-spacing:.15em;color:#888;font-weight:400}
+nav{border-bottom:2px solid var(--black);background:var(--white);position:sticky;top:0;z-index:100}
+nav .container{display:flex;gap:0;overflow-x:auto}
+.nav-link{font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mid);padding:1rem 1.5rem;border-right:1px solid var(--border);white-space:nowrap;transition:color .15s,background .15s}
+.nav-link:first-child{border-left:1px solid var(--border)}
+.nav-link:hover{color:var(--black);background:var(--gray)}
+main{padding:0}
+.section{border-bottom:1px solid var(--border)}
+.section-header{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:1.5rem;padding:3rem 0 2rem;border-bottom:1px solid var(--border)}
+.section-num{font-size:4rem;font-weight:900;color:var(--gray);line-height:1;letter-spacing:-.04em;min-width:4rem;text-align:right}
+.section-title{font-size:clamp(1.1rem,2.5vw,1.5rem);font-weight:900;letter-spacing:-.01em;line-height:1.2}
+.section-title span{display:block;font-size:.7rem;font-weight:400;letter-spacing:.15em;text-transform:uppercase;color:var(--mid);margin-bottom:.4rem}
+.section-domestic .section-num{color:#ffe0e0}
+.section-title{color:var(--red)}
+.card{display:grid;grid-template-columns:1fr;border-bottom:1px solid var(--border);padding:2rem 0}
+.card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-bottom:.75rem;flex-wrap:wrap}
+.card-service{font-size:.7rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--mid)}
+.card-badges{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.impact{font-size:.65rem;font-weight:700;letter-spacing:.08em;padding:.2rem .6rem;text-transform:uppercase}
+.impact-high{background:var(--red);color:var(--white)}
+.impact-medium{background:var(--black);color:var(--white)}
+.impact-low{background:var(--gray);color:var(--black)}
+.card-date{font-size:.7rem;color:var(--mid);letter-spacing:.05em}
+.card-title{font-size:clamp(1rem,2vw,1.2rem);font-weight:800;line-height:1.3;letter-spacing:-.01em;margin-bottom:.5rem}
+.card-title a{border-bottom:2px solid transparent;transition:border-color .15s}
+.card-title a:hover{border-bottom-color:var(--black)}
+.section-domestic .card-title a:hover{border-bottom-color:var(--red)}
+details{margin-top:.75rem}
+summary{list-style:none;display:flex;align-items:center;gap:.5rem;cursor:pointer;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mid);width:fit-content;padding:.25rem 0;border-bottom:1px solid var(--border);transition:color .15s,border-color .15s}
+summary::-webkit-details-marker{display:none}
+summary::before{content:'';display:inline-block;width:.5rem;height:.5rem;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .2s;flex-shrink:0}
+details[open] summary::before{transform:rotate(45deg);margin-top:-.25rem}
+summary:hover{color:var(--black);border-color:var(--black)}
+.section-domestic summary:hover{color:var(--red);border-color:var(--red)}
+.card-desc{margin-top:1rem;font-size:.9rem;line-height:1.9;color:#333;max-width:680px}
+.empty-note{padding:2rem 0;font-size:.9rem;color:var(--mid);letter-spacing:.05em}
+.slide{position:relative;aspect-ratio:16/9;margin:2rem 0;padding:1.9rem 2.25rem 1.6rem 2.6rem;border:1px solid var(--border);background:var(--white);display:grid;grid-template-columns:1fr;grid-template-rows:auto auto 1fr auto;gap:1rem;box-shadow:0 1px 0 var(--border),0 12px 28px -18px rgba(0,0,0,.25)}
+.slide::before{content:'';position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--red)}
+.slide-top{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+.slide-tags{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.stage{font-size:.65rem;font-weight:700;letter-spacing:.08em;padding:.18rem .6rem;border:1.5px solid var(--red);color:var(--red)}
+.slide-head{font-size:clamp(1.15rem,2.4vw,1.5rem);font-weight:900;line-height:1.38;letter-spacing:-.01em}
+.slide-body{display:grid;grid-template-columns:15.5rem 1fr;gap:2rem;align-items:start;align-self:center}
+.slide-body.no-kpi{grid-template-columns:1fr}
+.kpis{display:grid;gap:1rem}
+.kpi{border-top:3px solid var(--black);padding-top:.55rem}
+.kpi-num{font-size:2.5rem;font-weight:900;color:var(--red);line-height:1.05;letter-spacing:-.03em}
+.kpi-num small{font-size:1.1rem;margin-left:.15rem}
+.kpi-label{font-size:.76rem;color:#444;line-height:1.5;margin-top:.3rem}
+.points{list-style:none;display:grid;gap:.7rem}
+.points li{display:grid;grid-template-columns:4.6rem 1fr;gap:.75rem;font-size:.92rem;line-height:1.6;color:#222}
+.no-kpi .points li{font-size:1rem}
+.points b{font-size:.65rem;font-weight:700;letter-spacing:.06em;background:var(--black);color:var(--white);padding:.12rem .4rem;height:fit-content;text-align:center;margin-top:.2rem}
+.slide-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:1.5rem;border-top:1px solid var(--border);padding-top:.85rem}
+.insight{flex:1 1 auto;align-self:stretch;background:#fff4f4;border-left:4px solid var(--red);padding:.85rem 1.15rem}
+.insight b{display:block;color:var(--red);font-size:.8rem;font-weight:700;letter-spacing:.12em;margin-bottom:.35rem}
+.insight p{font-size:1.1rem;font-weight:700;line-height:1.7;color:var(--black)}
+.src{font-size:.74rem;font-weight:700;letter-spacing:.06em;white-space:nowrap;border-bottom:2px solid var(--black);padding-bottom:.1rem;transition:color .15s,border-color .15s}
+.src:hover{color:var(--red);border-color:var(--red)}
+@media(max-width:640px){.slide{aspect-ratio:auto;padding:1.35rem 1.15rem 1.15rem 1.5rem;gap:.85rem}.slide-body{grid-template-columns:1fr;gap:1.1rem}.kpis{grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr))}.kpi-num{font-size:1.9rem}.points li{grid-template-columns:1fr;gap:.25rem;font-size:.88rem}.points b{width:fit-content}.insight{flex:none;width:100%}.insight p{font-size:1.02rem}.slide-foot{flex-direction:column;align-items:flex-start;gap:.75rem}}
+footer{background:var(--black);color:#555;padding:2.5rem 0;font-size:.72rem;letter-spacing:.1em}
+footer .container{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.footer-brand{font-weight:900;font-size:1rem;color:var(--white);letter-spacing:-.01em}
+@media(max-width:640px){h1{font-size:2rem}.section-num{font-size:2.5rem;min-width:2.5rem}.nav-link{padding:.75rem 1rem}header{padding:2.5rem 0 2rem}}
+@media print{nav,footer{display:none}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <h1>AX・AI・AWS Update</h1>
+    <p class="header-date">2026 — 12 — 16 &nbsp;&nbsp;/&nbsp;&nbsp; Past 24 Hours</p>
+  </div>
+</header>
+
+<nav>
+  <div class="container">
+    <a class="nav-link" href="#domestic">01 &nbsp; 国内 AX</a>
+    <a class="nav-link" href="#ai">02 &nbsp; AI</a>
+    <a class="nav-link" href="#aws">03 &nbsp; AWS</a>
+    <a class="nav-link" href="#security">04 &nbsp; セキュリティ</a>
+  </div>
+</nav>
+
+<main>
+
+  <!-- 01 国内AX（AIトランスフォーメーション） -->
+  <section class="section section-domestic" id="domestic">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-num">01</div>
+        <div>
+          <div class="section-title">
+            <span>Domestic AI Transformation</span>
+            国内 AX<br>最新動向
+          </div>
+        </div>
+      </div>
+
+      <div class="card slide">
+        <div class="slide-top">
+          <div class="card-service">システムインテグレータ</div>
+          <div class="slide-tags">
+            <span class="stage">試行（PoC）</span>
+            <span class="card-date">2026-12-15</span>
+          </div>
+        </div>
+        <h3 class="slide-head">製造業の設計部門でAI活用が業務改善に繋がったのは約2割 — AI活用の成熟度格差が明らかに</h3>
+        <div class="slide-body no-kpi">
+          <ul class="points">
+            <li><b>何が</b><span>製造業設計部門111名への実態調査結果を公表。生成AI導入の実情と課題を数値で示した。</span></li>
+            <li><b>どう変わる</b><span>生成AI導入は進むが業務プロセス改善に至ったのは約2割にとどまり、活用の質の格差が拡大している。</span></li>
+            <li><b>今後</b><span>データ収集基盤の整備と現場1次情報の活用が次の課題として浮上している。</span></li>
+          </ul>
+        </div>
+        <div class="slide-foot">
+          <div class="insight"><b>Insights</b><p>金融機関でも、AIを導入済みの部門が「業務改善の段階」に到達しているかを今年度内に棚卸しし、効率化止まりの案件を改善完了まで引き上げるロードマップを委託先SIerと合意しておきたい。</p></div>
+          <a class="src" href="https://prtimes.jp/main/html/rd/p/000000186.000007603.html" target="_blank" rel="noopener">出典: prtimes.jp →</a>
+        </div>
+      </div>
+
+      <div class="card slide">
+        <div class="slide-top">
+          <div class="card-service">Stock</div>
+          <div class="slide-tags">
+            <span class="stage">試行（PoC）</span>
+            <span class="card-date">2026-12-15</span>
+          </div>
+        </div>
+        <h3 class="slide-head">社内情報を参照するAIの導入率、大手と中小企業で2.6倍の差 — 導入進む大手では「情報の埋もれ」が新たな課題に</h3>
+        <div class="slide-body no-kpi">
+          <ul class="points">
+            <li><b>何が</b><span>大手・中小企業の社内AI活用実態を比較調査。社内情報を参照するAIの導入率に大きな格差があることが明らかになった。</span></li>
+            <li><b>どう変わる</b><span>大手の導入率は中小の2.6倍に達するが、導入が進む大手の7割超が「情報が埋もれて見つけにくい」問題に直面している。</span></li>
+            <li><b>今後</b><span>社内ナレッジの整備がAI活用の次のボトルネックとして顕在化する見込み。</span></li>
+          </ul>
+        </div>
+        <div class="slide-foot">
+          <div class="insight"><b>Insights</b><p>金融機関の大規模な社内AI導入においても、業務規程・マニュアル・過去審査事例等のナレッジ整備が活用の質を左右する。来年度の投資優先順位として情報基盤の整備を委託先SIerと議題に上げておきたい。</p></div>
+          <a class="src" href="https://prtimes.jp/main/html/rd/p/000000088.000011768.html" target="_blank" rel="noopener">出典: prtimes.jp →</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 02 AI -->
+  <section class="section section-ai" id="ai">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-num">02</div>
+        <div>
+          <div class="section-title">
+            <span>Artificial Intelligence</span>
+            AI 最新<br>アップデート
+          </div>
+        </div>
+      </div>
+
+      <div class="card slide">
+        <div class="slide-top">
+          <div class="card-service">OpenAI</div>
+          <div class="slide-tags">
+            <span class="stage">新機能</span>
+            <span class="impact impact-high">重要度 高</span>
+            <span class="card-date">2026-12-15</span>
+          </div>
+        </div>
+        <h3 class="slide-head">OpenAI、音声とリアルタイム画面認識でPCを自律操作する「Skydive」をChatGPTに追加</h3>
+        <div class="slide-body no-kpi">
+          <ul class="points">
+            <li><b>何が</b><span>ChatGPTデスクトップアプリにPC全体を音声・映像入力でリアルタイム操作する機能「Skydive」を追加。</span></li>
+            <li><b>どう変わる</b><span>継続的な画面映像フィードを解析し、複数アプリをまたいだクリック・タイピング・操作を自律実行。RPA的な繰り返し業務の自動化候補となる。</span></li>
+            <li><b>今後</b><span>macOS版のPro・Business Premiumから提供開始。Windows版は近日公開予定。</span></li>
+          </ul>
+        </div>
+        <div class="slide-foot">
+          <div class="insight"><b>Insights</b><p>音声＋映像によるPC操作自動化はRPA代替として評価価値があるが、画面と音声の常時送信によるデータ漏洩リスクを先に確認すること。金融機関ガイドラインとの整合やFISC基準への適合をPoCの前提条件として委託先と合意しておきたい。</p></div>
+          <a class="src" href="https://www.aljazeera.com/economy/2026/12/15/openai-launches-ai-interface-for-controlling-computer-by-voice" target="_blank" rel="noopener">出典: aljazeera.com →</a>
+        </div>
+      </div>
+
+      <div class="card slide">
+        <div class="slide-top">
+          <div class="card-service">Google DeepMind</div>
+          <div class="slide-tags">
+            <span class="stage">新モデル</span>
+            <span class="card-date">2026-12-15</span>
+          </div>
+        </div>
+        <h3 class="slide-head">Google DeepMind、セクション単位の音楽編集と5分間楽曲生成に対応したAI音楽モデル「Lyria 4」をリリース</h3>
+        <div class="slide-body no-kpi">
+          <ul class="points">
+            <li><b>何が</b><span>Flow Music・Gemini API・AI Studio・Geminiアプリで提供開始。楽曲生成前に構成・テンポ・歌詞の計画フェーズを実行するアーキテクチャを採用。</span></li>
+            <li><b>どう変わる</b><span>セクション単位での編集・ステム編集が可能になり、スタジオ制作ワークフローに組み込みやすい設計になった。</span></li>
+            <li><b>今後</b><span>生成楽曲にはSynthID音声透かしとC2PAメタデータが埋め込まれ、AIコンテンツの来歴追跡に対応している。</span></li>
+          </ul>
+        </div>
+        <div class="slide-foot">
+          <div class="insight"><b>Insights</b><p>金融サービスへの直接応用は限定的だが、顧客向け動画・広告コンテンツの制作コスト削減候補として広報・マーケ部門に情報共有する価値がある。C2PA対応は生成AIコンテンツのガバナンス要件を満たす観点からも注目しておきたい。</p></div>
+          <a class="src" href="https://www.musicbusinessworldwide.com/google-launches-lyria-4-an-ai-music-model-built-to-work-like-a-collaborator-in-the-studio/" target="_blank" rel="noopener">出典: musicbusinessworldwide.com →</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 03 AWS -->
+  <section class="section section-aws" id="aws">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-num">03</div>
+        <div>
+          <div class="section-title">
+            <span>Amazon Web Services</span>
+            AWS 最新<br>アップデート
+          </div>
+        </div>
+      </div>
+      <p class="empty-note">本日は過去24時間以内の新しいアップデートは確認されませんでした。</p>
+    </div>
+  </section>
+
+  <!-- 04 セキュリティ -->
+  <section class="section section-security" id="security">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-num">04</div>
+        <div>
+          <div class="section-title">
+            <span>Cybersecurity</span>
+            セキュリティ<br>最新動向
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">Citrix / NetScaler</div>
+          <div class="card-badges">
+            <span class="impact impact-high">重要度 高</span>
+            <span class="card-date">2026-12-15</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://thehackernews.com/2026/12/suspected-ai-agent-exploits-critical.html" target="_blank" rel="noopener">Citrix NetScaler SVM に CVSS 9.4 の認証バイパス（CVE-2026-141110）— AIエージェントとみられる攻撃者が6時間にわたり自律偵察・設定窃取</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">Citrix が12月10日に公開した NetScaler SVM の不正認証脆弱性（CVSS v4.0 9.4）。セキュリティ企業 Defused Cyber が12月15日に、AIペンテストエージェントとみられる攻撃者が公開済みPoCを使い、3つのIPを切り替えながら6時間かけて偵察・設定窃取・バックドア設置を自律実行したと報告。管理インターフェースへのアクセスが条件だが、侵害後の横展開が従来より速い。修正版: NetScaler ADC/Gateway/SVM 14.1-73.64, 13.1-64.43 以上に更新すること。</p>
+        </details>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">Vite / CISA KEV</div>
+          <div class="card-badges">
+            <span class="impact impact-high">重要度 高</span>
+            <span class="card-date">2026-12-15</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://www.helpnetsecurity.com/2026/12/15/cve-2026-140097-vite-dev-server-vulnerability-exploited/" target="_blank" rel="noopener">Vite 開発サーバーに CVSS 9.1 の RCE 脆弱性（CVE-2026-140097）— CISA KEV 登録済み、Havoc C2 インプラント配布の悪用確認</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">公開状態のVite開発サーバーを対象とした仮想モジュールインジェクション脆弱性（CVSS 9.1）。--host または server.host で外部公開している開発サーバーのみ対象。Unit 42が実際の悪用を確認し、Rustローダー経由でHavoc Demon C2インプラントを配布する攻撃チェーンを報告。CISA は12月11日にKEV登録、連邦機関期限は12月14日。修正版: 6.4.6, 7.3.8, 8.1.7, 8.2.5, 8.3.7。Vite 4・5系は修正なく6.4.6以上への移行が必要。</p>
+        </details>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">Microsoft Exchange Server</div>
+          <div class="card-badges">
+            <span class="impact impact-high">重要度 高</span>
+            <span class="card-date">2026-12-15</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://orca.security/resources/blog/microsoft-exchange-server-zero-day-actively-exploited-in-the-wild/" target="_blank" rel="noopener">Exchange Server OWA に CVSS 9.3 のゼロデイ XSS（CVE-2026-145693）— 12月 Patch Tuesday でも未修正、パッチなしの実悪用継続</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">Exchange Server の Outlook Web Access（OWA）におけるクロスサイトスクリプティング脆弱性（CVSS 9.3）。12月6日開示・CISA KEV 12月7日登録（期限12月10日）だが、12月のPatch Tuesdayでも修正されず、次のパッチは未定。Exchange Online（Microsoft 365）は影響なし。Exchange 2016/2019はサポート終了で永続的に脆弱とみなされる。緊急対策：CSP緩和策の適用確認と、不審なOWAメールボックスルール・権限の監査を実施。</p>
+        </details>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <span class="footer-brand">AX・AI・AWS Update</span>
+    <span>2026-12-16 &nbsp; 過去24時間以内のアップデートを自動収集。情報の正確性は各リンク先をご確認ください。</span>
+  </div>
+</footer>
+
+</body>
+</html>
