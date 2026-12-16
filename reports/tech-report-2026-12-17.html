@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AX・AI・AWS Update</title>
+<style>
+/* template-version: 2026-12-15.2 */
+:root{
+  --black:#0a0a0a;
+  --white:#ffffff;
+  --red:#E60012;
+  --gray:#f2f2f2;
+  --mid:#888;
+  --border:#e0e0e0;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Helvetica Neue','Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;
+  background:var(--white);
+  color:var(--black);
+  font-size:16px;
+  line-height:1.6;
+}
+a{color:inherit;text-decoration:none}
+header{background:var(--black);color:var(--white);padding:4rem 0 3.5rem}
+.container{max-width:960px;margin:0 auto;padding:0 2rem}
+.header-label{font-size:.7rem;font-weight:700;letter-spacing:.25em;color:var(--red);text-transform:uppercase;margin-bottom:1.25rem}
+h1{font-size:clamp(2rem,5vw,3.5rem);font-weight:900;line-height:1.05;letter-spacing:-.02em;margin-bottom:1.5rem}
+.header-date{font-size:.8rem;letter-spacing:.15em;color:#888;font-weight:400}
+nav{border-bottom:2px solid var(--black);background:var(--white);position:sticky;top:0;z-index:100}
+nav .container{display:flex;gap:0;overflow-x:auto}
+.nav-link{font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mid);padding:1rem 1.5rem;border-right:1px solid var(--border);white-space:nowrap;transition:color .15s,background .15s}
+.nav-link:first-child{border-left:1px solid var(--border)}
+.nav-link:hover{color:var(--black);background:var(--gray)}
+main{padding:0}
+.section{border-bottom:1px solid var(--border)}
+.section-header{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:1.5rem;padding:3rem 0 2rem;border-bottom:1px solid var(--border)}
+.section-num{font-size:4rem;font-weight:900;color:var(--gray);line-height:1;letter-spacing:-.04em;min-width:4rem;text-align:right}
+.section-title{font-size:clamp(1.1rem,2.5vw,1.5rem);font-weight:900;letter-spacing:-.01em;line-height:1.2}
+.section-title span{display:block;font-size:.7rem;font-weight:400;letter-spacing:.15em;text-transform:uppercase;color:var(--mid);margin-bottom:.4rem}
+.section-domestic .section-num{color:#ffe0e0}
+.section-title{color:var(--red)}
+.card{display:grid;grid-template-columns:1fr;border-bottom:1px solid var(--border);padding:2rem 0}
+.card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-bottom:.75rem;flex-wrap:wrap}
+.card-service{font-size:.7rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--mid)}
+.card-badges{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.impact{font-size:.65rem;font-weight:700;letter-spacing:.08em;padding:.2rem .6rem;text-transform:uppercase}
+.impact-high{background:var(--red);color:var(--white)}
+.impact-medium{background:var(--black);color:var(--white)}
+.impact-low{background:var(--gray);color:var(--black)}
+.card-date{font-size:.7rem;color:var(--mid);letter-spacing:.05em}
+.card-title{font-size:clamp(1rem,2vw,1.2rem);font-weight:800;line-height:1.3;letter-spacing:-.01em;margin-bottom:.5rem}
+.card-title a{border-bottom:2px solid transparent;transition:border-color .15s}
+.card-title a:hover{border-bottom-color:var(--black)}
+.section-domestic .card-title a:hover{border-bottom-color:var(--red)}
+details{margin-top:.75rem}
+summary{list-style:none;display:flex;align-items:center;gap:.5rem;cursor:pointer;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mid);width:fit-content;padding:.25rem 0;border-bottom:1px solid var(--border);transition:color .15s,border-color .15s}
+summary::-webkit-details-marker{display:none}
+summary::before{content:'';display:inline-block;width:.5rem;height:.5rem;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .2s;flex-shrink:0}
+details[open] summary::before{transform:rotate(45deg);margin-top:-.25rem}
+summary:hover{color:var(--black);border-color:var(--black)}
+.section-domestic summary:hover{color:var(--red);border-color:var(--red)}
+.card-desc{margin-top:1rem;font-size:.9rem;line-height:1.9;color:#333;max-width:680px}
+.empty-note{padding:2rem 0;font-size:.9rem;color:var(--mid);letter-spacing:.05em}
+.slide{position:relative;aspect-ratio:16/9;margin:2rem 0;padding:1.9rem 2.25rem 1.6rem 2.6rem;border:1px solid var(--border);background:var(--white);display:grid;grid-template-columns:1fr;grid-template-rows:auto auto 1fr auto;gap:1rem;box-shadow:0 1px 0 var(--border),0 12px 28px -18px rgba(0,0,0,.25)}
+.slide::before{content:'';position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--red)}
+.slide-top{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+.slide-tags{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.stage{font-size:.65rem;font-weight:700;letter-spacing:.08em;padding:.18rem .6rem;border:1.5px solid var(--red);color:var(--red)}
+.slide-head{font-size:clamp(1.15rem,2.4vw,1.5rem);font-weight:900;line-height:1.38;letter-spacing:-.01em}
+.slide-body{display:grid;grid-template-columns:15.5rem 1fr;gap:2rem;align-items:start;align-self:center}
+.slide-body.no-kpi{grid-template-columns:1fr}
+.kpis{display:grid;gap:1rem}
+.kpi{border-top:3px solid var(--black);padding-top:.55rem}
+.kpi-num{font-size:2.5rem;font-weight:900;color:var(--red);line-height:1.05;letter-spacing:-.03em}
+.kpi-num small{font-size:1.1rem;margin-left:.15rem}
+.kpi-label{font-size:.76rem;color:#444;line-height:1.5;margin-top:.3rem}
+.points{list-style:none;display:grid;gap:.7rem}
+.points li{display:grid;grid-template-columns:4.6rem 1fr;gap:.75rem;font-size:.92rem;line-height:1.6;color:#222}
+.no-kpi .points li{font-size:1rem}
+.points b{font-size:.65rem;font-weight:700;letter-spacing:.06em;background:var(--black);color:var(--white);padding:.12rem .4rem;height:fit-content;text-align:center;margin-top:.2rem}
+.slide-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:1.5rem;border-top:1px solid var(--border);padding-top:.85rem}
+.insight{flex:1 1 auto;align-self:stretch;background:#fff4f4;border-left:4px solid var(--red);padding:.85rem 1.15rem}
+.insight b{display:block;color:var(--red);font-size:.8rem;font-weight:700;letter-spacing:.12em;margin-bottom:.35rem}
+.insight p{font-size:1.1rem;font-weight:700;line-height:1.7;color:var(--black)}
+.src{font-size:.74rem;font-weight:700;letter-spacing:.06em;white-space:nowrap;border-bottom:2px solid var(--black);padding-bottom:.1rem;transition:color .15s,border-color .15s}
+.src:hover{color:var(--red);border-color:var(--red)}
+@media(max-width:640px){.slide{aspect-ratio:auto;padding:1.35rem 1.15rem 1.15rem 1.5rem;gap:.85rem}.slide-body{grid-template-columns:1fr;gap:1.1rem}.kpis{grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr))}.kpi-num{font-size:1.9rem}.points li{grid-template-columns:1fr;gap:.25rem;font-size:.88rem}.points b{width:fit-content}.insight{flex:none;width:100%}.insight p{font-size:1.02rem}.slide-foot{flex-direction:column;align-items:flex-start;gap:.75rem}}
+footer{background:var(--black);color:#555;padding:2.5rem 0;font-size:.72rem;letter-spacing:.1em}
+footer .container{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.footer-brand{font-weight:900;font-size:1rem;color:var(--white);letter-spacing:-.01em}
+@media(max-width:640px){h1{font-size:2rem}.section-num{font-size:2.5rem;min-width:2.5rem}.nav-link{padding:.75rem 1rem}header{padding:2.5rem 0 2rem}}
+@media print{nav,footer{display:none}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <h1>AX・AI・AWS Update</h1>
+    <p class="header-date">2026 — 12 — 17 &nbsp;&nbsp;/&nbsp;&nbsp; Past 24 Hours</p>
+  </div>
+</header>
+
+<nav>
+  <div class="container">
+    <a class="nav-link" href="#domestic">01 &nbsp; 国内 AX</a>
+    <a class="nav-link" href="#ai">02 &nbsp; AI</a>
+    <a class="nav-link" href="#aws">03 &nbsp; AWS</a>
+    <a class="nav-link" href="#security">04 &nbsp; セキュリティ</a>
+  </div>
+</nav>
+
+<main>
+
+  <!-- 01 国内AX（AIトランスフォーメーション） -->
+  <section class="section section-domestic" id="domestic">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-num">01</div>
+        <div>
+          <div class="section-title">
+            <span>Domestic AI Transformation</span>
+            国内 AX<br>最新動向
+          </div>
+        </div>
+      </div>
+
+      <div class="card slide">
+        <div class="slide-top">
+          <div class="card-service">ONESTRUCTION（ワンストラクション）</div>
+          <div class="slide-tags">
+            <span class="stage">事業変革</span>
+            <span class="card-date">2026-12-16</span>
+          </div>
+        </div>
+        <h3 class="slide-head">建設データをAIで標準化し世界のインフラ開発を変えるワンストラクションが「生成AI大賞2026」グランプリを受賞</h3>
+        <div class="slide-body">
+          <div class="kpis">
+            <div class="kpi"><div class="kpi-num">9.1<small>億円</small></div><div class="kpi-label">累計資金調達総額（三井住友海上キャピタル等から調達）</div></div>
+          </div>
+          <ul class="points">
+            <li><b>何が</b><span>一般社団法人Generative AI Japanと日経ビジネスが主催する「生成AI大賞2026」の表彰式が12月16日に東京都内で開催され、鳥取市拠点の建設テック企業ワンストラクション（ONESTRUCTION）がグランプリを受賞した。</span></li>
+            <li><b>どう変わる</b><span>同社は建設現場のBIMデータをAIが扱える形式に変換する「AI-Ready化」技術と、建設業界特化の基盤AIモデル「Ishigaki」を開発しており、属人化した設計・施工データを標準化して世界のインフラ開発プロセスを変革することを目指している。</span></li>
+            <li><b>今後</b><span>東京都下水道局との実証プロジェクトが進行中であり、建設業のデータ資産化を加速するAIソフトウェア「Contex」の正式リリースも予定している。</span></li>
+          </ul>
+        </div>
+        <div class="slide-foot">
+          <div class="insight"><b>Insights</b><p>建設や公共インフラの設計・施工データにAIを適用する動きは、金融機関が融資先のプロジェクト管理・与信評価に活用できる可能性がある。AIによるデータ標準化が進む業種の調達・与信モデルを今から棚卸ししておきたい。</p></div>
+          <a class="src" href="https://business.nikkei.com/atcl/gen/19/00700/121600006/" target="_blank" rel="noopener">出典: business.nikkei.com →</a>
+        </div>
+      </div>
+
+      <div class="card slide">
+        <div class="slide-top">
+          <div class="card-service">aiagent-navi.com 調査</div>
+          <div class="slide-tags">
+            <span class="stage">試行（PoC）</span>
+            <span class="card-date">2026-12-16</span>
+          </div>
+        </div>
+        <h3 class="slide-head">大手100社のAIエージェント導入調査 — 生成AIは66社が本番稼働、AIエージェントは6社にとどまる</h3>
+        <div class="slide-body">
+          <div class="kpis">
+            <div class="kpi"><div class="kpi-num">66<small>社</small></div><div class="kpi-label">大手100社中、生成AIを本番業務で使っている社数（2026年11月時点）</div></div>
+            <div class="kpi"><div class="kpi-num">6<small>社</small></div><div class="kpi-label">大手100社中、AIエージェントを本番業務で活用している社数</div></div>
+          </div>
+          <ul class="points">
+            <li><b>何が</b><span>国内大手100社を対象にしたAIエージェント導入実態調査が2026年12月に公開された。生成AIは3分の2の企業が本番業務に投入する一方、AIエージェントの実運用は一部先進企業にとどまっている。</span></li>
+            <li><b>どう変わる</b><span>生成AIの活用が定着した段階で次の焦点がAIエージェントに移りつつあるが、業務プロセスへの組み込み・ガバナンス・例外対応の設計が進んでいない企業が多く、「導入後の壁」が浮き彫りになっている。</span></li>
+          </ul>
+        </div>
+        <div class="slide-foot">
+          <div class="insight"><b>Insights</b><p>生成AI活用で先行する企業と遅れる企業の格差は拡大傾向にある。金融機関では、AIエージェントをフロント業務や審査・レポート生成に適用する実証が始まっている。自部門でのエージェント活用のロードマップと、金融当局へのAI利用説明責任の体制を今期中に整理しておきたい。</p></div>
+          <a class="src" href="https://aiagent-navi.com/ai-agent/topix100-ai-agent-report-2026-12/" target="_blank" rel="noopener">出典: aiagent-navi.com →</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 02 AI -->
+  <section class="section section-ai" id="ai">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-num">02</div>
+        <div>
+          <div class="section-title">
+            <span>Artificial Intelligence</span>
+            AI 最新<br>アップデート
+          </div>
+        </div>
+      </div>
+
+      <div class="card slide">
+        <div class="slide-top">
+          <div class="card-service">Google DeepMind</div>
+          <div class="slide-tags">
+            <span class="stage">新モデル</span>
+            <span class="impact impact-high">重要度 高</span>
+            <span class="card-date">2026-12-16</span>
+          </div>
+        </div>
+        <h3 class="slide-head">Google、脆弱性発見からパッチ作成まで対応するサイバーセキュリティ特化AI「Gemini Titanium」を承認済み防衛機関向けに限定公開</h3>
+        <div class="slide-body">
+          <div class="kpis">
+            <div class="kpi"><div class="kpi-num">92.2<small>%</small></div><div class="kpi-label">SEC-bench Pro（セキュリティ評価ベンチマーク）スコア、同ベンチマーク首位</div></div>
+          </div>
+          <ul class="points">
+            <li><b>何が</b><span>Google DeepMindが12月16日、脆弱性発見・エクスプロイト検証・ペネトレーションテスト・パッチ作成・マルウェア解析・セキュリティ運用・AIシステムのレッドチームの7機能を統合したサイバーセキュリティAI「Gemini Titanium」を発表した。</span></li>
+            <li><b>どう変わる</b><span>外部テストでは5組の研究者・研究機関が48時間で100件超の未知の脆弱性をクリティカルシステムから発見。「Fairwind Beacon」プログラムを通じて重要インフラ事業者・同盟国政府・承認済みセキュリティ企業のみに提供される。</span></li>
+            <li><b>今後</b><span>GoogleのWiz（買収済み）はGemini Titaniumを搭載した自動攻撃テストツール「Red Agent」を提供予定。一般公開の予定は現時点でない。</span></li>
+          </ul>
+        </div>
+        <div class="slide-foot">
+          <div class="insight"><b>Insights</b><p>AIが自律的に脆弱性を発見しパッチを生成する時代の到来は、金融機関の脆弱性管理プロセスを根本から変えうる。現行の脆弱性診断・ペネトレーションテストの委託先がAIツールをどう活用しているか、また自行のSOCがこうした技術を評価対象にしているかを、今期の委託先管理レビューに組み込んでおきたい。</p></div>
+          <a class="src" href="https://www.neowin.net/news/google-unveils-gemini-titanium-its-most-powerful-ai-cybersecurity-model-yet/" target="_blank" rel="noopener">出典: neowin.net →</a>
+        </div>
+      </div>
+
+      <div class="card slide">
+        <div class="slide-top">
+          <div class="card-service">OpenAI</div>
+          <div class="slide-tags">
+            <span class="stage">新機能</span>
+            <span class="card-date">2026-12-16</span>
+          </div>
+        </div>
+        <h3 class="slide-head">OpenAIの新画像生成モデル「GPT Image 2.6 Sunburst」が日本の法人向けAIツールで採用開始</h3>
+        <div class="slide-body no-kpi">
+          <ul class="points">
+            <li><b>何が</b><span>OpenAIが新しい画像生成モデル「GPT Image 2.6 Sunburst」を提供開始し、AIO/LLMO分析・記事生成ツール「AKARUMI」を提供する国内事業者が12月16日付けで本モデルへの移行を発表した。</span></li>
+            <li><b>どう変わる</b><span>従来モデルと比較して品質・表現力が向上しており、マーケティングコンテンツ生成やECサイト向け画像制作など法人の業務用途に活用が広がりつつある。</span></li>
+          </ul>
+        </div>
+        <div class="slide-foot">
+          <div class="insight"><b>Insights</b><p>画像生成AIが法人向けツールに組み込まれるペースが速まっている。金融機関でも報告書・説明資料の自動生成にこうしたAPIが使われるケースが増えており、利用するモデルの学習データや著作権の扱い、生成物の開示義務について事前に法務・コンプライアンス部門と整理しておくことが重要だ。</p></div>
+          <a class="src" href="https://excite.co.jp/news/article/Prtimes_2026-12-16-145103-126" target="_blank" rel="noopener">出典: excite.co.jp →</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 03 AWS -->
+  <section class="section section-aws" id="aws">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-num">03</div>
+        <div>
+          <div class="section-title">
+            <span>Amazon Web Services</span>
+            AWS 最新<br>アップデート
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">Amazon Web Services</div>
+          <div class="card-badges">
+            <span class="impact impact-medium">重要度 中</span>
+            <span class="card-date">2026-12-16</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/security-hub-core-capabilities-no-cost/" target="_blank" rel="noopener">AWS Security Hub のコア機能が追加料金なしで利用可能に — GuardDuty・Inspector・Macie との統合も無料枠へ</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">AWSは12月16日、Security Hub のコア機能セットを追加料金なしで利用できるようにすると発表した。これまで有料の「Essentials プラン」が必要だった Security Hub の基本機能（セキュリティポスチャ管理、脆弱性管理、脅威検出）が全リージョンで無償で利用可能になる。Amazon GuardDuty・Amazon Inspector・AWS Security Hub CSPM・Amazon Macie といったAWSセキュリティサービスのFindingsを集約して管理する機能も無料枠に含まれる。これにより、マルチアカウント・マルチリージョン環境での一元的なセキュリティ管理のコスト障壁が大幅に下がる。</p>
+        </details>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 04 セキュリティ -->
+  <section class="section section-security" id="security">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-num">04</div>
+        <div>
+          <div class="section-title">
+            <span>Cybersecurity</span>
+            セキュリティ<br>最新動向
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">VMware / Broadcom</div>
+          <div class="card-badges">
+            <span class="impact impact-high">重要度 高</span>
+            <span class="card-date">2026-12-16</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://thehackernews.com/2026/12/cisa-flags-critical-vmware-vcenter-and.html" target="_blank" rel="noopener">VMware vCenter Server に CVSS 9.8 の認証バイパス（CVE-2026-123903）— CISA KEV 登録、日本のvCenter 8.0環境への標的型悪用も確認</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">CISAは12月15〜16日、VMware vCenter Server の vmdir ディレクトリサービスに存在する認証バイパスの脆弱性 CVE-2026-123903（CVSS 9.8）をKnown Exploited Vulnerabilities（KEV）カタログに追加した。認証不要でネットワーク越しに認証を回避し不正操作が可能であり、公開から5日以内にAI支援型の脅威アクターが日本国内のインターネット公開 vCenter 8.0.0 アプライアンスを標的に悪用したことが確認されている。ワークアラウンドはなく、即時パッチ適用が必要。修正バージョン: vCenter 8.0 U3m / 9.0.2.0300 / 9.1.2。SAML 署名証明書のローテーションを実施しフォレンジックトリアージを推奨。</p>
+        </details>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">ONLYOFFICE Workspace</div>
+          <div class="card-badges">
+            <span class="impact impact-high">重要度 高</span>
+            <span class="card-date">2026-12-16</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://securityaffairs.com/205662/hacking/u-s-cisa-adds-onlyoffice-workspace-and-vmware-vcenter-server-flaws-to-its-known-exploited-vulnerabilities-catalog.html" target="_blank" rel="noopener">ONLYOFFICE Workspace に CVSS 9.8 のゼロデイ RCE（CVE-2026-142119）— 少なくとも1か月にわたり悪用、CISA KEV 登録・12月18日までのパッチ適用を義務化</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">CVE-2026-142119（CVSS 9.8）は ONLYOFFICE Workspace の Linux 環境で Mono を利用している構成に存在する未認証のコマンド実行脆弱性で、ONLYOFFICE サービスアカウント権限で任意コマンドを実行される。少なくとも1か月前からゼロデイとして悪用が確認されており、CISAはKEVに追加、連邦機関に対し12月18日までの適用を義務付けた。修正バージョンは ONLYOFFICE 12.9.0。暫定対策として Web.config で ViewState 認証を有効化することが推奨される。グループウェアやドキュメント共同編集サービスでONLYOFFICEを利用している組織は即時確認が必要。</p>
+        </details>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">Etherscan / Microsoft IIS</div>
+          <div class="card-badges">
+            <span class="impact impact-high">重要度 高</span>
+            <span class="card-date">2026-12-16</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://thehackernews.com/2026/12/etherscan-says-attackers-exploited.html" target="_blank" rel="noopener">Etherscan がサーバー侵害を公表 — NemesIIS（CVE-2026-142748, CVSS 9.8）+ IIS2Bleed（CVE-2026-145705）の組み合わせ悪用で自認証情報を窃取</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">ブロックチェーンエクスプローラーのEtherscanは、Microsoft .NET Framework の CVSS 9.8 脆弱性 NemesIIS（CVE-2026-142748）とIIS情報漏洩の IIS2Bleed（CVE-2026-145705）を組み合わせて攻撃者に複数サーバーを侵害され、認証情報・設定情報を窃取されたと公表した。同社はパッチ適用・認証情報ローテーション・インフラ強化を進めており、ユーザー資金への直接影響はないとしている。12月8日の Microsoft 月例パッチ公開から48時間以内に攻撃が開始されており、Huntressはすでに1,500超のIISサーバーで活動を観測している。ASP.NETを利用するWebアプリケーション・API基盤は即時のパッチ適用と侵害確認が必要。</p>
+        </details>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <span class="footer-brand">AX・AI・AWS Update</span>
+    <span>2026-12-17 &nbsp; 過去24時間以内のアップデートを自動収集。情報の正確性は各リンク先をご確認ください。</span>
+  </div>
+</footer>
+
+</body>
+</html>
