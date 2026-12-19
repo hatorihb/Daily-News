@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AX・AI・AWS Update</title>
+<style>
+/* template-version: 2026-12-15.2 */
+:root{
+  --black:#0a0a0a;
+  --white:#ffffff;
+  --red:#E60012;
+  --gray:#f2f2f2;
+  --mid:#888;
+  --border:#e0e0e0;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Helvetica Neue','Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;
+  background:var(--white);
+  color:var(--black);
+  font-size:16px;
+  line-height:1.6;
+}
+a{color:inherit;text-decoration:none}
+header{background:var(--black);color:var(--white);padding:4rem 0 3.5rem}
+.container{max-width:960px;margin:0 auto;padding:0 2rem}
+.header-label{font-size:.7rem;font-weight:700;letter-spacing:.25em;color:var(--red);text-transform:uppercase;margin-bottom:1.25rem}
+h1{font-size:clamp(2rem,5vw,3.5rem);font-weight:900;line-height:1.05;letter-spacing:-.02em;margin-bottom:1.5rem}
+.header-date{font-size:.8rem;letter-spacing:.15em;color:#888;font-weight:400}
+nav{border-bottom:2px solid var(--black);background:var(--white);position:sticky;top:0;z-index:100}
+nav .container{display:flex;gap:0;overflow-x:auto}
+.nav-link{font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mid);padding:1rem 1.5rem;border-right:1px solid var(--border);white-space:nowrap;transition:color .15s,background .15s}
+.nav-link:first-child{border-left:1px solid var(--border)}
+.nav-link:hover{color:var(--black);background:var(--gray)}
+main{padding:0}
+.section{border-bottom:1px solid var(--border)}
+.section-header{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:1.5rem;padding:3rem 0 2rem;border-bottom:1px solid var(--border)}
+.section-num{font-size:4rem;font-weight:900;color:var(--gray);line-height:1;letter-spacing:-.04em;min-width:4rem;text-align:right}
+.section-title{font-size:clamp(1.1rem,2.5vw,1.5rem);font-weight:900;letter-spacing:-.01em;line-height:1.2}
+.section-title span{display:block;font-size:.7rem;font-weight:400;letter-spacing:.15em;text-transform:uppercase;color:var(--mid);margin-bottom:.4rem}
+.section-domestic .section-num{color:#ffe0e0}
+.section-title{color:var(--red)}
+.card{display:grid;grid-template-columns:1fr;border-bottom:1px solid var(--border);padding:2rem 0}
+.card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-bottom:.75rem;flex-wrap:wrap}
+.card-service{font-size:.7rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--mid)}
+.card-badges{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.impact{font-size:.65rem;font-weight:700;letter-spacing:.08em;padding:.2rem .6rem;text-transform:uppercase}
+.impact-high{background:var(--red);color:var(--white)}
+.impact-medium{background:var(--black);color:var(--white)}
+.impact-low{background:var(--gray);color:var(--black)}
+.card-date{font-size:.7rem;color:var(--mid);letter-spacing:.05em}
+.card-title{font-size:clamp(1rem,2vw,1.2rem);font-weight:800;line-height:1.3;letter-spacing:-.01em;margin-bottom:.5rem}
+.card-title a{border-bottom:2px solid transparent;transition:border-color .15s}
+.card-title a:hover{border-bottom-color:var(--black)}
+.section-domestic .card-title a:hover{border-bottom-color:var(--red)}
+details{margin-top:.75rem}
+summary{list-style:none;display:flex;align-items:center;gap:.5rem;cursor:pointer;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mid);width:fit-content;padding:.25rem 0;border-bottom:1px solid var(--border);transition:color .15s,border-color .15s}
+summary::-webkit-details-marker{display:none}
+summary::before{content:'';display:inline-block;width:.5rem;height:.5rem;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .2s;flex-shrink:0}
+details[open] summary::before{transform:rotate(45deg);margin-top:-.25rem}
+summary:hover{color:var(--black);border-color:var(--black)}
+.section-domestic summary:hover{color:var(--red);border-color:var(--red)}
+.card-desc{margin-top:1rem;font-size:.9rem;line-height:1.9;color:#333;max-width:680px}
+.empty-note{padding:2rem 0;font-size:.9rem;color:var(--mid);letter-spacing:.05em}
+.slide{position:relative;aspect-ratio:16/9;margin:2rem 0;padding:1.9rem 2.25rem 1.6rem 2.6rem;border:1px solid var(--border);background:var(--white);display:grid;grid-template-columns:1fr;grid-template-rows:auto auto 1fr auto;gap:1rem;box-shadow:0 1px 0 var(--border),0 12px 28px -18px rgba(0,0,0,.25)}
+.slide::before{content:'';position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--red)}
+.slide-top{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+.slide-tags{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.stage{font-size:.65rem;font-weight:700;letter-spacing:.08em;padding:.18rem .6rem;border:1.5px solid var(--red);color:var(--red)}
+.slide-head{font-size:clamp(1.15rem,2.4vw,1.5rem);font-weight:900;line-height:1.38;letter-spacing:-.01em}
+.slide-body{display:grid;grid-template-columns:15.5rem 1fr;gap:2rem;align-items:start;align-self:center}
+.slide-body.no-kpi{grid-template-columns:1fr}
+.kpis{display:grid;gap:1rem}
+.kpi{border-top:3px solid var(--black);padding-top:.55rem}
+.kpi-num{font-size:2.5rem;font-weight:900;color:var(--red);line-height:1.05;letter-spacing:-.03em}
+.kpi-num small{font-size:1.1rem;margin-left:.15rem}
+.kpi-label{font-size:.76rem;color:#444;line-height:1.5;margin-top:.3rem}
+.points{list-style:none;display:grid;gap:.7rem}
+.points li{display:grid;grid-template-columns:4.6rem 1fr;gap:.75rem;font-size:.92rem;line-height:1.6;color:#222}
+.no-kpi .points li{font-size:1rem}
+.points b{font-size:.65rem;font-weight:700;letter-spacing:.06em;background:var(--black);color:var(--white);padding:.12rem .4rem;height:fit-content;text-align:center;margin-top:.2rem}
+.slide-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:1.5rem;border-top:1px solid var(--border);padding-top:.85rem}
+.insight{flex:1 1 auto;align-self:stretch;background:#fff4f4;border-left:4px solid var(--red);padding:.85rem 1.15rem}
+.insight b{display:block;color:var(--red);font-size:.8rem;font-weight:700;letter-spacing:.12em;margin-bottom:.35rem}
+.insight p{font-size:1.1rem;font-weight:700;line-height:1.7;color:var(--black)}
+.src{font-size:.74rem;font-weight:700;letter-spacing:.06em;white-space:nowrap;border-bottom:2px solid var(--black);padding-bottom:.1rem;transition:color .15s,border-color .15s}
+.src:hover{color:var(--red);border-color:var(--red)}
+@media(max-width:640px){.slide{aspect-ratio:auto;padding:1.35rem 1.15rem 1.15rem 1.5rem;gap:.85rem}.slide-body{grid-template-columns:1fr;gap:1.1rem}.kpis{grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr))}.kpi-num{font-size:1.9rem}.points li{grid-template-columns:1fr;gap:.25rem;font-size:.88rem}.points b{width:fit-content}.insight{flex:none;width:100%}.insight p{font-size:1.02rem}.slide-foot{flex-direction:column;align-items:flex-start;gap:.75rem}}
+footer{background:var(--black);color:#555;padding:2.5rem 0;font-size:.72rem;letter-spacing:.1em}
+footer .container{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.footer-brand{font-weight:900;font-size:1rem;color:var(--white);letter-spacing:-.01em}
+@media(max-width:640px){h1{font-size:2rem}.section-num{font-size:2.5rem;min-width:2.5rem}.nav-link{padding:.75rem 1rem}header{padding:2.5rem 0 2rem}}
+@media print{nav,footer{display:none}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div class="container"><h1>AX・AI・AWS Update</h1><p class="header-date">2026 — 12 — 20 &nbsp;&nbsp;/&nbsp;&nbsp; Past 24 Hours</p></div></header>
+<nav><div class="container"><a class="nav-link" href="#domestic">01 &nbsp; 国内 AX</a><a class="nav-link" href="#ai">02 &nbsp; AI</a><a class="nav-link" href="#aws">03 &nbsp; AWS</a><a class="nav-link" href="#security">04 &nbsp; セキュリティ</a></div></nav>
+<main>
+  <section class="section section-domestic" id="domestic">
+    <div class="container">
+      <div class="section-header"><div class="section-num">01</div><div><div class="section-title"><span>Domestic AI Transformation</span>国内 AX<br>最新動向</div></div></div>
+      <p class="empty-note">本日は過去24時間以内の新しいアップデートは確認されませんでした。</p>
+    </div>
+  </section>
+  <section class="section section-ai" id="ai">
+    <div class="container">
+      <div class="section-header"><div class="section-num">02</div><div><div class="section-title"><span>Artificial Intelligence</span>AI 最新<br>アップデート</div></div></div>
+      <div class="card slide"><div class="slide-top"><div class="card-service">OpenAI</div><div class="slide-tags"><span class="stage">新モデル</span><span class="card-date">2026-12-19</span></div></div>
+<h3 class="slide-head">OpenAIが、映像を見ながら同時に聞き話せる音声モデル「GPT-Live-1.2」をChatGPTで順次提供開始した</h3>
+<div class="slide-body"><div class="kpis"><div class="kpi"><div class="kpi-num">0.05<small>ドル/分</small></div><div class="kpi-label">API料金：音声対話（1分あたり）</div></div><div class="kpi"><div class="kpi-num">0.07<small>ドル/分</small></div><div class="kpi-label">API料金：映像共有中（1分あたり）</div></div></div><ul class="points"><li><b>何が</b><span>音声の聞き取り・発話と映像認識を同時に処理する全二重モデル。複雑な推論やツール利用は別モデル（GPT-6.3）に委任する。</span></li><li><b>どう変わる</b><span>Plus／Pro／Business／Enterpriseの標準音声モデルになり、iOS・Android版でライブ映像と画面共有が使える。無料・Go向けには音声のみの軽量版を提供。</span></li><li><b>今後</b><span>日本を含むChatGPT提供地域で順次提供。APIはトークンではなくセッション時間で課金（別途バックエンドモデル等の料金が必要）。</span></li></ul></div>
+<div class="slide-foot"><div class="insight"><b>Insights</b><p>音声・映像を扱うAIは顧客対応や拠点業務で使われ始める見込み。通話・画面の内容がどこで処理・保持されるかを、自社のデータ取扱い基準と照らして先に確認したい。</p></div><a class="src" href="https://www.itmedia.co.jp/news/article/2612/19/2000004206/" target="_blank" rel="noopener">出典: itmedia.co.jp →</a></div></div>
+<div class="card slide"><div class="slide-top"><div class="card-service">OpenAI</div><div class="slide-tags"><span class="stage">製品・サービス</span><span class="card-date">2026-12-19</span></div></div>
+<h3 class="slide-head">ChatGPTがPC画面を見ながら操作する新UI「Skydive」がWindows版でも使えるようになった</h3>
+<div class="slide-body"><div class="kpis"><div class="kpi"><div class="kpi-num">10倍以上<small></small></div><div class="kpi-label">既存のComputer useに対する速さ（記事による）</div></div></div><ul class="points"><li><b>何が</b><span>音声や文字の指示で、PC画面を見ながらクリック・入力・アプリ操作を行う新UI「Skydive」がWindows版ChatGPTに対応した（Mac版は12月15日発表）。</span></li><li><b>どう変わる</b><span>ProとBusiness Premiumが対象。2027年1月2日（太平洋時間）まで、PlusとBusiness StandardもWindows・Macで週1時間まで利用できる。</span></li><li><b>今後</b><span>OpenAIは、取得した映像・音声データは保持せず学習にも使わないと説明している。</span></li></ul></div>
+<div class="slide-foot"><div class="insight"><b>Insights</b><p>画面を見て操作するAIは、操作権限と監査ログの設計が論点になる。業務端末で試す前に、取れる操作範囲とログの残り方を確認し、評価は検証用端末に限定したい。</p></div><a class="src" href="https://www.watch.impress.co.jp/docs/news/2166314.html" target="_blank" rel="noopener">出典: watch.impress.co.jp →</a></div></div>
+    </div>
+  </section>
+  <section class="section section-aws" id="aws">
+    <div class="container">
+      <div class="section-header"><div class="section-num">03</div><div><div class="section-title"><span>Amazon Web Services</span>AWS 最新<br>アップデート</div></div></div>
+      <div class="card"><div class="card-top"><div class="card-service">AWS Control Tower</div><div class="card-badges"><span class="impact impact-medium">重要度 中</span><span class="card-date">2026-12-19</span></div></div>
+<div class="card-title"><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/aws-control-tower-aft/" target="_blank" rel="noopener">AWS Control Tower AFT 1.25.0 が AWS European Sovereign Cloud に対応、VPC自動作成やサプライチェーン保護を追加</a></div>
+<details><summary>詳細を表示</summary><p class="card-desc">Account Factory for Terraform（AFT）の1.25.0がAWS European Sovereign Cloudで利用可能になった（AWS発表は12月18日）。Organizations経由で作成するアカウントごとに、指定したリージョン・IP範囲・AZ数・サブネットでVPCを自動作成できる。コントロールのみ有効でベースラインなしのOUへのアカウント配置にも対応。Terraform CLIのSHA256/SHA512チェックサム検証と依存ロックファイルの強制は、いずれも既定では無効のオプション。AFTをサポートする全リージョンで利用可能。</p></details></div>
+    </div>
+  </section>
+  <section class="section section-security" id="security">
+    <div class="container">
+      <div class="section-header"><div class="section-num">04</div><div><div class="section-title"><span>Cybersecurity</span>セキュリティ<br>最新動向</div></div></div>
+      <div class="card"><div class="card-top"><div class="card-service">1Password</div><div class="card-badges"><span class="impact impact-high">重要度 高</span><span class="card-date">2026-12-19</span></div></div>
+<div class="card-title"><a href="https://www.itmedia.co.jp/news/article/2612/19/2000004207/" target="_blank" rel="noopener">1Password、不正アクセスの調査結果を公表 — 偽の採用面接が発端、保管庫の流出なし</a></div>
+<details><summary>詳細を表示</summary><p class="card-desc">採用担当を装った攻撃者がLinkedIn経由で開発者に接触し、悪意あるコードを実行させた個人PCから業務用Linux端末へ侵入、GitHubトークンを窃取したとみられる。GitLabからGitHubへの移行時の設定不備で、承認なしに不正コードを本番へ展開でき、24分後に正常版へ戻した。流出は氏名・メールアドレス等で、暗号化された保管庫の流出やアカウント乗っ取りの形跡はない。同社は業務用端末へのリモートアクセス遮断、リリース承認の厳格化を実施。流出情報を使ったフィッシングに注意。</p></details></div>
+<div class="card"><div class="card-top"><div class="card-service">ノジマ</div><div class="card-badges"><span class="impact impact-high">重要度 高</span><span class="card-date">2026-12-19</span></div></div>
+<div class="card-title"><a href="https://www.itmedia.co.jp/news/article/2612/19/2000004205/" target="_blank" rel="noopener">ノジマ、モバイル会員のメアドなど最大約1848万件が漏えい — 社内データ分析用システムに不正アクセス</a></div>
+<details><summary>詳細を表示</summary><p class="card-desc">12月16日に不正アクセスを検知して遮断、17日の調査で漏えいを確認し18日に発表。対象はデータ分析用の社内システムの一部で、メールアドレス・生年月日・性別・郵便番号・町域レベルの住所・ポイントカード番号など。氏名・電話番号・クレジットカード情報は含まれない。従業員398人分の情報も対象。原因は調査中。11月にも約718万件の漏えいを発表している。</p></details></div>
+<div class="card"><div class="card-top"><div class="card-service">ドン・キホーテ／PPIH</div><div class="card-badges"><span class="impact impact-high">重要度 高</span><span class="card-date">2026-12-19</span></div></div>
+<div class="card-title"><a href="https://www.itmedia.co.jp/news/article/2612/19/2000004204/" target="_blank" rel="noopener">ドンキの電子マネー「majica」に不正アクセス、顧客情報約75万件が漏えい — カード番号・口座番号・パスポート番号も</a></div>
+<details><summary>詳細を表示</summary><p class="card-desc">12月16日に検知しサーバを停止。店舗・コールセンターの問い合わせ記録サーバ内の74万8515件が対象で、氏名・電話番号・majica番号のほか、銀行口座番号582件、クレジットカード番号547件、パスポート番号169件などを含む。セキュリティコードと有効期限は含まれない。脆弱性を悪用されたとみられ、原因と範囲は調査中。取引先645社の担当者情報も漏えい。</p></details></div>
+<div class="card"><div class="card-top"><div class="card-service">JR東日本</div><div class="card-badges"><span class="impact impact-medium">重要度 中</span><span class="card-date">2026-12-19</span></div></div>
+<div class="card-title"><a href="https://www.itmedia.co.jp/news/article/2612/19/2000004203/" target="_blank" rel="noopener">えきねっとに不正アクセス、「JRE ID」1万3336人分漏えい — ロッカー予約サイトからも1694人分</a></div>
+<details><summary>詳細を表示</summary><p class="card-desc">JR東日本が12月18日に発表。不正アクセスは12月17日15時55分に検知した。JRE ID以外の個人情報の漏えいは確認されていない。17日にJRE IDでのログインを一時停止し、18日中に再開。えきねっとは合言葉によるログイン方式へ変更した。原因は調査中。</p></details></div>
+<div class="card"><div class="card-top"><div class="card-service">ファミリーマート／シャープMJ</div><div class="card-badges"><span class="impact impact-medium">重要度 中</span><span class="card-date">2026-12-19</span></div></div>
+<div class="card-title"><a href="https://www.watch.impress.co.jp/docs/news/2166253.html" target="_blank" rel="noopener">ファミマの「ネットワークプリント」に不正アクセス、サムネイル画像など約36万件が漏えいの可能性</a></div>
+<details><summary>詳細を表示</summary><p class="card-desc">マルチコピー機向けスマホアプリの基盤（シャープマーケティングジャパン）が対象。2026年11月30日〜12月16日にアップロードされた印刷番号とプレビュー用サムネイル（複数ページは1ページ目のみ）365,303件。氏名・住所・決済情報は含まれないとしている。12月17日にアプリを緊急停止、原因は調査中。</p></details></div>
+    </div>
+  </section>
+</main>
+<footer><div class="container"><span class="footer-brand">AX・AI・AWS Update</span><span>2026-12-20 &nbsp; 過去24時間以内のアップデートを自動収集。情報の正確性は各リンク先をご確認ください。</span></div></footer>
+</body>
+</html>
