@@ -20,7 +20,7 @@
 
 ## 手順2-2（Web検索）の上書き
 
-RSS で網羅できる領域の検索は行わない。**実行するのは以下の 7 本のみ**（routine-prompt.md の番号を併記）：
+RSS で網羅できる領域の検索は行わない。**実行するのは以下の 8 本のみ**（routine-prompt.md の番号を併記）：
 
 1. `AI new model feature release announcement {YYYY-MM-DD}`（元の 1）
 2. `AI企業 買収 出資 資金調達 提携 IPO {YYYY-MM-DD}`（元の 3）
@@ -29,6 +29,7 @@ RSS で網羅できる領域の検索は行わない。**実行するのは以�
 5. `経産省 デジタル庁 総務省 AI 施策 ガイドライン 発表 {YYYY-MM-DD}`（元の 8）
 6. `cybersecurity vulnerability CVE breach incident {YYYY-MM-DD}`（元の 9）
 7. `緊急パッチ 重大な脆弱性 CVSS 悪用確認 {YYYY-MM-DD}`（元の 12）
+8. `NTT tsuzumi IOWN 発表 {YYYY-MM-DD}`（元の 13。NTT の発表は RSS で拾えないため）
 
 以下は RSS で代替するので、原則として実行しない。**代替元のフィードが FAILED の場合に限り**実行してよい：
 
