@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AX・AI・AWS Update</title>
+<style>
+/* template-version: 2026-12-15.2 */
+:root{
+  --black:#0a0a0a;
+  --white:#ffffff;
+  --red:#E60012;
+  --gray:#f2f2f2;
+  --mid:#888;
+  --border:#e0e0e0;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Helvetica Neue','Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;
+  background:var(--white);
+  color:var(--black);
+  font-size:16px;
+  line-height:1.6;
+}
+a{color:inherit;text-decoration:none}
+header{background:var(--black);color:var(--white);padding:4rem 0 3.5rem}
+.container{max-width:960px;margin:0 auto;padding:0 2rem}
+.header-label{font-size:.7rem;font-weight:700;letter-spacing:.25em;color:var(--red);text-transform:uppercase;margin-bottom:1.25rem}
+h1{font-size:clamp(2rem,5vw,3.5rem);font-weight:900;line-height:1.05;letter-spacing:-.02em;margin-bottom:1.5rem}
+.header-date{font-size:.8rem;letter-spacing:.15em;color:#888;font-weight:400}
+nav{border-bottom:2px solid var(--black);background:var(--white);position:sticky;top:0;z-index:100}
+nav .container{display:flex;gap:0;overflow-x:auto}
+.nav-link{font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mid);padding:1rem 1.5rem;border-right:1px solid var(--border);white-space:nowrap;transition:color .15s,background .15s}
+.nav-link:first-child{border-left:1px solid var(--border)}
+.nav-link:hover{color:var(--black);background:var(--gray)}
+main{padding:0}
+.section{border-bottom:1px solid var(--border)}
+.section-header{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:1.5rem;padding:3rem 0 2rem;border-bottom:1px solid var(--border)}
+.section-num{font-size:4rem;font-weight:900;color:var(--gray);line-height:1;letter-spacing:-.04em;min-width:4rem;text-align:right}
+.section-title{font-size:clamp(1.1rem,2.5vw,1.5rem);font-weight:900;letter-spacing:-.01em;line-height:1.2}
+.section-title span{display:block;font-size:.7rem;font-weight:400;letter-spacing:.15em;text-transform:uppercase;color:var(--mid);margin-bottom:.4rem}
+.section-domestic .section-num{color:#ffe0e0}
+.section-title{color:var(--red)}
+.card{display:grid;grid-template-columns:1fr;border-bottom:1px solid var(--border);padding:2rem 0}
+.card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-bottom:.75rem;flex-wrap:wrap}
+.card-service{font-size:.7rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--mid)}
+.card-badges{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.impact{font-size:.65rem;font-weight:700;letter-spacing:.08em;padding:.2rem .6rem;text-transform:uppercase}
+.impact-high{background:var(--red);color:var(--white)}
+.impact-medium{background:var(--black);color:var(--white)}
+.impact-low{background:var(--gray);color:var(--black)}
+.card-date{font-size:.7rem;color:var(--mid);letter-spacing:.05em}
+.card-title{font-size:clamp(1rem,2vw,1.2rem);font-weight:800;line-height:1.3;letter-spacing:-.01em;margin-bottom:.5rem}
+.card-title a{border-bottom:2px solid transparent;transition:border-color .15s}
+.card-title a:hover{border-bottom-color:var(--black)}
+.section-domestic .card-title a:hover{border-bottom-color:var(--red)}
+details{margin-top:.75rem}
+summary{list-style:none;display:flex;align-items:center;gap:.5rem;cursor:pointer;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mid);width:fit-content;padding:.25rem 0;border-bottom:1px solid var(--border);transition:color .15s,border-color .15s}
+summary::-webkit-details-marker{display:none}
+summary::before{content:'';display:inline-block;width:.5rem;height:.5rem;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .2s;flex-shrink:0}
+details[open] summary::before{transform:rotate(45deg);margin-top:-.25rem}
+summary:hover{color:var(--black);border-color:var(--black)}
+.section-domestic summary:hover{color:var(--red);border-color:var(--red)}
+.card-desc{margin-top:1rem;font-size:.9rem;line-height:1.9;color:#333;max-width:680px}
+.empty-note{padding:2rem 0;font-size:.9rem;color:var(--mid);letter-spacing:.05em}
+.slide{position:relative;aspect-ratio:16/9;margin:2rem 0;padding:1.9rem 2.25rem 1.6rem 2.6rem;border:1px solid var(--border);background:var(--white);display:grid;grid-template-columns:1fr;grid-template-rows:auto auto 1fr auto;gap:1rem;box-shadow:0 1px 0 var(--border),0 12px 28px -18px rgba(0,0,0,.25)}
+.slide::before{content:'';position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--red)}
+.slide-top{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+.slide-tags{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.stage{font-size:.65rem;font-weight:700;letter-spacing:.08em;padding:.18rem .6rem;border:1.5px solid var(--red);color:var(--red)}
+.slide-head{font-size:clamp(1.15rem,2.4vw,1.5rem);font-weight:900;line-height:1.38;letter-spacing:-.01em}
+.slide-body{display:grid;grid-template-columns:15.5rem 1fr;gap:2rem;align-items:start;align-self:center}
+.slide-body.no-kpi{grid-template-columns:1fr}
+.kpis{display:grid;gap:1rem}
+.kpi{border-top:3px solid var(--black);padding-top:.55rem}
+.kpi-num{font-size:2.5rem;font-weight:900;color:var(--red);line-height:1.05;letter-spacing:-.03em}
+.kpi-num small{font-size:1.1rem;margin-left:.15rem}
+.kpi-label{font-size:.76rem;color:#444;line-height:1.5;margin-top:.3rem}
+.points{list-style:none;display:grid;gap:.7rem}
+.points li{display:grid;grid-template-columns:4.6rem 1fr;gap:.75rem;font-size:.92rem;line-height:1.6;color:#222}
+.no-kpi .points li{font-size:1rem}
+.points b{font-size:.65rem;font-weight:700;letter-spacing:.06em;background:var(--black);color:var(--white);padding:.12rem .4rem;height:fit-content;text-align:center;margin-top:.2rem}
+.slide-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:1.5rem;border-top:1px solid var(--border);padding-top:.85rem}
+.insight{flex:1 1 auto;align-self:stretch;background:#fff4f4;border-left:4px solid var(--red);padding:.85rem 1.15rem}
+.insight b{display:block;color:var(--red);font-size:.8rem;font-weight:700;letter-spacing:.12em;margin-bottom:.35rem}
+.insight p{font-size:1.1rem;font-weight:700;line-height:1.7;color:var(--black)}
+.src{font-size:.74rem;font-weight:700;letter-spacing:.06em;white-space:nowrap;border-bottom:2px solid var(--black);padding-bottom:.1rem;transition:color .15s,border-color .15s}
+.src:hover{color:var(--red);border-color:var(--red)}
+@media(max-width:640px){.slide{aspect-ratio:auto;padding:1.35rem 1.15rem 1.15rem 1.5rem;gap:.85rem}.slide-body{grid-template-columns:1fr;gap:1.1rem}.kpis{grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr))}.kpi-num{font-size:1.9rem}.points li{grid-template-columns:1fr;gap:.25rem;font-size:.88rem}.points b{width:fit-content}.insight{flex:none;width:100%}.insight p{font-size:1.02rem}.slide-foot{flex-direction:column;align-items:flex-start;gap:.75rem}}
+footer{background:var(--black);color:#555;padding:2.5rem 0;font-size:.72rem;letter-spacing:.1em}
+footer .container{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.footer-brand{font-weight:900;font-size:1rem;color:var(--white);letter-spacing:-.01em}
+@media(max-width:640px){h1{font-size:2rem}.section-num{font-size:2.5rem;min-width:2.5rem}.nav-link{padding:.75rem 1rem}header{padding:2.5rem 0 2rem}}
+@media print{nav,footer{display:none}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <h1>AX・AI・AWS Update</h1>
+    <p class="header-date">2026 — 12 — 19 &nbsp;&nbsp;/&nbsp;&nbsp; Past 24 Hours</p>
+  </div>
+</header>
+
+<nav>
+  <div class="container">
+    <a class="nav-link" href="#domestic">01 &nbsp; 国内 AX</a>
+    <a class="nav-link" href="#ai">02 &nbsp; AI</a>
+    <a class="nav-link" href="#aws">03 &nbsp; AWS</a>
+    <a class="nav-link" href="#security">04 &nbsp; セキュリティ</a>
+  </div>
+</nav>
+
+<main>
+
+  <!-- 01 国内AX（AIトランスフォーメーション） -->
+  <section class="section section-domestic" id="domestic">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-num">01</div>
+        <div>
+          <div class="section-title">
+            <span>Domestic AI Transformation</span>
+            国内 AX<br>最新動向
+          </div>
+        </div>
+      </div>
+      <!-- 国内AXの記事は「スライド形式カード」で繰り返し挿入（書き方は手順3の「01 国内AX と 02 AI はスライド形式カードで書く」に従う）：
+      <div class="card slide">
+        <div class="slide-top">
+          <div class="card-service">企業名・組織名</div>
+          <div class="slide-tags">
+            <span class="stage">AXの段階（試行（PoC）／部門導入／全社展開／事業変革／政策・制度 のいずれか1つ）</span>
+            <span class="impact impact-high">重要度 高</span>
+            <span class="card-date">YYYY-MM-DD</span>
+          </div>
+        </div>
+        <h3 class="slide-head">何が起きたかを1文で（記事タイトルの転記ではなく要点を書き直す）</h3>
+        <div class="slide-body">
+          <div class="kpis">
+            <div class="kpi"><div class="kpi-num">数値<small>単位</small></div><div class="kpi-label">何の数かが単独で分かる説明</div></div>
+            （数字枠は最大2つ。記事に明記された数値がなければ kpis を丸ごと省き、slide-body を class="slide-body no-kpi" にする）
+          </div>
+          <ul class="points">
+            <li><b>何が</b><span>何が発表・実施されたか</span></li>
+            <li><b>どう変わる</b><span>業務・組織・事業の何が変わるか</span></li>
+            <li><b>今後</b><span>今後の予定（記事に記載がなければこの行を省く）</span></li>
+          </ul>
+        </div>
+        <div class="slide-foot">
+          <div class="insight"><b>Insights</b><p>金融系システムの管理職として、このニュースを自組織の AX 推進にどう活かすか・何をするとよいかを1〜2文で</p></div>
+          <a class="src" href="URL" target="_blank" rel="noopener">出典: ドメイン名 →</a>
+        </div>
+      </div>
+      -->
+            <div class="card slide"><div class="slide-top"><div class="card-service">AVILEN／大塚商会</div><div class="slide-tags"><span class="stage">部門導入</span><span class="impact impact-medium">重要度 中</span><span class="card-date">2026-12-18</span></div></div>
+<h3 class="slide-head">AVILENが大塚商会の営業支援センターでのAIエージェント実装を支援し、人とAIの協働による業務改革を進める</h3>
+<div class="slide-body no-kpi"><ul class="points"><li><b>何が</b><span>AVILENが、大塚商会の営業支援センターにおけるAIエージェントの実装を支援すると発表した。</span></li><li><b>どう変わる</b><span>営業支援業務を起点に、人とAIが協働して生産性を高める業務改革を目指す。</span></li><li><b>今後</b><span>全社展開につなげる方針が示されている。</span></li></ul></div>
+<div class="slide-foot"><div class="insight"><b>Insights</b><p>営業支援のような一部門から始めて全社へ広げる進め方は、基幹系に触れない領域で効果と統制の型を作る手本になる。自部門でも、まず業務を1つ選び、監査ログと承認フローの要件を先に固めたい。</p></div><a class="src" href="https://prtimes.com/main/html/rd/p/000000316.000043360.html" target="_blank" rel="noopener">出典: prtimes.com →</a></div></div>
+      <!-- アップデートなし時: <p class="empty-note">本日は過去24時間以内の新しいアップデートは確認されませんでした。</p> -->
+    </div>
+  </section>
+
+  <!-- 02 AI -->
+  <section class="section section-ai" id="ai">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-num">02</div>
+        <div>
+          <div class="section-title">
+            <span>Artificial Intelligence</span>
+            AI 最新<br>アップデート
+          </div>
+        </div>
+      </div>
+      <!-- AIの記事も「スライド形式カード」で繰り返し挿入（書き方は手順3の「01 国内AX と 02 AI はスライド形式カードで書く」に従う）：
+      <div class="card slide">
+        <div class="slide-top">
+          <div class="card-service">企業名・組織名</div>
+          <div class="slide-tags">
+            <span class="stage">ニュースの種類（新モデル／新機能／製品・サービス／資金調達・M&A／提携・事業／研究／規制・政策 のいずれか1つ）</span>
+            <span class="impact impact-high">重要度 高</span>
+            <span class="card-date">YYYY-MM-DD</span>
+          </div>
+        </div>
+        <h3 class="slide-head">何が起きたかを1文で（記事タイトルの転記ではなく要点を書き直す）</h3>
+        <div class="slide-body">
+          <div class="kpis">
+            <div class="kpi"><div class="kpi-num">数値<small>単位</small></div><div class="kpi-label">何の数かが単独で分かる説明（ベンチマークならベンチマーク名を入れる）</div></div>
+            （数字枠は最大2つ。記事に明記された数値がなければ kpis を丸ごと省き、slide-body を class="slide-body no-kpi" にする）
+          </div>
+          <ul class="points">
+            <li><b>何が</b><span>何が発表・提供されたか</span></li>
+            <li><b>どう変わる</b><span>何ができるようになるか／業界の何が変わるか</span></li>
+            <li><b>今後</b><span>提供時期・対象地域・今後の予定（記事に記載がなければこの行を省く）</span></li>
+          </ul>
+        </div>
+        <div class="slide-foot">
+          <div class="insight"><b>Insights</b><p>金融系システムの管理職として、このAIを試す・評価する価値があるか、使うなら何を確認すべきかを1〜2文で</p></div>
+          <a class="src" href="URL" target="_blank" rel="noopener">出典: ドメイン名 →</a>
+        </div>
+      </div>
+      -->
+            <div class="card slide"><div class="slide-top"><div class="card-service">Google</div><div class="slide-tags"><span class="stage">新モデル</span><span class="impact impact-high">重要度 高</span><span class="card-date">2026-12-19</span></div></div>
+<h3 class="slide-head">Googleが高速・低コスト重視のAIモデル「Gemini Helium」を発表し、無料版Geminiアプリと開発者向けAPIで提供を始めた</h3>
+<div class="slide-body"><div class="kpis"><div class="kpi"><div class="kpi-num">55ポイント</div><div class="kpi-label">Artificial Analysis Intelligence Index v5.1（最高の思考レベル xhigh）のスコア</div></div><div class="kpi"><div class="kpi-num">100万トークン</div><div class="kpi-label">コンテキストウィンドウ</div></div></div><ul class="points"><li><b>何が</b><span>Gemini 4 Hydrogenをベースに改良した汎用モデル。Gemini API、Google AI Studio、Google Antigravityで提供される。</span></li><li><b>どう変わる</b><span>標準設定で出力トークン数が40％以上削減。API料金はHydrogenと同額で、入力は100万トークン当たり1.5ドル、出力は7.5ドル。</span></li><li><b>今後</b><span>世界で順次提供を開始している。</span></li></ul></div>
+<div class="slide-foot"><div class="insight"><b>Insights</b><p>5週間で後継が出る更新速度では、モデルを固定した設計は陳腐化しやすい。行内の生成AI基盤は、モデル差し替えを前提にしたい。評価用の社内テストセットを先に整備しておくとよい。</p></div><a class="src" href="https://www.itmedia.co.jp/news/article/2612/19/2000004199/" target="_blank" rel="noopener">出典: www.itmedia.co.jp →</a></div></div>
+      <div class="card slide"><div class="slide-top"><div class="card-service">Noetra</div><div class="slide-tags"><span class="stage">新モデル</span><span class="impact impact-medium">重要度 中</span><span class="card-date">2026-12-18</span></div></div>
+<h3 class="slide-head">Noetraが経産省「FRONTia」プロジェクト初の成果として、国産LLM2種を日本国内の法人・団体に無償提供する</h3>
+<div class="slide-body"><div class="kpis"><div class="kpi"><div class="kpi-num">1100億</div><div class="kpi-label">Noetra-110Bのパラメーター数</div></div><div class="kpi"><div class="kpi-num">2260億</div><div class="kpi-label">Noetra-226B-A20Bのパラメーター数</div></div></div><ul class="points"><li><b>何が</b><span>日本語・日本文化の理解と安全性に強みがある110Bと、MoE採用の226B-A20Bを発表した。</span></li><li><b>どう変わる</b><span>提供は非商用目的に限り、無償。日本国内の法人・団体が対象で、利用には申請が必要。</span></li><li><b>今後</b><span>ロボット応用を見据えた国産マルチモーダル基盤モデルの第一歩と位置づけている。</span></li></ul></div>
+<div class="slide-foot"><div class="insight"><b>Insights</b><p>非商用限定のため本番業務には使えないが、データを国内に置いたまま日本語性能を試す選択肢にはなる。まず評価用途で申請し、機密データを使わない範囲でリスク管理部門と評価観点を決めたい。</p></div><a class="src" href="https://www.itmedia.co.jp/aiplus/article/2612/18/2000004177/" target="_blank" rel="noopener">出典: www.itmedia.co.jp →</a></div></div>
+      <div class="card slide"><div class="slide-top"><div class="card-service">Microsoft</div><div class="slide-tags"><span class="stage">製品・サービス</span><span class="impact impact-medium">重要度 中</span><span class="card-date">2026-12-18</span></div></div>
+<h3 class="slide-head">MicrosoftがOpenAIの最上位モデル「GPT-6.3 Astra」をWord・Excel等のCopilotとCopilot Studioで従量課金で提供する</h3>
+<div class="slide-body no-kpi"><ul class="points"><li><b>何が</b><span>Word、Excel、PowerPointのCopilot、Copilot Cowork、Copilot Studioで選択できる。Copilot Chatは早期アクセスのFrontier経由。</span></li><li><b>どう変わる</b><span>利用は従量課金制で、誰がどのモデルを使えるかはIT管理者が決め、利用額も管理できる。</span></li><li><b>今後</b><span>地域や組織によっては利用できない場合がある。</span></li></ul></div>
+<div class="slide-foot"><div class="insight"><b>Insights</b><p>従量課金は利用が増えるほど費用が読みにくい。導入するなら、部門別の上限額とモデル利用者の許可範囲を先に決めたい。サイバーリスク評価の内容も、委託先であるMicrosoftに確認しておきたい。</p></div><a class="src" href="https://www.itmedia.co.jp/aiplus/article/2612/18/2000004186/" target="_blank" rel="noopener">出典: www.itmedia.co.jp →</a></div></div>
+      <!-- アップデートなし時: <p class="empty-note">本日は過去24時間以内の新しいアップデートは確認されませんでした。</p> -->
+    </div>
+  </section>
+
+  <!-- 03 AWS -->
+  <section class="section section-aws" id="aws">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-num">03</div>
+        <div>
+          <div class="section-title">
+            <span>Amazon Web Services</span>
+            AWS 最新<br>アップデート
+          </div>
+        </div>
+      </div>
+      <!-- AWSの記事は「通常カード」で繰り返し挿入（04 セキュリティも同じ通常カードを使う）：
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">企業名・組織名</div>
+          <div class="card-badges">
+            <span class="impact impact-high">重要度 高</span>
+            <span class="card-date">YYYY-MM-DD</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="URL" target="_blank" rel="noopener">タイトル</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">説明文（3〜5文）</p>
+        </details>
+      </div>
+      -->
+            <div class="card"><div class="card-top"><div class="card-service">Amazon Aurora DSQL</div><div class="card-badges"><span class="impact impact-medium">重要度 中</span><span class="card-date">2026-12-18</span></div></div>
+<div class="card-title"><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-dsql-three-active-multi-region-cluster-peering/" target="_blank" rel="noopener">Aurora DSQL がマルチリージョンクラスターの「3アクティブ」ピアリングに対応</a></div>
+<details><summary>詳細を表示</summary><p class="card-desc">従来の2リージョン構成では第3のリージョンは暗号化されたトランザクションログを保存する証人（witness）役で、エンドポイントもデータアクセスもなかった。今回の3アクティブ構成では3リージョンすべてにエンドポイントと完全なデータのコピーがあり、どのリージョンでも読み書きできる。3リージョンのアプリケーションが強い一貫性を持つ1つのデータベースを共有する。トポロジーはマルチリージョンクラスターの作成時に選択する。</p></details></div>
+      <div class="card"><div class="card-top"><div class="card-service">AWS Lambda</div><div class="card-badges"><span class="impact impact-low">重要度 中</span><span class="card-date">2026-12-18</span></div></div>
+<div class="card-title"><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/lambda-bulk-stop-executions/" target="_blank" rel="noopener">Lambda durable functions で実行の一括停止が可能に</a></div>
+<details><summary>詳細を表示</summary><p class="card-desc">新API StopDurableExecutionsByFunction で、関数単位または指定した実行の集合をまとめて停止できる。関数バージョンや開始時刻で絞り込め、本番実行前にdry runで対象を確認できる。進捗はGetDurableExecutionJobとListDurableExecutionJobsで追跡し、CancelDurableExecutionJobで取り消せる。商用AWSリージョンすべてで追加料金なしで利用できる。</p></details></div>
+      <!-- アップデートなし時: <p class="empty-note">本日は過去24時間以内の新しいアップデートは確認されませんでした。</p> -->
+    </div>
+  </section>
+
+  <!-- 04 セキュリティ -->
+  <section class="section section-security" id="security">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-num">04</div>
+        <div>
+          <div class="section-title">
+            <span>Cybersecurity</span>
+            セキュリティ<br>最新動向
+          </div>
+        </div>
+      </div>
+      <!-- セキュリティの記事は通常カード（03 AWS のコメント参照）で繰り返し挿入 -->
+            <div class="card"><div class="card-top"><div class="card-service">SonicWall</div><div class="card-badges"><span class="impact impact-high">重要度 高</span><span class="card-date">2026-12-18</span></div></div>
+<div class="card-title"><a href="https://www.security-next.com/194436" target="_blank" rel="noopener">SonicWall「SMA 1000」に認証回避の脆弱性（CVE-2026-152654、CVSS 9.8）— すでに悪用か</a></div>
+<details><summary>詳細を表示</summary><p class="card-desc">対象はSMA 6210、SMA 7210、SMA 8200v。ベンダーは顧客システムでの被害は確認していないが、この脆弱性を狙う攻撃が試みられた可能性があるとして早急な対処を呼びかけている。影響バージョンと修正版は本記事に明記がないため、ベンダーのアドバイザリで確認し、至急適用すること。VPN装置は境界に置かれるため、認証回避は侵入の起点になり得る。</p></details></div>
+      <div class="card"><div class="card-top"><div class="card-service">CISA</div><div class="card-badges"><span class="impact impact-high">重要度 高</span><span class="card-date">2026-12-18</span></div></div>
+<div class="card-title"><a href="https://www.security-next.com/194458" target="_blank" rel="noopener">米当局、悪用カタログ（KEV）に3件追加 — PingAM・Barracuda ESG・Drupal</a></div>
+<details><summary>詳細を表示</summary><p class="card-desc">CISAが2026年12月17日（米国時間）にKEVへ追加したのは、Ping Identity「PingAM」（CVE-2026-133146）、Barracuda Email Security Gateway（CVE-2026-151754）、Drupalの「JSON:API」モジュール（CVE-2026-154269）。KEV登録は実際の悪用が確認されたことを意味する。CVSSと修正版は本記事に記載がないため、各ベンダーの情報で自社環境の該当有無を早急に確認したい。</p></details></div>
+      <div class="card"><div class="card-top"><div class="card-service">Broadcom／VMware</div><div class="card-badges"><span class="impact impact-high">重要度 高</span><span class="card-date">2026-12-18</span></div></div>
+<div class="card-title"><a href="https://www.security-next.com/194393" target="_blank" rel="noopener">VMware ESX・Workstation・Fusion などに複数の脆弱性（VMSA-2026-0012）— 13件中3件がCVSS 9.3</a></div>
+<details><summary>詳細を表示</summary><p class="card-desc">Broadcomが2026年12月17日（現地時間）に公開。13件の内訳はCritical 3件、Important 8件、Moderate 2件で、3件がCVSSv3.1ベーススコア9.3。CVE-2026-149556は仮想GPU（SVGA）のヒープ領域外アクセスで、3Dアクセラレーション有効時に影響する。ほかに共有フォルダ（9PFS）やVMXNET3の脆弱性がある。修正版は公開済み。具体的なバージョンはVMSA-2026-0012で確認すること。</p></details></div>
+      <div class="card"><div class="card-top"><div class="card-service">Node.js</div><div class="card-badges"><span class="impact impact-high">重要度 高</span><span class="card-date">2026-12-18</span></div></div>
+<div class="card-title"><a href="https://www.itmedia.co.jp/news/article/2612/18/2000004178/" target="_blank" rel="noopener">Node.js 26系に緊急の脆弱性（CVE-2026-143945）、リモートコード実行のおそれ — 26.15.1へ更新を</a></div>
+<details><summary>詳細を表示</summary><p class="card-desc">影響は26系（26.15.0まで）と27のアルファ版で、Node.js 24と22は対象外。修正版は26.15.1。開発プロジェクトが定例外でリリースした緊急更新で、遠隔からコードを実行される恐れがある。CVSSは記事に記載がない。26系を使うアプリケーションやコンテナイメージは、年末年始前に更新しておきたい。</p></details></div>
+      <div class="card"><div class="card-top"><div class="card-service">JPRS</div><div class="card-badges"><span class="impact impact-medium">重要度 中</span><span class="card-date">2026-12-18</span></div></div>
+<div class="card-title"><a href="https://www.itmedia.co.jp/news/article/2612/18/2000004197/" target="_blank" rel="noopener">JPRS発行のサーバ証明書の一斉失効、一部を22日に延期 — 人命や重要インフラへの影響を考慮</a></div>
+<details><summary>詳細を表示</summary><p class="card-desc">セコムトラストシステムズの発行システムでシリアル番号が予測可能という不備が見つかり、Mozillaが業界基準不適合と判断した。約14万件の証明書が19日に一斉失効する予定だった。従来版のうち19日午前9時時点で新証明書の発行が完了していないものは、失効を22日に延期する。ACME対応版と発行済みの従来版は予定どおり19日に失効する。失効後は証明書エラーが起きる恐れがあり、JPRSは予定済みの入れ替えは当初の日程で進めるよう呼びかけている。</p></details></div>
+      <!-- アップデートなし時: <p class="empty-note">本日は過去24時間以内の新しいアップデートは確認されませんでした。</p> -->
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <span class="footer-brand">AX・AI・AWS Update</span>
+    <span>2026-12-19 &nbsp; 過去24時間以内のアップデートを自動収集。情報の正確性は各リンク先をご確認ください。</span>
+  </div>
+</footer>
+
+</body>
+</html>
