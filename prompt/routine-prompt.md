@@ -200,13 +200,13 @@ AI業界・テック動向（新機能だけでなく買収・出資・資金調
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AX・AI・AWS Update</title>
 <style>
-/* template-version: 2026-12-20 */
+/* template-version: 2026-12-20.2 */
 :root{
   --black:#0a0a0a;
   --white:#ffffff;
   --red:#E60012;
   --gray:#f2f2f2;
-  --mid:#888;
+  --mid:#555;
   --border:#e0e0e0;
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -223,7 +223,7 @@ header{background:var(--black);color:var(--white);padding:4rem 0 3.5rem}
 .container{max-width:960px;margin:0 auto;padding:0 2rem}
 .header-label{font-size:.7rem;font-weight:700;letter-spacing:.25em;color:var(--red);text-transform:uppercase;margin-bottom:1.25rem}
 h1{font-size:clamp(2rem,5vw,3.5rem);font-weight:900;line-height:1.05;letter-spacing:-.02em;margin-bottom:1.5rem}
-.header-date{font-size:.8rem;letter-spacing:.15em;color:#888;font-weight:400}
+.header-date{font-size:.8rem;letter-spacing:.15em;color:#c8c8c8;font-weight:400}
 nav{border-bottom:2px solid var(--black);background:var(--white);position:sticky;top:0;z-index:100}
 nav .container{display:flex;gap:0;overflow-x:auto}
 .nav-link{font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mid);padding:1rem 1.5rem;border-right:1px solid var(--border);white-space:nowrap;transition:color .15s,background .15s}
@@ -257,7 +257,7 @@ summary::before{content:'';display:inline-block;width:.5rem;height:.5rem;border-
 details[open] summary::before{transform:rotate(45deg);margin-top:-.25rem}
 summary:hover{color:var(--black);border-color:var(--black)}
 .section-domestic summary:hover{color:var(--red);border-color:var(--red)}
-.card-desc{margin-top:1rem;font-size:.9rem;line-height:1.9;color:#333;max-width:680px}
+.card-desc{margin-top:1rem;font-size:.9rem;line-height:1.9;color:#222;max-width:680px}
 .empty-note{padding:2rem 0;font-size:.9rem;color:var(--mid);letter-spacing:.05em}
 .slide{position:relative;aspect-ratio:16/9;margin:2rem 0;padding:1.9rem 2.25rem 1.6rem 2.6rem;border:1px solid var(--border);background:var(--white);display:grid;grid-template-columns:1fr;grid-template-rows:auto auto 1fr auto;gap:1rem;box-shadow:0 1px 0 var(--border),0 12px 28px -18px rgba(0,0,0,.25)}
 .slide::before{content:'';position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--red)}
@@ -271,7 +271,7 @@ summary:hover{color:var(--black);border-color:var(--black)}
 .kpi{border-top:3px solid var(--black);padding-top:.55rem}
 .kpi-num{font-size:2.5rem;font-weight:900;color:var(--red);line-height:1.05;letter-spacing:-.03em}
 .kpi-num small{font-size:1.1rem;margin-left:.15rem}
-.kpi-label{font-size:.76rem;color:#444;line-height:1.5;margin-top:.3rem}
+.kpi-label{font-size:.76rem;color:#333;line-height:1.5;margin-top:.3rem}
 .points{list-style:none;display:grid;gap:.7rem}
 .points li{display:grid;grid-template-columns:4.6rem 1fr;gap:.75rem;font-size:.92rem;line-height:1.6;color:#222}
 .no-kpi .points li{font-size:1rem}
@@ -283,7 +283,7 @@ summary:hover{color:var(--black);border-color:var(--black)}
 .src{font-size:.74rem;font-weight:700;letter-spacing:.06em;white-space:nowrap;border-bottom:2px solid var(--black);padding-bottom:.1rem;transition:color .15s,border-color .15s}
 .src:hover{color:var(--red);border-color:var(--red)}
 @media(max-width:640px){.slide{aspect-ratio:auto;padding:1.35rem 1.15rem 1.15rem 1.5rem;gap:.85rem}.slide-body{grid-template-columns:1fr;gap:1.1rem}.kpis{grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr))}.kpi-num{font-size:1.9rem}.points li{grid-template-columns:1fr;gap:.25rem;font-size:.88rem}.points b{width:fit-content}.insight{flex:none;width:100%}.insight p{font-size:1.02rem}.slide-foot{flex-direction:column;align-items:flex-start;gap:.75rem}}
-footer{background:var(--black);color:#555;padding:2.5rem 0;font-size:.72rem;letter-spacing:.1em}
+footer{background:var(--black);color:#aaa;padding:2.5rem 0;font-size:.72rem;letter-spacing:.1em}
 footer .container{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
 .footer-brand{font-weight:900;font-size:1rem;color:var(--white);letter-spacing:-.01em}
 @media(max-width:640px){h1{font-size:2rem}.section-num{font-size:2.5rem;min-width:2.5rem}.nav-link{padding:.75rem 1rem}header{padding:2.5rem 0 2rem}}
