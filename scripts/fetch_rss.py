@@ -29,7 +29,7 @@ FEEDS = [
     {"id": "aws", "name": "AWS What's New", "section": "03 AWS",
      "url": "https://aws.amazon.com/about-aws/whats-new/recent/feed/"},
     {"id": "itmedia_news", "name": "ITmedia NEWS", "section": "01 国内AX / 04 セキュリティ",
-     "url": "https://rss.itmedia.co.jp/rss/2.0/itmedia_news.xml"},
+     "url": "https://rss.itmedia.co.jp/rss/2.0/news_bursts.xml"},
     {"id": "itmedia_aiplus", "name": "ITmedia AI＋", "section": "01 国内AX / 02 AI",
      "url": "https://rss.itmedia.co.jp/rss/2.0/aiplus.xml"},
     {"id": "security_next", "name": "Security NEXT", "section": "04 セキュリティ", "security": True,

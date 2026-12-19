@@ -26,7 +26,7 @@ RSSの `pubDate`（公開日時）は正確なので、検索結果のサマリ�
 ここで得た記事はそのまま掲載候補にしてよい（`card-date` にはpubDateの日付を使う）。
 
 - AWS What's New（https://aws.amazon.com/about-aws/whats-new/recent/feed/）→ 03 AWS
-- ITmedia NEWS（https://rss.itmedia.co.jp/rss/2.0/itmedia_news.xml）→ 01 国内AX / 04 セキュリティ
+- ITmedia NEWS（https://rss.itmedia.co.jp/rss/2.0/news_bursts.xml）→ 01 国内AX / 04 セキュリティ
 - ITmedia AI＋（https://rss.itmedia.co.jp/rss/2.0/aiplus.xml）→ 01 国内AX / 02 AI
 - Security NEXT（https://www.security-next.com/feed）→ 04 セキュリティ
 - JVN iPedia 新着（https://jvndb.jvn.jp/ja/rss/jvndb_new.rdf）→ 04 セキュリティ
