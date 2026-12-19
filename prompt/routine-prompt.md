@@ -200,7 +200,7 @@ AI業界・テック動向（新機能だけでなく買収・出資・資金調
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AX・AI・AWS Update</title>
 <style>
-/* template-version: 2026-12-15.2 */
+/* template-version: 2026-12-20 */
 :root{
   --black:#0a0a0a;
   --white:#ffffff;
@@ -287,6 +287,7 @@ footer{background:var(--black);color:#555;padding:2.5rem 0;font-size:.72rem;lett
 footer .container{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
 .footer-brand{font-weight:900;font-size:1rem;color:var(--white);letter-spacing:-.01em}
 @media(max-width:640px){h1{font-size:2rem}.section-num{font-size:2.5rem;min-width:2.5rem}.nav-link{padding:.75rem 1rem}header{padding:2.5rem 0 2rem}}
+@media(max-width:640px){.header-date{font-size:.85rem}.nav-link{font-size:.82rem}.section-title span{font-size:.78rem}.card-service{font-size:.8rem}.impact,.stage{font-size:.75rem}.card-date{font-size:.8rem}summary{font-size:.82rem}.card-desc{font-size:.97rem}.empty-note{font-size:.95rem}.kpi-label{font-size:.86rem}.points li{font-size:.96rem}.points b{font-size:.75rem}.insight b{font-size:.86rem}.src{font-size:.84rem}footer{font-size:.8rem}}
 @media print{nav,footer{display:none}.card{break-inside:avoid}}
 </style>
 </head>
