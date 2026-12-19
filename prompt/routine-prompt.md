@@ -50,7 +50,7 @@ RSS取得結果:
 
 セキュリティ系フィード（Security NEXT / JVN / 窓の杜）が**全て失敗した場合は、Web検索でこれらのサイトを名指しで補完する**こと（例: `site:security-next.com 脆弱性 {YYYY-MM-DD}`）。日本語セキュリティソースが0件のまま英語ソースだけで埋めるのは避ける。
 
-#### 2-2. Web検索（最大12回）
+#### 2-2. Web検索（最大13回）
 RSSで拾えない情報（海外AIニュース・政府発表・調査レポート等）を以下のクエリで検索し、過去24時間以内の情報のみを抽出する。
 
 1. `AI new model feature release announcement {YYYY-MM-DD}`
@@ -65,6 +65,7 @@ RSSで拾えない情報（海外AIニュース・政府発表・調査レポー
 10. `セキュリティ 不正アクセス 脆弱性 インシデント {YYYY-MM-DD}`
 11. `情報漏洩 サイバー攻撃 ランサムウェア 標的型攻撃 {YYYY-MM-DD}`
 12. `緊急パッチ 重大な脆弱性 CVSS 悪用確認 {YYYY-MM-DD}`
+13. `NTT tsuzumi IOWN 発表 {YYYY-MM-DD}`
 
 検索後、重要なページを2〜3件fetchして詳細を確認する。
 AWS What's New（https://aws.amazon.com/jp/about-aws/whats-new/）は必ず1件fetchすること。
@@ -80,6 +81,8 @@ AI業界・テック動向（新機能だけでなく買収・出資・資金調
 - ITmedia AI＋（https://www.itmedia.co.jp/aiplus/）
 - TechCrunch（https://techcrunch.com/）
 - Yahoo!ニュース（IT・科学カテゴリ。記事は配信元の一次ソースURLを `card-date`・出典に使う）
+- NTT ニュースリリース（https://group.ntt/jp/newsrelease/）※tsuzumi・IOWN の一次ソース
+- NTT R&D IOWN（https://www.rd.ntt/iown/）
 調査レポート・ホワイトペーパーは以下のソースも確認する（当日公開分のみ）：
 - PwC Japan（https://www.pwc.com/jp/ja/knowledge/）
 - デロイト トーマツ（https://www2.deloitte.com/jp/ja/pages/technology/topics/）
@@ -107,6 +110,11 @@ AI業界・テック動向（新機能だけでなく買収・出資・資金調
   - 国内の AI 活用に関する調査レポート
 - **01 と 02 の線引き**：国内の組織が AI を「使って変わる」話は 01 国内AX、AI を「作る・売る」側の技術・製品・資本の話（モデル公開・新機能・資金調達・買収など、国内 AI 企業を含む）は 02 AI に置く。同じ話題を両方に載せない
 - AI と関係のない一般的な IT・DX ニュース（基幹システム刷新、クラウド移行のみの話題など）は 01 国内AX に載せない
+- **NTT の tsuzumi と IOWN の動向は 02 AI で継続的に追う**。24時間以内の発表・報道があれば掲載候補として優先する
+  - tsuzumi（NTT 版 LLM）：新バージョン・機能追加・提供形態（クラウド・オンプレミス）・価格・業界特化版・提携など。タグは「新モデル」「新機能」「製品・サービス」「提携・事業」から選ぶ
+  - IOWN（光電融合・APN などの次世代通信・計算基盤）：AI に直接関わらない発表（APN の商用化・光電融合デバイス・IOWN Global Forum など）も 02 AI の対象とする。タグは内容に応じて「製品・サービス」「研究」「提携・事業」から選ぶ
+  - 一次ソースは NTT ニュースリリース。グループ各社（NTTドコモビジネス・NTTデータ など）の発表も含む
+  - ただし、国内企業が tsuzumi を自社業務に導入した事例は「使って変わる」話なので、01 国内AX に置く（同じ話題を両方に載せない）
 - AIセクションは新モデル・新機能のリリースだけでなく、AI業界の大型ビジネス動向（買収・出資・資金調達・大型提携・IPO・幹部交代など、海外企業含む）も対象とする。例: 「SpaceX が AI コーディングの Cursor を買収」のような業界再編ニュース
 - Yahoo!ニュース等のアグリゲーターでヒットした記事は、必ず配信元（Impress Watch・ITmedia 等）の一次ソース記事を `href`・`card-date`・出典に使う。Yahoo の記事URLは時間経過で消えるため使わない
 
