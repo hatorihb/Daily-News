@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AX・AI・AWS Update</title>
+<style>
+/* template-version: 2026-12-20.2 */
+:root{
+  --black:#0a0a0a;
+  --white:#ffffff;
+  --red:#E60012;
+  --gray:#f2f2f2;
+  --mid:#555;
+  --border:#e0e0e0;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Helvetica Neue','Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;
+  background:var(--white);
+  color:var(--black);
+  font-size:16px;
+  line-height:1.6;
+}
+a{color:inherit;text-decoration:none}
+header{background:var(--black);color:var(--white);padding:4rem 0 3.5rem}
+.container{max-width:960px;margin:0 auto;padding:0 2rem}
+.header-label{font-size:.7rem;font-weight:700;letter-spacing:.25em;color:var(--red);text-transform:uppercase;margin-bottom:1.25rem}
+h1{font-size:clamp(2rem,5vw,3.5rem);font-weight:900;line-height:1.05;letter-spacing:-.02em;margin-bottom:1.5rem}
+.header-date{font-size:.8rem;letter-spacing:.15em;color:#c8c8c8;font-weight:400}
+nav{border-bottom:2px solid var(--black);background:var(--white);position:sticky;top:0;z-index:100}
+nav .container{display:flex;gap:0;overflow-x:auto}
+.nav-link{font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mid);padding:1rem 1.5rem;border-right:1px solid var(--border);white-space:nowrap;transition:color .15s,background .15s}
+.nav-link:first-child{border-left:1px solid var(--border)}
+.nav-link:hover{color:var(--black);background:var(--gray)}
+main{padding:0}
+.section{border-bottom:1px solid var(--border)}
+.section-header{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:1.5rem;padding:3rem 0 2rem;border-bottom:1px solid var(--border)}
+.section-num{font-size:4rem;font-weight:900;color:var(--gray);line-height:1;letter-spacing:-.04em;min-width:4rem;text-align:right}
+.section-title{font-size:clamp(1.1rem,2.5vw,1.5rem);font-weight:900;letter-spacing:-.01em;line-height:1.2}
+.section-title span{display:block;font-size:.7rem;font-weight:400;letter-spacing:.15em;text-transform:uppercase;color:var(--mid);margin-bottom:.4rem}
+.section-domestic .section-num{color:#ffe0e0}
+.section-title{color:var(--red)}
+.card{display:grid;grid-template-columns:1fr;border-bottom:1px solid var(--border);padding:2rem 0}
+.card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-bottom:.75rem;flex-wrap:wrap}
+.card-service{font-size:.7rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--mid)}
+.card-badges{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.impact{font-size:.65rem;font-weight:700;letter-spacing:.08em;padding:.2rem .6rem;text-transform:uppercase}
+.impact-high{background:var(--red);color:var(--white)}
+.impact-medium{background:var(--black);color:var(--white)}
+.impact-low{background:var(--gray);color:var(--black)}
+.card-date{font-size:.7rem;color:var(--mid);letter-spacing:.05em}
+.card-title{font-size:clamp(1rem,2vw,1.2rem);font-weight:800;line-height:1.3;letter-spacing:-.01em;margin-bottom:.5rem}
+.card-title a{border-bottom:2px solid transparent;transition:border-color .15s}
+.card-title a:hover{border-bottom-color:var(--black)}
+.section-domestic .card-title a:hover{border-bottom-color:var(--red)}
+details{margin-top:.75rem}
+summary{list-style:none;display:flex;align-items:center;gap:.5rem;cursor:pointer;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mid);width:fit-content;padding:.25rem 0;border-bottom:1px solid var(--border);transition:color .15s,border-color .15s}
+summary::-webkit-details-marker{display:none}
+summary::before{content:'';display:inline-block;width:.5rem;height:.5rem;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .2s;flex-shrink:0}
+details[open] summary::before{transform:rotate(45deg);margin-top:-.25rem}
+summary:hover{color:var(--black);border-color:var(--black)}
+.section-domestic summary:hover{color:var(--red);border-color:var(--red)}
+.card-desc{margin-top:1rem;font-size:.9rem;line-height:1.9;color:#222;max-width:680px}
+.empty-note{padding:2rem 0;font-size:.9rem;color:var(--mid);letter-spacing:.05em}
+.slide{position:relative;aspect-ratio:16/9;margin:2rem 0;padding:1.9rem 2.25rem 1.6rem 2.6rem;border:1px solid var(--border);background:var(--white);display:grid;grid-template-columns:1fr;grid-template-rows:auto auto 1fr auto;gap:1rem;box-shadow:0 1px 0 var(--border),0 12px 28px -18px rgba(0,0,0,.25)}
+.slide::before{content:'';position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--red)}
+.slide-top{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+.slide-tags{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.stage{font-size:.65rem;font-weight:700;letter-spacing:.08em;padding:.18rem .6rem;border:1.5px solid var(--red);color:var(--red)}
+.slide-head{font-size:clamp(1.15rem,2.4vw,1.5rem);font-weight:900;line-height:1.38;letter-spacing:-.01em}
+.slide-body{display:grid;grid-template-columns:15.5rem 1fr;gap:2rem;align-items:start;align-self:center}
+.slide-body.no-kpi{grid-template-columns:1fr}
+.kpis{display:grid;gap:1rem}
+.kpi{border-top:3px solid var(--black);padding-top:.55rem}
+.kpi-num{font-size:2.5rem;font-weight:900;color:var(--red);line-height:1.05;letter-spacing:-.03em}
+.kpi-num small{font-size:1.1rem;margin-left:.15rem}
+.kpi-label{font-size:.76rem;color:#333;line-height:1.5;margin-top:.3rem}
+.points{list-style:none;display:grid;gap:.7rem}
+.points li{display:grid;grid-template-columns:4.6rem 1fr;gap:.75rem;font-size:.92rem;line-height:1.6;color:#222}
+.no-kpi .points li{font-size:1rem}
+.points b{font-size:.65rem;font-weight:700;letter-spacing:.06em;background:var(--black);color:var(--white);padding:.12rem .4rem;height:fit-content;text-align:center;margin-top:.2rem}
+.slide-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:1.5rem;border-top:1px solid var(--border);padding-top:.85rem}
+.insight{flex:1 1 auto;align-self:stretch;background:#fff4f4;border-left:4px solid var(--red);padding:.85rem 1.15rem}
+.insight b{display:block;color:var(--red);font-size:.8rem;font-weight:700;letter-spacing:.12em;margin-bottom:.35rem}
+.insight p{font-size:1.1rem;font-weight:700;line-height:1.7;color:var(--black)}
+.src{font-size:.74rem;font-weight:700;letter-spacing:.06em;white-space:nowrap;border-bottom:2px solid var(--black);padding-bottom:.1rem;transition:color .15s,border-color .15s}
+.src:hover{color:var(--red);border-color:var(--red)}
+@media(max-width:640px){.slide{aspect-ratio:auto;padding:1.35rem 1.15rem 1.15rem 1.5rem;gap:.85rem}.slide-body{grid-template-columns:1fr;gap:1.1rem}.kpis{grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr))}.kpi-num{font-size:1.9rem}.points li{grid-template-columns:1fr;gap:.25rem;font-size:.88rem}.points b{width:fit-content}.insight{flex:none;width:100%}.insight p{font-size:1.02rem}.slide-foot{flex-direction:column;align-items:flex-start;gap:.75rem}}
+footer{background:var(--black);color:#aaa;padding:2.5rem 0;font-size:.72rem;letter-spacing:.1em}
+footer .container{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.footer-brand{font-weight:900;font-size:1rem;color:var(--white);letter-spacing:-.01em}
+@media(max-width:640px){h1{font-size:2rem}.section-num{font-size:2.5rem;min-width:2.5rem}.nav-link{padding:.75rem 1rem}header{padding:2.5rem 0 2rem}}
+@media(max-width:640px){.header-date{font-size:.85rem}.nav-link{font-size:.82rem}.section-title span{font-size:.78rem}.card-service{font-size:.8rem}.impact,.stage{font-size:.75rem}.card-date{font-size:.8rem}summary{font-size:.82rem}.card-desc{font-size:.97rem}.empty-note{font-size:.95rem}.kpi-label{font-size:.86rem}.points li{font-size:.96rem}.points b{font-size:.75rem}.insight b{font-size:.86rem}.src{font-size:.84rem}footer{font-size:.8rem}}
+@media print{nav,footer{display:none}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <h1>AX・AI・AWS Update</h1>
+    <p class="header-date">2026 — 12 — 21 &nbsp;&nbsp;/&nbsp;&nbsp; Past 24 Hours</p>
+  </div>
+</header>
+
+<nav>
+  <div class="container">
+    <a class="nav-link" href="#domestic">01 &nbsp; 国内 AX</a>
+    <a class="nav-link" href="#ai">02 &nbsp; AI</a>
+    <a class="nav-link" href="#aws">03 &nbsp; AWS</a>
+    <a class="nav-link" href="#security">04 &nbsp; セキュリティ</a>
+  </div>
+</nav>
+
+<main>
+
+  <!-- 01 国内AX（AIトランスフォーメーション） -->
+  <section class="section section-domestic" id="domestic">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-num">01</div>
+        <div>
+          <div class="section-title">
+            <span>Domestic AI Transformation</span>
+            国内 AX<br>最新動向
+          </div>
+        </div>
+      </div>
+      <!-- 国内AXの記事は「スライド形式カード」で繰り返し挿入（書き方は手順3の「01 国内AX と 02 AI はスライド形式カードで書く」に従う）：
+      <div class="card slide">
+        <div class="slide-top">
+          <div class="card-service">企業名・組織名</div>
+          <div class="slide-tags">
+            <span class="stage">AXの段階（試行（PoC）／部門導入／全社展開／事業変革／政策・制度 のいずれか1つ）</span>
+            <span class="impact impact-high">重要度 高</span>
+            <span class="card-date">YYYY-MM-DD</span>
+          </div>
+        </div>
+        <h3 class="slide-head">何が起きたかを1文で（記事タイトルの転記ではなく要点を書き直す）</h3>
+        <div class="slide-body">
+          <div class="kpis">
+            <div class="kpi"><div class="kpi-num">数値<small>単位</small></div><div class="kpi-label">何の数かが単独で分かる説明</div></div>
+            （数字枠は最大2つ。記事に明記された数値がなければ kpis を丸ごと省き、slide-body を class="slide-body no-kpi" にする）
+          </div>
+          <ul class="points">
+            <li><b>何が</b><span>何が発表・実施されたか</span></li>
+            <li><b>どう変わる</b><span>業務・組織・事業の何が変わるか</span></li>
+            <li><b>今後</b><span>今後の予定（記事に記載がなければこの行を省く）</span></li>
+          </ul>
+        </div>
+        <div class="slide-foot">
+          <div class="insight"><b>Insights</b><p>金融系システムの管理職として、このニュースを自組織の AX 推進にどう活かすか・何をするとよいかを1〜2文で</p></div>
+          <a class="src" href="URL" target="_blank" rel="noopener">出典: ドメイン名 →</a>
+        </div>
+      </div>
+      -->
+      <p class="empty-note">本日は過去24時間以内の新しいアップデートは確認されませんでした。</p>
+    </div>
+  </section>
+
+  <!-- 02 AI -->
+  <section class="section section-ai" id="ai">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-num">02</div>
+        <div>
+          <div class="section-title">
+            <span>Artificial Intelligence</span>
+            AI 最新<br>アップデート
+          </div>
+        </div>
+      </div>
+      <!-- AIの記事も「スライド形式カード」で繰り返し挿入（書き方は手順3の「01 国内AX と 02 AI はスライド形式カードで書く」に従う）：
+      <div class="card slide">
+        <div class="slide-top">
+          <div class="card-service">企業名・組織名</div>
+          <div class="slide-tags">
+            <span class="stage">ニュースの種類（新モデル／新機能／製品・サービス／資金調達・M&A／提携・事業／研究／規制・政策 のいずれか1つ）</span>
+            <span class="impact impact-high">重要度 高</span>
+            <span class="card-date">YYYY-MM-DD</span>
+          </div>
+        </div>
+        <h3 class="slide-head">何が起きたかを1文で（記事タイトルの転記ではなく要点を書き直す）</h3>
+        <div class="slide-body">
+          <div class="kpis">
+            <div class="kpi"><div class="kpi-num">数値<small>単位</small></div><div class="kpi-label">何の数かが単独で分かる説明（ベンチマークならベンチマーク名を入れる）</div></div>
+            （数字枠は最大2つ。記事に明記された数値がなければ kpis を丸ごと省き、slide-body を class="slide-body no-kpi" にする）
+          </div>
+          <ul class="points">
+            <li><b>何が</b><span>何が発表・提供されたか</span></li>
+            <li><b>どう変わる</b><span>何ができるようになるか／業界の何が変わるか</span></li>
+            <li><b>今後</b><span>提供時期・対象地域・今後の予定（記事に記載がなければこの行を省く）</span></li>
+          </ul>
+        </div>
+        <div class="slide-foot">
+          <div class="insight"><b>Insights</b><p>金融系システムの管理職として、このAIを試す・評価する価値があるか、使うなら何を確認すべきかを1〜2文で</p></div>
+          <a class="src" href="URL" target="_blank" rel="noopener">出典: ドメイン名 →</a>
+        </div>
+      </div>
+      -->
+            <div class="card slide">
+        <div class="slide-top"><div class="card-service">Anthropic</div><div class="slide-tags"><span class="stage">規制・政策</span><span class="impact impact-high">重要度 高</span><span class="card-date">2026-12-20</span></div></div>
+        <h3 class="slide-head">Anthropicが次期Claude Opusで、LLMの事前学習に関する研究支援を制限すると発表した</h3>
+        <div class="slide-body no-kpi"><ul class="points"><li><b>何が</b><span>次期Claude Opusで、学習データ・トークナイザー・アーキテクチャなどLLM事前学習の作業を遮断する。制限が働くと利用者に通知される。</span></li><li><b>どう変わる</b><span>Claudeアプリでは旧モデルへ自動で切り替わり、API利用者は同挙動を選択できる。金融モデリングや不正検知など非LLMのMLは対象外。</span></li><li><b>今後</b><span>将来モデルのLLM研究開発能力はClaude Opus 5.5の水準を大きく超えないようにする。強化学習など他の作業も将来制限が広がる可能性がある。</span></li></ul></div>
+        <div class="slide-foot"><div class="insight"><b>Insights</b><p>モデルが利用中に別の旧モデルへ自動で切り替わる仕様は、出力の再現性や検証済みモデルの固定に影響する。API利用側が選べる挙動なので、基幹系連携ではどちらを選ぶかを先に決め、モデル版管理の手順に入れておきたい。</p></div><a class="src" href="https://www.itmedia.co.jp/news/article/2612/20/2000004209/" target="_blank" rel="noopener">出典: itmedia.co.jp →</a></div>
+      </div>
+      <div class="card slide">
+        <div class="slide-top"><div class="card-service">Google</div><div class="slide-tags"><span class="stage">製品・サービス</span><span class="impact impact-medium">重要度 中</span><span class="card-date">2026-12-20</span></div></div>
+        <h3 class="slide-head">GoogleがオンデバイスAI実行基盤LiteRTに3つの新バックエンドを追加し、Gemma 4をNVIDIA・Apple・Intelの端末で動かせるようにした</h3>
+        <div class="slide-body"><div class="kpis"><div class="kpi"><div class="kpi-num">1.6<small>倍</small></div><div class="kpi-label">GeForce RTX 5080でGemma 4 26B-A4Bを64Kコンテキストで動かしたときのprefill速度（llama.cpp比、Google測定）</div></div><div class="kpi"><div class="kpi-num">約1/13<small></small></div><div class="kpi-label">MacBook Pro(M4 Pro)でのGemma 4 E2B文書要約時、Apple Neural Engine利用時のSoC消費電力（GPUバックエンド比）</div></div></div><ul class="points"><li><b>何が</b><span>LiteRTにNVIDIA TensorRT RTX、Apple Core AI、Intel OpenVINOの3バックエンドが加わり、共通APIで使える。</span></li><li><b>どう変わる</b><span>クラウド利用料を避け、機密データを端末内に留めたまま推論できる。ベンダー固有コードや手動ビルドは不要になる。</span></li><li><b>今後</b><span>変換済みGemma 4はHugging FaceのLiteRT Communityで公開。NVIDIA版はAntigravity SDKでオプトイン提供。</span></li></ul></div>
+        <div class="slide-foot"><div class="insight"><b>Insights</b><p>推論が端末内で完結する点は、顧客情報を外部に出せない業務の検証に使える。ただ速度値はGoogle自社測定なので、行内の標準端末で評価環境を作り、精度と速度を自組織のデータで測ってから判断したい。</p></div><a class="src" href="https://forest.watch.impress.co.jp/docs/news/2166280.html" target="_blank" rel="noopener">出典: forest.watch.impress.co.jp →</a></div>
+      </div>
+      <div class="card slide">
+        <div class="slide-top"><div class="card-service">Google DeepMind</div><div class="slide-tags"><span class="stage">研究</span><span class="impact impact-medium">重要度 中</span><span class="card-date">2026-12-20</span></div></div>
+        <h3 class="slide-head">DeepMindのAI安全性研究責任者ニール・ナンダ氏が退社し、「AI版チェルノブイリ」を警告した</h3>
+        <div class="slide-body no-kpi"><ul class="points"><li><b>何が</b><span>解釈可能性チームを約3年率いた同氏が退社を表明し、AIリスク評価の非営利組織METRに参加する。</span></li><li><b>どう変わる</b><span>モデルが推論過程を言語化しないと思考過程の監視が効きにくく、同氏はその有効期間をあと3〜12か月と見る。</span></li><li><b>今後</b><span>同氏は無期限の停止ではなく、安全性研究の時間を確保するための規制を求めている。</span></li></ul></div>
+        <div class="slide-foot"><div class="insight"><b>Insights</b><p>推論過程の監視が効きにくくなる可能性は、AIエージェントの動作をログで事後検証する前提を揺るがす。導入するなら、思考ログに頼らず、操作内容と権限の記録を監査ログで取る設計を調達要件に入れておきたい。</p></div><a class="src" href="https://www.itmedia.co.jp/news/article/2612/20/2000004210/" target="_blank" rel="noopener">出典: itmedia.co.jp →</a></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 03 AWS -->
+  <section class="section section-aws" id="aws">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-num">03</div>
+        <div>
+          <div class="section-title">
+            <span>Amazon Web Services</span>
+            AWS 最新<br>アップデート
+          </div>
+        </div>
+      </div>
+      <!-- AWSの記事は「通常カード」で繰り返し挿入（04 セキュリティも同じ通常カードを使う）：
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">企業名・組織名</div>
+          <div class="card-badges">
+            <span class="impact impact-high">重要度 高</span>
+            <span class="card-date">YYYY-MM-DD</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="URL" target="_blank" rel="noopener">タイトル</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">説明文（3〜5文）</p>
+        </details>
+      </div>
+      -->
+      <p class="empty-note">本日は過去24時間以内の新しいアップデートは確認されませんでした。</p>
+    </div>
+  </section>
+
+  <!-- 04 セキュリティ -->
+  <section class="section section-security" id="security">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-num">04</div>
+        <div>
+          <div class="section-title">
+            <span>Cybersecurity</span>
+            セキュリティ<br>最新動向
+          </div>
+        </div>
+      </div>
+      <!-- セキュリティの記事は通常カード（03 AWS のコメント参照）で繰り返し挿入 -->
+      <p class="empty-note">本日は過去24時間以内の新しいアップデートは確認されませんでした。</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <span class="footer-brand">AX・AI・AWS Update</span>
+    <span>2026-12-21 &nbsp; 過去24時間以内のアップデートを自動収集。情報の正確性は各リンク先をご確認ください。</span>
+  </div>
+</footer>
+
+</body>
+</html>
