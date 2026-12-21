@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AX・AI・AWS Update</title>
+<style>
+/* template-version: 2026-12-20.2 */
+:root{
+  --black:#0a0a0a;
+  --white:#ffffff;
+  --red:#E60012;
+  --gray:#f2f2f2;
+  --mid:#555;
+  --border:#e0e0e0;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Helvetica Neue','Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;
+  background:var(--white);
+  color:var(--black);
+  font-size:16px;
+  line-height:1.6;
+}
+a{color:inherit;text-decoration:none}
+header{background:var(--black);color:var(--white);padding:4rem 0 3.5rem}
+.container{max-width:960px;margin:0 auto;padding:0 2rem}
+.header-label{font-size:.7rem;font-weight:700;letter-spacing:.25em;color:var(--red);text-transform:uppercase;margin-bottom:1.25rem}
+h1{font-size:clamp(2rem,5vw,3.5rem);font-weight:900;line-height:1.05;letter-spacing:-.02em;margin-bottom:1.5rem}
+.header-date{font-size:.8rem;letter-spacing:.15em;color:#c8c8c8;font-weight:400}
+nav{border-bottom:2px solid var(--black);background:var(--white);position:sticky;top:0;z-index:100}
+nav .container{display:flex;gap:0;overflow-x:auto}
+.nav-link{font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mid);padding:1rem 1.5rem;border-right:1px solid var(--border);white-space:nowrap;transition:color .15s,background .15s}
+.nav-link:first-child{border-left:1px solid var(--border)}
+.nav-link:hover{color:var(--black);background:var(--gray)}
+main{padding:0}
+.section{border-bottom:1px solid var(--border)}
+.section-header{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:1.5rem;padding:3rem 0 2rem;border-bottom:1px solid var(--border)}
+.section-num{font-size:4rem;font-weight:900;color:var(--gray);line-height:1;letter-spacing:-.04em;min-width:4rem;text-align:right}
+.section-title{font-size:clamp(1.1rem,2.5vw,1.5rem);font-weight:900;letter-spacing:-.01em;line-height:1.2}
+.section-title span{display:block;font-size:.7rem;font-weight:400;letter-spacing:.15em;text-transform:uppercase;color:var(--mid);margin-bottom:.4rem}
+.section-domestic .section-num{color:#ffe0e0}
+.section-title{color:var(--red)}
+.card{display:grid;grid-template-columns:1fr;border-bottom:1px solid var(--border);padding:2rem 0}
+.card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-bottom:.75rem;flex-wrap:wrap}
+.card-service{font-size:.7rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--mid)}
+.card-badges{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.impact{font-size:.65rem;font-weight:700;letter-spacing:.08em;padding:.2rem .6rem;text-transform:uppercase}
+.impact-high{background:var(--red);color:var(--white)}
+.impact-medium{background:var(--black);color:var(--white)}
+.impact-low{background:var(--gray);color:var(--black)}
+.card-date{font-size:.7rem;color:var(--mid);letter-spacing:.05em}
+.card-title{font-size:clamp(1rem,2vw,1.2rem);font-weight:800;line-height:1.3;letter-spacing:-.01em;margin-bottom:.5rem}
+.card-title a{border-bottom:2px solid transparent;transition:border-color .15s}
+.card-title a:hover{border-bottom-color:var(--black)}
+.section-domestic .card-title a:hover{border-bottom-color:var(--red)}
+details{margin-top:.75rem}
+summary{list-style:none;display:flex;align-items:center;gap:.5rem;cursor:pointer;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mid);width:fit-content;padding:.25rem 0;border-bottom:1px solid var(--border);transition:color .15s,border-color .15s}
+summary::-webkit-details-marker{display:none}
+summary::before{content:'';display:inline-block;width:.5rem;height:.5rem;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .2s;flex-shrink:0}
+details[open] summary::before{transform:rotate(45deg);margin-top:-.25rem}
+summary:hover{color:var(--black);border-color:var(--black)}
+.section-domestic summary:hover{color:var(--red);border-color:var(--red)}
+.card-desc{margin-top:1rem;font-size:.9rem;line-height:1.9;color:#222;max-width:680px}
+.empty-note{padding:2rem 0;font-size:.9rem;color:var(--mid);letter-spacing:.05em}
+.slide{position:relative;aspect-ratio:16/9;margin:2rem 0;padding:1.9rem 2.25rem 1.6rem 2.6rem;border:1px solid var(--border);background:var(--white);display:grid;grid-template-columns:1fr;grid-template-rows:auto auto 1fr auto;gap:1rem;box-shadow:0 1px 0 var(--border),0 12px 28px -18px rgba(0,0,0,.25)}
+.slide::before{content:'';position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--red)}
+.slide-top{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+.slide-tags{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.stage{font-size:.65rem;font-weight:700;letter-spacing:.08em;padding:.18rem .6rem;border:1.5px solid var(--red);color:var(--red)}
+.slide-head{font-size:clamp(1.15rem,2.4vw,1.5rem);font-weight:900;line-height:1.38;letter-spacing:-.01em}
+.slide-body{display:grid;grid-template-columns:15.5rem 1fr;gap:2rem;align-items:start;align-self:center}
+.slide-body.no-kpi{grid-template-columns:1fr}
+.kpis{display:grid;gap:1rem}
+.kpi{border-top:3px solid var(--black);padding-top:.55rem}
+.kpi-num{font-size:2.5rem;font-weight:900;color:var(--red);line-height:1.05;letter-spacing:-.03em}
+.kpi-num small{font-size:1.1rem;margin-left:.15rem}
+.kpi-label{font-size:.76rem;color:#333;line-height:1.5;margin-top:.3rem}
+.points{list-style:none;display:grid;gap:.7rem}
+.points li{display:grid;grid-template-columns:4.6rem 1fr;gap:.75rem;font-size:.92rem;line-height:1.6;color:#222}
+.no-kpi .points li{font-size:1rem}
+.points b{font-size:.65rem;font-weight:700;letter-spacing:.06em;background:var(--black);color:var(--white);padding:.12rem .4rem;height:fit-content;text-align:center;margin-top:.2rem}
+.slide-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:1.5rem;border-top:1px solid var(--border);padding-top:.85rem}
+.insight{flex:1 1 auto;align-self:stretch;background:#fff4f4;border-left:4px solid var(--red);padding:.85rem 1.15rem}
+.insight b{display:block;color:var(--red);font-size:.8rem;font-weight:700;letter-spacing:.12em;margin-bottom:.35rem}
+.insight p{font-size:1.1rem;font-weight:700;line-height:1.7;color:var(--black)}
+.src{font-size:.74rem;font-weight:700;letter-spacing:.06em;white-space:nowrap;border-bottom:2px solid var(--black);padding-bottom:.1rem;transition:color .15s,border-color .15s}
+.src:hover{color:var(--red);border-color:var(--red)}
+@media(max-width:640px){.slide{aspect-ratio:auto;padding:1.35rem 1.15rem 1.15rem 1.5rem;gap:.85rem}.slide-body{grid-template-columns:1fr;gap:1.1rem}.kpis{grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr))}.kpi-num{font-size:1.9rem}.points li{grid-template-columns:1fr;gap:.25rem;font-size:.88rem}.points b{width:fit-content}.insight{flex:none;width:100%}.insight p{font-size:1.02rem}.slide-foot{flex-direction:column;align-items:flex-start;gap:.75rem}}
+footer{background:var(--black);color:#aaa;padding:2.5rem 0;font-size:.72rem;letter-spacing:.1em}
+footer .container{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.footer-brand{font-weight:900;font-size:1rem;color:var(--white);letter-spacing:-.01em}
+@media(max-width:640px){h1{font-size:2rem}.section-num{font-size:2.5rem;min-width:2.5rem}.nav-link{padding:.75rem 1rem}header{padding:2.5rem 0 2rem}}
+@media(max-width:640px){.header-date{font-size:.85rem}.nav-link{font-size:.82rem}.section-title span{font-size:.78rem}.card-service{font-size:.8rem}.impact,.stage{font-size:.75rem}.card-date{font-size:.8rem}summary{font-size:.82rem}.card-desc{font-size:.97rem}.empty-note{font-size:.95rem}.kpi-label{font-size:.86rem}.points li{font-size:.96rem}.points b{font-size:.75rem}.insight b{font-size:.86rem}.src{font-size:.84rem}footer{font-size:.8rem}}
+@media print{nav,footer{display:none}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <h1>AX・AI・AWS Update</h1>
+    <p class="header-date">2026 — 12 — 22 &nbsp;&nbsp;/&nbsp;&nbsp; Past 24 Hours</p>
+  </div>
+</header>
+
+<nav>
+  <div class="container">
+    <a class="nav-link" href="#domestic">01 &nbsp; 国内 AX</a>
+    <a class="nav-link" href="#ai">02 &nbsp; AI</a>
+    <a class="nav-link" href="#aws">03 &nbsp; AWS</a>
+    <a class="nav-link" href="#security">04 &nbsp; セキュリティ</a>
+  </div>
+</nav>
+
+<main>
+
+  <section class="section section-domestic" id="domestic">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-num">01</div>
+        <div>
+          <div class="section-title">
+            <span>Domestic AI Transformation</span>
+            国内 AX<br>最新動向
+          </div>
+        </div>
+      </div>
+      <div class="card slide">
+        <div class="slide-top">
+          <div class="card-service">Nazuna（京都の旅館運営）</div>
+          <div class="slide-tags">
+            <span class="stage">事業変革</span>
+            <span class="card-date">2026-12-21</span>
+          </div>
+        </div>
+        <h3 class="slide-head">京都の旅館運営Nazunaが、約1年のAI活用の成果を原資に正社員約40人の年収を一律約50万円引き上げた</h3>
+        <div class="slide-body">
+          <div class="kpis"><div class="kpi"><div class="kpi-num">約50<small>万円</small></div><div class="kpi-label">全社員の年間給与の一律引き上げ額</div></div><div class="kpi"><div class="kpi-num">約15<small>時間</small></div><div class="kpi-label">経費関連作業の月間時間（従来は約160時間）</div></div></div>
+          <ul class="points"><li><b>何が</b><span>Claude・Microsoft Copilot・ChatGPTを使い分け、経費登録アプリなどを自社開発して業務を削減した。</span></li><li><b>どう変わる</b><span>月次PL会議は約1時間から約15分に短縮。外部の備品管理システムの月約25万円の利用料も不要になった。</span></li><li><b>今後</b><span>AIで開発するのは、漏えい時の影響が比較的小さい情報を扱うシステムに限る運用としている。</span></li></ul>
+        </div>
+        <div class="slide-foot">
+          <div class="insight"><b>Insights</b><p>個人情報を直接扱うシステムにはAI開発を使わない線引きは参考になる。内製AIアプリの対象範囲と保守担当を、自社でも文書で決めておきたい。</p></div>
+          <a class="src" href="https://www.itmedia.co.jp/news/article/2612/21/2000003799/" target="_blank" rel="noopener">出典: itmedia.co.jp →</a>
+        </div>
+      </div>
+      <div class="card slide">
+        <div class="slide-top">
+          <div class="card-service">くるみバディ</div>
+          <div class="slide-tags">
+            <span class="stage">部門導入</span>
+            <span class="card-date">2026-12-21</span>
+          </div>
+        </div>
+        <h3 class="slide-head">くるみバディが、不動産仲介・賃貸管理会社32社のAI活用事例と試行計画の記入例をまとめた資料の無料提供を始めた</h3>
+        <div class="slide-body">
+          <div class="kpis"><div class="kpi"><div class="kpi-num">32<small>社</small></div><div class="kpi-label">資料に収録した不動産仲介・賃貸管理会社の数</div></div><div class="kpi"><div class="kpi-num">42<small>ページ</small></div><div class="kpi-label">資料（PDF）の全ページ数</div></div></div>
+          <ul class="points"><li><b>何が</b><span>レオパレス21など国内外32社の公表実績を整理し、利用ツールや効果の測定条件、AIと担当者の役割分担を載せた。</span></li><li><b>どう変わる</b><span>効果の計測期間や対象件数、RPA併用の有無が明記され、他社の成果を前提条件ごと確認できる。</span></li><li><b>今後</b><span>巻末の試行計画の記入例と、編集可能なExcelファイルで自社のAI試行計画を作れる。</span></li></ul>
+        </div>
+        <div class="slide-foot">
+          <div class="insight"><b>Insights</b><p>成果の数字は計測条件で意味が変わるという視点は、社内のAI効果報告にも当てはまる。報告書に計測期間と対象範囲を必須項目として加えたい。</p></div>
+          <a class="src" href="https://atmarkit.itmedia.co.jp/ait/articles/2612/21/news029.html" target="_blank" rel="noopener">出典: atmarkit.itmedia.co.jp →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-ai" id="ai">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-num">02</div>
+        <div>
+          <div class="section-title">
+            <span>Artificial Intelligence</span>
+            AI 最新<br>アップデート
+          </div>
+        </div>
+      </div>
+      <div class="card slide">
+        <div class="slide-top">
+          <div class="card-service">Third Intelligence</div>
+          <div class="slide-tags">
+            <span class="stage">新モデル</span>
+            <span class="card-date">2026-12-21</span>
+          </div>
+        </div>
+        <h3 class="slide-head">国内スタートアップのThird Intelligenceが、国内フルスクラッチの言語モデル「edama-petit-0.1」をApache 2.0で公開した</h3>
+        <div class="slide-body">
+          <div class="kpis"><div class="kpi"><div class="kpi-num">約312億<small>パラメータ</small></div><div class="kpi-label">edama-petit-0.1のモデル規模（1トークンの処理に使うのは約32億）</div></div><div class="kpi"><div class="kpi-num">約10兆<small>トークン</small></div><div class="kpi-label">事前学習に使ったテキストデータ量</div></div></div>
+          <ul class="points"><li><b>何が</b><span>MoE構成の日本語・英語向けモデルをHugging Faceで公開。ライセンスは商用利用できるApache 2.0。</span></li><li><b>どう変わる</b><span>同社算出のベンチマーク総合評価で、Sarashina3.2 mini thinkingなど国内3モデルを上回ったとしている。</span></li><li><b>今後</b><span>記事には今後の予定の記載がない。</span></li></ul>
+        </div>
+        <div class="slide-foot">
+          <div class="insight"><b>Insights</b><p>商用利用可のオープンモデルは自社環境で動かせる反面、性能は同社算出の評価だ。採用を考えるなら、自行の業務データで精度と運用負荷を先に測りたい。</p></div>
+          <a class="src" href="https://www.itmedia.co.jp/aiplus/article/2612/21/2000004261/" target="_blank" rel="noopener">出典: itmedia.co.jp →</a>
+        </div>
+      </div>
+      <div class="card slide">
+        <div class="slide-top">
+          <div class="card-service">OpenAI</div>
+          <div class="slide-tags">
+            <span class="stage">製品・サービス</span>
+            <span class="card-date">2026-12-22</span>
+          </div>
+        </div>
+        <h3 class="slide-head">OpenAIが、最先端モデル「GPT-Ada」を限定パートナー向けの新プログラム「OpenAI Voyager」で提供すると発表した</h3>
+        <div class="slide-body">
+          <div class="kpis"><div class="kpi"><div class="kpi-num">約70<small>エージェント</small></div><div class="kpi-label">GPT-Adaのエージェントが並列で動き、2日でJavaScriptエンジンを構築した際の数</div></div></div>
+          <ul class="points"><li><b>何が</b><span>Voyagerは最先端モデルや開発中の機能をパートナーに提供するプログラムで、GPT-Adaが最初のモデル。</span></li><li><b>どう変わる</b><span>参加は少数の企業・研究機関から始まり、OpenAIの研究者が代わりに実験する場合もある。</span></li><li><b>今後</b><span>リスク評価ではサイバーセキュリティが「Critical」に達しており、提供はユースケースを絞って行う。</span></li></ul>
+        </div>
+        <div class="slide-foot">
+          <div class="insight"><b>Insights</b><p>サイバーセキュリティで最上位のリスク評価とされるモデルが、限定提供で出てくる。一般提供前に、自社の利用ルールとログ管理の方針を点検しておきたい。</p></div>
+          <a class="src" href="https://forest.watch.impress.co.jp/docs/news/2166712.html" target="_blank" rel="noopener">出典: forest.watch.impress.co.jp →</a>
+        </div>
+      </div>
+      <div class="card slide">
+        <div class="slide-top">
+          <div class="card-service">Meta</div>
+          <div class="slide-tags">
+            <span class="stage">新モデル</span>
+            <span class="card-date">2026-12-21</span>
+          </div>
+        </div>
+        <h3 class="slide-head">Metaが、ローカルで動作するオープンウェイトモデル「Muse Glimmer 1.5」をApache 2.0で公開した</h3>
+        <div class="slide-body">
+          <div class="kpis"><div class="kpi"><div class="kpi-num">300億<small>パラメータ</small></div><div class="kpi-label">Muse Glimmer 1.5のパラメータ数</div></div><div class="kpi"><div class="kpi-num">31<small>ポイント</small></div><div class="kpi-label">Artificial Analysis Intelligence Index（v5.1）での獲得スコア</div></div></div>
+          <ul class="points"><li><b>何が</b><span>テキスト・画像に加え動画入力にも対応するマルチモーダルモデルで、コンテキストは約105万トークン。</span></li><li><b>どう変わる</b><span>MacやGPU1基のPCで動き、ネット未接続の環境でも使える。出力はテキストのみ。</span></li><li><b>今後</b><span>記事には今後の予定の記載がない。</span></li></ul>
+        </div>
+        <div class="slide-foot">
+          <div class="insight"><b>Insights</b><p>ネットに出さず手元で動くため、顧客データを外部に送れない業務の検証に向く。まず検証用の閉域環境で、コード生成の精度と必要なメモリ量を確かめたい。</p></div>
+          <a class="src" href="https://www.itmedia.co.jp/aiplus/article/2612/21/2000004215/" target="_blank" rel="noopener">出典: itmedia.co.jp →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-aws" id="aws">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-num">03</div>
+        <div>
+          <div class="section-title">
+            <span>Amazon Web Services</span>
+            AWS 最新<br>アップデート
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">AWS</div>
+          <div class="card-badges">
+            <span class="impact impact-medium">重要度 中</span>
+            <span class="card-date">2026-12-21</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/claude-sonnet-opus-5-6-aws/" target="_blank" rel="noopener">Claude Sonnet 5.6 and Claude Opus 5.6 are now available on AWS</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">AWSでClaude Sonnet 5.6とClaude Opus 5.6が利用可能になった。利用方法はAmazon BedrockとClaude Platform on AWSの2通り。Bedrockではデータを AWS 基盤内に保ったまま、GuardrailsやKnowledge BasesなどAWS管理の機能と併用できる。Claude Platform on AWSはAnthropicのネイティブなAPIをAWSコンソールから使え、AWSの請求・認証に統合される。</p>
+        </details>
+      </div>
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">AWS</div>
+          <div class="card-badges">
+            <span class="impact impact-medium">重要度 中</span>
+            <span class="card-date">2026-12-21</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/openai-voyager-program-gpt-ada-amazon-bedrock/" target="_blank" rel="noopener">OpenAI Voyager program is now available to AWS customers in gated preview</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">OpenAIのVoyagerプログラムが、AWSのお客様向けに限定プレビューで提供開始された。GPT-AdaはAmazon Bedrockで使える最初のVoyagerモデルで、対象組織はAWSの既存のツールや制御と併せて利用できる。プレビュー中の参加は限定的で、現在の参加者には通知済み。アクセスはOpenAIが管理し、特定の申請に限られる。</p>
+        </details>
+      </div>
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">Amazon SQS</div>
+          <div class="card-badges">
+            <span class="impact impact-low">重要度 低</span>
+            <span class="card-date">2026-12-21</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-sqs-100-message-attributes/" target="_blank" rel="noopener">Amazon SQS now supports up to 100 message attributes</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">Amazon SQSで、1メッセージあたりのメッセージ属性が従来の10個から最大100個に増えた。標準キューとFIFOキューの両方が対象で、rawメッセージ配信を有効にしたSNSからSQSへのサブスクリプションも100個まで使える。既存のSendMessageとSendMessageBatch APIで利用でき、1 MiBのメッセージサイズ上限は変わらない。全商用リージョンとAWS GovCloud (US)で利用可能。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-security" id="security">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-num">04</div>
+        <div>
+          <div class="section-title">
+            <span>Cybersecurity</span>
+            セキュリティ<br>最新動向
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">ConnectWise</div>
+          <div class="card-badges">
+            <span class="impact impact-high">重要度 高</span>
+            <span class="card-date">2026-12-21</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://www.security-next.com/194509" target="_blank" rel="noopener">ConnectWiseのバックアップ製品R1Softに深刻な脆弱性（CVE-2026-155756、CVSS 9.8）、認証回避でコマンド実行のおそれ</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">R1Soft Server Backup ManagerとContinuity Backupで使うWindows・Linux向けエージェントに、CVE-2026-155756（CVSS 9.8）が判明した。認証用の疑似乱数のシード値を予測でき、ネットワーク経由で正規の管理システムになりすまして、エージェントの権限でコマンドを実行されるおそれがある。修正版はR1Soft Server Backup Manager 6.18.8.275で、エージェントはLinux向け6.18.8.275以降、Windows向け6.18.8.274以降。ContinuityはConnectWise側が配布し、TCPポート1167は管理ネットワークに制限することが推奨されている。</p>
+        </details>
+      </div>
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">CISA / Mitel / Acronis</div>
+          <div class="card-badges">
+            <span class="impact impact-high">重要度 高</span>
+            <span class="card-date">2026-12-21</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://www.security-next.com/194495" target="_blank" rel="noopener">CISAが悪用確認済み脆弱性（KEV）に10件追加、8件はMitel「MiCollab」関連</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">CISAは現地時間12月18日、KEVカタログに10件を追加した。内訳はMitelの「MiCollab」関連8件とAcronisのバックアップ関連製品2件。Mitelは17日にアドバイザリを更新して悪用を確認したと明らかにしており、「MiVB SVI」なども対象。米行政機関の対応期限はMitel製品が21日、Acronis製品（CVE-2026-152070、CVE-2026-152079）が2027年1月1日。</p>
+        </details>
+      </div>
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">SBIネオバンキングシステム</div>
+          <div class="card-badges">
+            <span class="impact impact-high">重要度 高</span>
+            <span class="card-date">2026-12-21</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://www.itmedia.co.jp/news/article/2612/21/2000004225/" target="_blank" rel="noopener">SBI系の銀行アプリ不正アクセス、開発基盤Volt MXの脆弱性が原因 提供先13行全てのアプリが停止中</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">SBIネオバンキングシステムは、バンキングアプリへの不正アクセスの原因がHCL America開発の「Volt MX Development Platform」の脆弱性だったと発表した。修正プログラムの適用が済んでいない金融機関で被害が出て、新たに複数サーバで形跡を確認したため、18日に提供先13行すべてのアプリを停止し、21日時点も停止が続く。漏えいを確認した情報は氏名、生年月日、メールアドレス、口座番号、一部の振込先情報など。</p>
+        </details>
+      </div>
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">損害保険ジャパン</div>
+          <div class="card-badges">
+            <span class="impact impact-high">重要度 高</span>
+            <span class="card-date">2026-12-21</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://www.itmedia.co.jp/news/article/2612/21/2000004258/" target="_blank" rel="noopener">損保ジャパン、外部委託先のアンケートシステムへの不正アクセスで顧客情報など最大約2757万件が漏えいの可能性</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">損保ジャパンは、Webアンケートに使っていた委託先スカラコミュニケーションズの「i-entry」が不正アクセスを受け、最大約2757万件の顧客情報などが漏えいした可能性があると発表した。最多は契約者名・連絡先・生年月日・証券番号がそろったデータで最大1162万件。自由記述欄を含むデータは最大96万件で、健康に関する情報を含む可能性がある。口座、クレジットカード、マイナンバーの漏えいは現時点で確認していない。件数は精査中。</p>
+        </details>
+      </div>
+      <div class="card">
+        <div class="card-top">
+          <div class="card-service">三井住友信託銀行</div>
+          <div class="card-badges">
+            <span class="impact impact-high">重要度 高</span>
+            <span class="card-date">2026-12-21</span>
+          </div>
+        </div>
+        <div class="card-title"><a href="https://www.watch.impress.co.jp/docs/news/2166697.html" target="_blank" rel="noopener">三井住友信託銀行、確定拠出年金のWebサービスで不正アクセス 加入者情報約360万件が漏えいの可能性</a></div>
+        <details>
+          <summary>詳細を表示</summary>
+          <p class="card-desc">三井住友信託銀行は、確定拠出年金（DC）向けのWebサービス「三井住友信託ライフガイド」への不正アクセスを18日に検知したと発表した。漏えいの可能性があるのはDC加入者等の情報約360万件（氏名、生年月日、基礎年金番号など）と、積立貯蓄の申込者情報約17万件。キャッシュカード暗証番号850件が漏えいした可能性もある。サービスは停止中で、再開は未定。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <span class="footer-brand">AX・AI・AWS Update</span>
+    <span>2026-12-22 &nbsp; 過去24時間以内のアップデートを自動収集。情報の正確性は各リンク先をご確認ください。</span>
+  </div>
+</footer>
+
+</body>
+</html>
